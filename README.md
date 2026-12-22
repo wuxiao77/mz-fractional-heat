@@ -58,8 +58,6 @@ Robin–Hermite 谱结合起来，排除空间模态并识别这条轨道。
   title  = {Merle--Zaag-type classification for the fully fractional heat equation},
   year   = {2026},
   note   = {Preprint, School of Mathematics, Yunnan Normal University},
-  url    = {https://github.com/USERNAME/REPO}
+  url    = {https://github.com/wuxiao77/mz-fractional-heat}
 }
-```
 
-> 把 `USERNAME/REPO` 换成你自己的仓库地址。
