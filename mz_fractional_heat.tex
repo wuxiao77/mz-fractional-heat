@@ -1,0 +1,2184 @@
+% ======================================================================
+%  Layout matched to
+%  Y. Sire, J. Wei, K. Wu, Z. Ye, "Giga-Kohn-type results for the fully
+%  fractional heat equation":
+%      amsart (10 pt) + times (Nimbus Roman) text + Computer Modern math,
+%      letter paper, text width 442 pt, equation numbers on the left,
+%      running head from the short title, coloured hyperlinks.
+%  Body text is unchanged.
+% ======================================================================
+\documentclass[11pt,leqno]{amsart}
+
+\usepackage[letterpaper,textwidth=442pt,left=85pt,top=99.5pt,bottom=96pt]{geometry}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{times}     % Times (Nimbus Roman) for text, CM for mathematics
+\usepackage{esint}     % integral signs, as in the reference paper
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Merle-Zaag-type classification for the fully fractional heat equation},
+            pdfauthor={WuXiao}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+
+\newcommand{\ManuscriptAuthor}{WuXiao}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diverg}{\operatorname{div}}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\ip}[2]{(#1,#2)}
+
+\begin{document}
+
+\title[MERLE-ZAAG-TYPE CLASSIFICATION FOR THE FULLY FRACTIONAL HEAT EQUATION]
+      {MERLE-ZAAG-TYPE CLASSIFICATION FOR THE FULLY FRACTIONAL HEAT EQUATION}
+
+\author{\ManuscriptAuthor}
+
+\begin{abstract}
+We classify nonnegative ancient weak solutions of the semilinear fully fractional
+heat equation $(\partial_t-\Delta)^\sigma u=u^p$ on $\R^n\times(-\infty,T)$ under
+the global bound $u(x,t)\le M(T-t)^{-\beta}$, where $\beta=\sigma/(p-1)$,
+$0<\sigma<1$, $p>1$, $(n-2\sigma)p<n+2\sigma$, and
+$\kappa=[\Gamma(\beta+\sigma)/\Gamma(\beta)]^{1/(p-1)}$. Each solution is either
+zero or $u(x,t)=\kappa(T_*-t)^{-\beta}$ for some $T_*\ge T$, with $\kappa$ as above.
+In similarity variables the nonstationary trajectories form one orbit up to time
+translation. We combine the endpoint results of Sire, Wei, Wu and Ye with the
+Robin--Hermite spectrum of the canonical extension to exclude the spatial modes
+and identify this orbit.
+\par\smallskip
+\noindent\textbf{Keywords.} Fully fractional heat equation, similarity variables,
+Merle-Zaag classification, nonlinear boundary condition, Robin spectrum.
+\end{abstract}
+
+
+\maketitle
+
+\section{Introduction}
+
+Let $H=\partial_t-\Delta_x$, $n\ge1$, $0<\sigma<1$, and $p>1$. We consider
+\begin{equation}\label{eq:intro-equation}
+ H^\sigma u=u^p \quad\text{in } \R^n\times(-\infty,T),\qquad u\ge0 ,
+\end{equation}
+where the fractional power of the heat operator is causal: its value at $(x,t)$ depends on
+the whole history of $u$ before time $t$. With the heat semigroup normalization,
+\begin{equation}\label{eq:heat-power}
+ H^\sigma u(x,t)=\frac{1}{|\Gamma(-\sigma)|}
+ \int_0^\infty\Bigl[u(x,t)-e^{h\Delta}u(\cdot,t-h)(x)\Bigr]\frac{dh}{h^{1+\sigma}} ,
+\end{equation}
+the integral being understood pointwise for sufficiently regular $u$ and in the sense of the
+adjoint operator for weak solutions. The natural homogeneity exponent and the constant of
+the explicit power solutions are
+\begin{equation}\label{eq:intro-constants}
+ \beta=\frac{\sigma}{p-1},\qquad
+ \kappa=\Bigl[\frac{\Gamma(\beta+\sigma)}{\Gamma(\beta)}\Bigr]^{\frac{1}{p-1}} .
+\end{equation}
+
+Throughout the paper we assume the strictly subcritical range
+\begin{equation}\label{eq:range}
+ (n-2\sigma)p<n+2\sigma ,
+\end{equation}
+which for $n>2\sigma$ reads $1<p<\frac{n+2\sigma}{n-2\sigma}$ and imposes no
+additional restriction when $n\le 2\sigma$.
+
+The solutions we classify are defined on the \emph{whole} past and satisfy the global
+Type I bound
+\begin{equation}\label{eq:I-type}
+ 0\le u(x,t)\le M(T-t)^{-\beta}\qquad\text{for all } (x,t)\in\R^n\times(-\infty,T) .
+\end{equation}
+The bound \eqref{eq:I-type} controls the similarity trajectory on the entire time
+axis. Merle and Zaag \cite[Theorem 1.4]{MZ} classified the corresponding
+trajectories for the classical heat equation. We use the causal extension of
+\cite{ST} and the endpoint and terminal-rigidity results of
+\cite[Proposition 5.3 and Theorem 1.2]{SWWY}. The latter theorem does not apply to
+these powers when $T_*>T$, because $(T-t)^\beta u(0,t)\to0$ as $t\to-\infty$.
+We show that these explicit solutions exhaust the nonstationary trajectories
+satisfying \eqref{eq:I-type}. Related results concern blow-up rates and monotonicity
+formulas for fractional problems \cite{FdP,Bus}, entire-time Liouville theorems
+\cite{GOX}, and the nonlinear Neumann problem at $\sigma=1/2$ \cite{Qui,Har};
+none of them covers the global Type I class considered here.
+
+\subsection{Main results}
+
+\begin{theorem}[Merle-Zaag-type classification]\label{thm:main}
+Let $w_0:\R^n\times\R\to[0,\infty)$ be continuous, let $w$ be its canonical extension and
+assume that $w$ is an energy weak solution of \eqref{eq:similarity} below, with
+$\sup_{\R^n\times\R}w_0\le M<\infty$. Then exactly one of the following holds:
+\begin{enumerate}
+\item[(i)] $w_0\equiv0$;
+\item[(ii)] $w_0\equiv\kappa$;
+\item[(iii)] there exists $s_0\in\R$ such that
+\begin{equation}\label{eq:classification}
+ w_0(y',s)=\kappa(1+e^{s-s_0})^{-\beta}
+ \qquad\text{for all } (y',s)\in\R^n\times\R .
+\end{equation}
+\end{enumerate}
+In particular every such solution is independent of the space variable $y'$, and the
+nonstationary connection $\kappa\to0$ is unique up to a shift in similarity time.
+\end{theorem}
+
+\begin{theorem}[Type I ancient solutions]\label{thm:ancient}
+In the same parameter range, let $u$ be a nonnegative distributional weak solution of
+\eqref{eq:intro-equation} on $\R^n\times(-\infty,T)$, the operator being defined through the
+whole past history. Assume that
+$0\le u(x,t)\le M(T-t)^{-\beta}$ almost everywhere. Then the local H\"older continuous
+representative $\widetilde u$ of $u$ either vanishes identically, or there exists $T_*\ge T$
+such that
+\begin{equation}\label{eq:ancient-classification}
+ \widetilde u(x,t)=\kappa(T_*-t)^{-\beta},\qquad (x,t)\in\R^n\times(-\infty,T) .
+\end{equation}
+The identity holds everywhere for the continuous representative and almost everywhere for
+the original distributional solution.
+\end{theorem}
+
+The proof combines the endpoint limits from \cite{SWWY} with the Robin--Hermite
+decomposition of the linearized extension. A sign condition at every physical center
+eliminates the spatial modes; a boundary Duhamel estimate identifies the remaining
+time orbit. Appendices~\ref{app:extension} and~\ref{app:technical} justify the
+weak-solution correspondence and the boundary integral formula.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection*{Notation}
+
+Throughout, $n\ge1$, $0<\sigma<1$ and $p>1$ satisfy \eqref{eq:range}, and
+\begin{equation}\label{eq:constants}
+ \beta=\frac{\sigma}{p-1},\qquad b=1-2\sigma,\qquad
+ F(q)=\frac{\Gamma(q+\sigma)}{\Gamma(q)},\qquad
+ \kappa=F(\beta)^{\frac{1}{p-1}},\qquad
+ d_\sigma=2^{1-2\sigma}\frac{\Gamma(1-\sigma)}{\Gamma(\sigma)} .
+\end{equation}
+We write points of the half-space $\HH=\R^n\times(0,\infty)$ as $y=(y',\eta)$, and set
+\begin{equation}\label{eq:measures}
+ \rho(y)=\eta^b e^{-\frac{|y|^2}{4}},\qquad
+ \rho_0(y')=e^{-\frac{|y'|^2}{4}},
+\end{equation}
+\begin{equation}\label{eq:measures2}
+ d\mu=\frac{\rho(y)\dd y}{(4\pi)^{n/2}},\qquad
+ d\gamma=\frac{\rho_0(y')\dd y'}{(4\pi)^{n/2}},\qquad
+ \omega(\eta)=\eta^b e^{-\frac{\eta^2}{4}} .
+\end{equation}
+The common factor $(4\pi)^{-n/2}$ does not affect any weak formulation; we keep it so that
+$d\gamma$ is a probability measure and Gaussian moments can be computed directly. The
+interior space is $H_0=L^2(d\mu)$ and the energy space is $X=H^1(d\mu)$. For a test function
+$f$ we write $f_0=\Tr f=f(\cdot,0)$ for its trace; the symbol $\Tr$ alone denotes the trace
+operator $X\to L^2(d\gamma)$. We write $\ip{\cdot}{\cdot}$ and $\norm{\cdot}$ for the scalar
+product and norm of $H_0$ unless a subscript is displayed, and $\norm{\cdot}_{q}$ for the
+norm of $L^q(d\gamma)$. For a function on the half-space, a subscript $0$ denotes the boundary trace.
+
+\subsection*{The similarity system}
+
+The similarity variables attached to the observation point $t=T=0$ are
+\begin{equation}\label{eq:similarity-variables}
+\begin{gathered}
+ t=-e^{-s},\qquad x=e^{-\frac{s}{2}}y',\qquad r=e^{-\frac{s}{2}}\eta,\\
+ U(x,r,t)=e^{\beta s}w(y,s),\qquad u(x,t)=e^{\beta s}w_0(y',s).
+\end{gathered}
+\end{equation}
+Here $r$ is the physical extension variable. The bulk operator in similarity variables
+is obtained by differentiating $\rho=\eta^b e^{-(|y'|^2+\eta^2)/4}$:
+\begin{align}
+ \rho^{-1}\diverg(\rho\nabla w)
+ &=\Delta_{y'}w+w_{\eta\eta}+\nabla\log\rho\cdot\nabla w\notag\\
+ &=\Delta_{y'}w+w_{\eta\eta}
+   -\tfrac12y'\cdot\nabla_{y'}w+(b\eta^{-1}-\tfrac12\eta)w_\eta .
+ \label{eq:similarity-divergence}
+\end{align}
+Combining this identity with the time and flux scaling of Lemma~\ref{lem:scaling}
+gives the system
+\begin{equation}\label{eq:similarity}
+\begin{cases}
+ w_s=\rho^{-1}\diverg(\rho\nabla w)-\beta w, & (y,s)\in\HH\times\R,\\[2pt]
+ -\displaystyle\lim_{\eta\downarrow0}\eta^b w_\eta=d_\sigma w_0^p,\qquad
+ w_0(y',s)=w(y',0,s), & (y',s)\in\R^n\times\R .
+\end{cases}
+\end{equation}
+The flux in \eqref{eq:similarity} is understood in the energy sense of
+Definition \ref{def:weak} below. The word \emph{canonical} in the statement of Theorem
+\ref{thm:main} means the following: one first recovers $u$ on $t<0$ from the trace by
+\begin{equation}\label{eq:trace-recovery}
+ u(x,t)=(-t)^{-\beta}w_0\bigl(x/\sqrt{-t},-\log(-t)\bigr),
+\end{equation}
+and then extends it by the causal Poisson kernel of Appendix \ref{app:extension} and
+rescales. Thus $w$ is not an arbitrary half-space function with the same trace.
+
+\begin{definition}[Weak solution]\label{def:weak}
+We say that $w\in L^2_{\mathrm{loc}}(ds;X)\cap C_{\mathrm{loc}}(ds;H_0)$ is an energy weak
+solution of \eqref{eq:similarity} if, for every $g\in X$ and in the sense of distributions
+in $s$,
+\begin{equation}\label{eq:weak-energy}
+ \frac{\dd}{\dd s}\ip{w}{g}
+ =-\int\nabla w\cdot\nabla g\dd\mu-\beta\ip{w}{g}
+ +d_\sigma\int w_0^p\,g_0\dd\gamma .
+\end{equation}
+\end{definition}
+
+The kernel formula \eqref{eq:causal-similar-kernel} gives
+$0\le w(y,s)\le M$ whenever $0\le w_0\le M$.
+
+\subsection*{The equilibrium and the linearization}
+
+Write $\Phi$ for the stationary profile with trace $\kappa$ and $\psi$ for the positive
+eigenfunction of its linearization, and set
+\begin{equation}\label{eq:Phi-psi}
+ \Phi=\kappa P_\beta,\qquad \psi=P_{\beta+1},\qquad
+ S=\int_{\HH}\psi^2\dd\mu\in(0,\infty),
+\end{equation}
+where the vertical profiles are
+\begin{equation}\label{eq:vertical-profile}
+ P_q(\eta)=\frac{1}{\Gamma(\sigma)}\int_0^\infty e^{-z}z^{\sigma-1}
+ \Bigl(1+\frac{\eta^2}{4z}\Bigr)^{-q}\dd z .
+\end{equation}
+With $Bf=(\omega f')'/\omega$, Proposition~\ref{prop:profiles} gives
+$BP_q=qP_q$ and the outward flux
+$d_\sigma F(q)$. In particular, $(B-\beta)\Phi=0$ and the flux of $\Phi$ is
+$d_\sigma\kappa F(\beta)=d_\sigma\kappa^p$. For the linearized flux,
+\begin{align}
+ F(\beta+1)
+ &=\frac{\Gamma(\beta+1+\sigma)}{\Gamma(\beta+1)}
+ =\frac{\beta+\sigma}{\beta}\frac{\Gamma(\beta+\sigma)}{\Gamma(\beta)}
+ =pF(\beta),\label{eq:F-relation}\\
+ -\lim_{\eta\downarrow0}\eta^b\psi'(\eta)
+ &=d_\sigma F(\beta+1)=d_\sigma p\kappa^{p-1}.\label{eq:psi-flux-main}
+\end{align}
+
+We write
+\begin{equation}\label{eq:v-N}
+ v=w-\Phi,\qquad v_0=w_0-\kappa,\qquad
+ N(v_0)=(\kappa+v_0)^p-\kappa^p-p\kappa^{p-1}v_0 ,
+\end{equation}
+Convexity gives $N\ge0$. On $|\xi|\le\kappa/2$, Taylor's integral formula gives
+\begin{equation}\label{eq:N-taylor}
+ N(\xi)=p(p-1)\xi^2\int_0^1 (1-a)(\kappa+a\xi)^{p-2}\dd a .
+\end{equation}
+The integral is bounded since $\kappa+a\xi\ge\kappa/2$. On the remainder of the bounded
+trace range, $|\xi|^2\ge\kappa^2/4$ and $N$ is bounded. Thus $0\le N(\xi)\le C|\xi|^2$
+on the entire trace range, including the case $1<p<2$.
+
+\begin{lemma}\label{lem:A}
+Let $k=d_\sigma p\kappa^{p-1}$ and define the symmetric form
+\begin{equation}\label{eq:form-A}
+ \mathfrak a(f,g)=-\int\nabla f\cdot\nabla g\dd\mu-\beta\ip{f}{g}
+ +k\int f_0g_0\dd\gamma,\qquad f,g\in X .
+\end{equation}
+The form $-\mathfrak a$ is closed and bounded below and defines the self-adjoint operator $-A$
+on $H_0$. In particular, $A$ is bounded above and has compact resolvent.
+Moreover $v$ satisfies the following identity in $X^*$ for almost every $s$:
+\begin{equation}\label{eq:weak-perturbation}
+ v_s=Av+d_\sigma\Tr^*N(v_0),
+\end{equation}
+where $\Tr^*:L^2(d\gamma)\to X^*$ is the adjoint of the trace.
+\end{lemma}
+
+\begin{proof}
+The trace estimate \eqref{eq:vertical-trace} below shows that for every $\delta>0$ there is
+$C_\delta$ such that $\|f_0\|_2^2\le\delta\|f\|_X^2+C_\delta\|f\|_{H_0}^2$.
+For a shift $C_A>0$, use \eqref{eq:form-A} to obtain
+\begin{align}
+ -\mathfrak a(f,f)+C_A\|f\|_{H_0}^2
+ &=\|\nabla f\|_{H_0}^2+(\beta+C_A)\|f\|_{H_0}^2-k\|f_0\|_2^2\notag\\
+ &\ge(1-k\delta)\|\nabla f\|_{H_0}^2
+     +(\beta+C_A-k\delta-kC_\delta)\|f\|_{H_0}^2 .
+ \label{eq:shifted-form-coercivity}
+\end{align}
+Choose $k\delta<1/2$ and then $C_A$ so that the second coefficient is also at
+least $1/2$. The upper bound follows by dropping $-k\|f_0\|_2^2$. The shifted
+form norm is therefore equivalent to $\|\cdot\|_X$, so $-\mathfrak a$ is closed
+and bounded below. For $f\in D(A)$, $\mathfrak a(f,g)=(Af,g)_{H_0}$;
+on all of $X$, the form defines $A:X\to X^*$.
+
+To prove compactness of $X\hookrightarrow H_0$, let $P_{\le m}$ project onto
+tangential Hermite degrees at most $m$. The Hermite energy sum gives
+$\|(I-P_{\le m})f\|_{H_0}^2\le 2(m+1)^{-1}\|\nabla_{y'}f\|_{H_0}^2$.
+For fixed $m$, the finitely many vertical coefficient functions of $P_{\le m}f$ are
+bounded in $H^1(\omega)$ and relatively compact in $L^2(\omega)$, by the embedding
+proved in Lemma \ref{lem:vertical-compact}. The high-degree tail is uniformly small on
+the unit ball of $X$, proving compactness. Since $(C-A)^{-1}:H_0\to X$ is bounded for
+large $C$ by the shifted form estimate, the resolvent on $H_0$ is compact.
+
+Subtracting the stationary weak equation for $\Phi$ from
+\eqref{eq:weak-energy} gives, for each $g\in X$,
+\begin{align}
+ \frac{\dd}{\dd s}\ip{v}{g}
+ &= -\int\nabla v\cdot\nabla g\dd\mu-\beta\ip{v}{g}
+    +d_\sigma\int\bigl[(\kappa+v_0)^p-\kappa^p\bigr]g_0\dd\gamma\notag\\
+ &= -\int\nabla v\cdot\nabla g\dd\mu-\beta\ip{v}{g}
+    +k\int v_0g_0\dd\gamma+d_\sigma\int N(v_0)g_0\dd\gamma\notag\\
+ &=\mathfrak a(v,g)+d_\sigma\langle\Tr^*N(v_0),g\rangle_{X^*,X}.
+ \label{eq:detailed-weak-perturbation}
+\end{align}
+\end{proof}
+
+\section{The two endpoint limits}\label{step:ends}
+
+\subsection*{A mixed-increment estimate for the boundary trace}
+
+In the proof of \cite[Proposition 4.2]{SWWY}, the term $I_{12}$ involves both a
+time increment and a tangential space increment. We derive the bound for this term
+without the time H\"older estimate for the spatial gradient in \cite[(2.5)]{SWWY}.
+The endpoint classification and terminal rigidity are used as cited theorems.
+
+Set the terminal time to $T=0$ and let $u$ be recovered from $w_0$ as in
+Appendix~\ref{app:extension}. Fix
+\begin{equation}\label{eq:end-theta}
+ \frac{1+\sigma}{2}<\vartheta<\min\{1,\sigma+\tfrac12\}.
+\end{equation}
+The interval is nonempty. The exponent $2\vartheta-2\sigma$ is strictly between
+$0$ and $1$, and $1<2\vartheta<2$.
+
+For $\lambda>0$, put $u_\lambda(x,t)=\lambda^{2\beta}u(\lambda x,\lambda^2t)$.
+These functions solve the same equation and satisfy
+$0\le u_\lambda(x,t)\le M(-t)^{-\beta}$. We claim the uniform bound
+\begin{equation}\label{eq:end-uniform-holder}
+ \sup_{\lambda>0,\ z\in\R^n}
+ \|u_\lambda\|_{C^{2\vartheta,\vartheta}_{x,t}
+ (B_1(z)\times[-2,-1])}\le C .
+\end{equation}
+Apply the localization and mollification argument of Appendix~\ref{app:extension}
+to $u_\lambda$ on fixed nested cylinders. The bound $u_\lambda\le 2^\beta M$ for the
+relevant past times makes both the localized forcing and the separated tail of
+\eqref{eq:regularity-localization} uniform in $z$ and $\lambda$. Iterating
+\cite[Theorem 1.20]{ST}, with the exponents increasing by less than $\sigma$ up to
+$2\vartheta$ and avoiding $1-2\sigma$ as an input so that no output exponent equals
+$1$, gives the $C^{2\vartheta,\vartheta}_{x,t}$ bound on the inner cylinders and
+proves \eqref{eq:end-uniform-holder}.
+
+For $0<h\le1/2$ take $\lambda=e^{-(s+h)/2}$. Then
+\[
+ w_0(z,s+h)=u_\lambda(z,-1),\qquad
+ w_0(z,s)=e^{\beta h}u_\lambda(e^{h/2}z,-e^h).
+\]
+Subtracting these two values gives
+\begin{align}
+ \delta_h w_0(z,s)
+ &=u_\lambda(z,-1)-u_\lambda(z,-e^h)\notag\\
+ &\quad+u_\lambda(z,-e^h)-u_\lambda(e^{h/2}z,-e^h)
+   +(1-e^{\beta h})u_\lambda(e^{h/2}z,-e^h).
+ \label{eq:end-rescaled-difference}
+\end{align}
+The three terms are bounded respectively by $C(e^h-1)^\vartheta$,
+$C(e^{h/2}-1)|z|$ and $C|e^{\beta h}-1|$. Thus
+\begin{equation}\label{eq:end-time-increment}
+ |\delta_h w_0(z,s)|\le C(1+|z|)h^\vartheta,
+ \qquad \delta_h w_0(z,s)=w_0(z,s+h)-w_0(z,s).
+\end{equation}
+At each fixed time, normalizing at that time also gives a uniform
+spatial $C^{2\vartheta-1}$ bound for $\nabla_z w_0$ on unit balls.
+
+Write $f=\delta_h w_0(\cdot,s)$. For a coordinate unit vector $e_i$ and
+$r=\sqrt h$, the fundamental theorem of calculus gives
+\begin{align}
+ \frac{f(z+re_i)-f(z)}r-\partial_i f(z)
+ &=\int_0^1[\partial_i f(z+are_i)-\partial_i f(z)]\dd a, \notag\\
+ \left|\frac{f(z+re_i)-f(z)}r-\partial_i f(z)\right|
+ &\le 2Cr^{2\vartheta-1}\int_0^1a^{2\vartheta-1}\dd a
+   =\frac{C}{\vartheta}r^{2\vartheta-1}.
+ \label{eq:end-difference-quotient}
+\end{align}
+Here the spatial H\"older bound is applied separately at $s$ and $s+h$.
+By \eqref{eq:end-time-increment},
+\begin{align}
+ |\partial_i f(z)|
+ &\le \frac{|f(z+re_i)|+|f(z)|}{r}+Cr^{2\vartheta-1} \notag\\
+ &\le C(2+|z+re_i|+|z|)\frac{h^\vartheta}{\sqrt h}
+       +C(\sqrt h)^{2\vartheta-1}
+ \le C(1+|z|)h^{\vartheta-1/2}.\label{eq:end-increment-gradient}
+\end{align}
+Now
+\begin{align}
+ f(z)-f(\zeta)
+ &=\int_0^1\nabla f\bigl((1-a)\zeta+az\bigr)\cdot(z-\zeta)\dd a,\notag\\
+ |f(z)-f(\zeta)|
+ &\le C h^{\vartheta-1/2}|z-\zeta|
+   \int_0^1(1+(1-a)|\zeta|+a|z|)\dd a\notag\\
+ &=C h^{\vartheta-1/2}|z-\zeta|(1+(|\zeta|+|z|)/2).
+ \label{eq:end-segment}
+\end{align}
+The direct sum of the bounds for $|f(z)|$ and $|f(\zeta)|$ is at most
+$C(1+|z|+|\zeta|)h^\vartheta$. Taking the smaller bound gives
+\begin{equation}\label{eq:end-mixed-increment}
+ |f(z)-f(\zeta)|\le
+ C(1+|z|+|\zeta|)h^{\vartheta-1/2}\min\{\sqrt h,|z-\zeta|\}.
+\end{equation}
+
+Write the kernel of $I_{12}$ in \cite[Section 4]{SWWY} as
+$m(\tau)p_\tau(z,\zeta)$, with
+\[
+ m(\tau)=\frac{e^{(\beta+\sigma)\tau}}{|\Gamma(-\sigma)|(1-e^\tau)^{1+\sigma}},
+ \qquad \tau<0 ,
+\]
+and $p_\tau$ the Mehler transition density. Let $Z,Y$ be independent with
+law $N(0,2I_n)$, and set $\Xi=e^{\tau/2}Z+\sqrt{1-e^\tau}\,Y$. Then
+$(Z,\Xi)$ has law $d\gamma(z)p_\tau(z,\zeta)\dd\zeta$, and
+\begin{align}
+ \operatorname{Cov}(\Xi)&=2(e^\tau+1-e^\tau)I_n=2I_n,\notag\\
+ \operatorname{Cov}(Z-\Xi)
+ &=2\bigl[(1-e^{\tau/2})^2+1-e^\tau\bigr]I_n
+ =4(1-e^{\tau/2})I_n.\label{eq:end-covariance}
+\end{align}
+Writing $\mathbb E|Y|^4=\sum_i\mathbb E Y_i^4+
+2\sum_{i<j}\mathbb E Y_i^2\,\mathbb E Y_j^2=12n+4n(n-1)$ gives
+\begin{align}
+ \mathbb E|Z-\Xi|^4
+ &=\bigl[2(1-e^{\tau/2})\bigr]^2\mathbb E|Y|^4
+ =16n(n+2)(1-e^{\tau/2})^2,\notag\\
+ \mathbb E\bigl[(1+|Z|+|\Xi|)^2|Z-\Xi|^2\bigr]
+ &\le \bigl[\mathbb E(1+|Z|+|\Xi|)^4\bigr]^{1/2}
+       \bigl[\mathbb E|Z-\Xi|^4\bigr]^{1/2}\notag\\
+ &\le C(1-e^{\tau/2})\le C(1-e^\tau).
+ \label{eq:end-gaussian-moments}
+\end{align}
+Both $\mathbb E(1+|Z|+|\Xi|)^2$ and the fourth moment in the last display
+are uniformly bounded, by the fixed Gaussian marginals.
+Using our time increment convention does not change the square in $I_{12}$:
+\begin{equation}\label{eq:end-I12-definition}
+ I_{12}=\frac{1}{4h}\int_{s_1}^{s_2}\int_{-\infty}^{0}
+ \iint_{\R^n\times\R^n}
+ |f(z)-f(\zeta)|^2 m(\tau)p_\tau(z,\zeta)
+ e^{-|z|^2/4}\dd\zeta\dd z\dd\tau\dd s .
+\end{equation}
+Here $f=\delta_h w_0(\cdot,s)$ as above. By \eqref{eq:end-mixed-increment} and the
+two Gaussian moment bounds,
+\begin{equation}\label{eq:end-I12}
+ |I_{12}|\le C_{s_1,s_2}h^{2\vartheta-2}
+ \int_{-\infty}^0 m(\tau)\min\{h,1-e^\tau\}\dd\tau.
+\end{equation}
+The exponential factor in $m$ is essential. With $q=1-e^\tau$,
+the integral in \eqref{eq:end-I12} is
+\begin{equation}\label{eq:end-memory-integral}
+ \frac1{|\Gamma(-\sigma)|}\int_0^1
+ \min\{h,q\}\,q^{-1-\sigma}(1-q)^{\beta+\sigma-1}\dd q
+ \le C h^{1-\sigma}.
+\end{equation}
+For $h\le1/2$, splitting $(0,1)$ at $h$ and $1/2$, the three pieces are at most
+$h^{1-\sigma}/(1-\sigma)$, $h^{1-\sigma}/\sigma$ and $C h^{1-\sigma}$.
+Thus \eqref{eq:end-I12} is bounded by $C_{s_1,s_2}h^{2\vartheta-2}h^{1-\sigma}
+=C_{s_1,s_2}h^{2\vartheta-1-\sigma}$, which tends to zero by \eqref{eq:end-theta}.
+
+\subsection*{The endpoint reduction}
+
+\begin{lemma}[Endpoint limits]\label{lem:ends}
+Let $w$ be as in Theorem \ref{thm:main}. Then the limits
+$w_0(\cdot,s)$ as $s\to-\infty$ and as $s\to+\infty$ exist locally uniformly, and each of
+them is either $0$ or $\kappa$. Moreover, if the limit at $s\to+\infty$ equals $\kappa$,
+then $w_0\equiv\kappa$.
+\end{lemma}
+
+\begin{proof}
+By \cite[Proposition 5.3]{SWWY} and the correspondence of Appendix \ref{app:extension}
+between energy weak solutions and distributional weak solutions, the two limits exist
+locally uniformly and belong to $\{0,\kappa,-\kappa\}$. Nonnegativity of $w_0$
+leaves only $0$ and $\kappa$. No passage to the limit in the extended flux is needed.
+
+If the limit at $s\to+\infty$ is $\kappa$, then
+\[
+ \limsup_{t\uparrow0}(-t)^\beta u(0,t)=\lim_{s\to+\infty}w_0(0,s)=\kappa>0 ,
+\]
+so the nondegeneracy condition of \cite[Theorem 1.2]{SWWY} holds. Going back to similarity
+variables and using nonnegativity gives $w_0\equiv\kappa$.
+\end{proof}
+
+\begin{lemma}[Zero past limit]\label{lem:zero-end}
+Assume that $w_0(\cdot,s)\to0$ uniformly on every compact subset of $\R^n$ as
+$s\to-\infty$. Then $w\equiv0$.
+\end{lemma}
+
+\begin{proof}
+The compactness of the trace map $\Tr:X\to L^2(d\gamma)$ proved in Lemma
+\ref{lem:compact-trace} does not use any property of the endpoints. Set
+$m_s(y')=\sqrt{d_\sigma w_0(y',s)^{p-1}}$. The multiplication operator $g\mapsto m_sg$ is
+uniformly bounded on $L^2(d\gamma)$ and converges strongly to zero by dominated
+convergence. Let $K_T=\overline{\{\Tr f:\|f\|_X\le1\}}$ and let $g_1,\dots,g_N$ be a finite
+$\eps$-net of $K_T$. If $\|g-g_j\|_2<\eps$ then
+\[
+ \|m_sg\|_2\le\|m_sg_j\|_2+\|m_s\|_\infty\eps ,
+\]
+with $\|m_s\|_\infty\le(d_\sigma M^{p-1})^{1/2}$. Consequently,
+\begin{align}
+ \limsup_{s\to-\infty}\sup_{g\in K_T}\|m_sg\|_2
+ &\le \limsup_{s\to-\infty}\max_{1\le j\le N}\|m_sg_j\|_2
+        +(d_\sigma M^{p-1})^{1/2}\eps\notag\\
+ &=(d_\sigma M^{p-1})^{1/2}\eps .
+ \label{eq:zero-trace-net}
+\end{align}
+For the equality, each squared norm equals
+$d_\sigma\int w_0^{p-1}|g_j|^2\dd\gamma$ and tends to zero by dominated
+convergence. Letting $\eps\downarrow0$ and using
+$\|m_s f_0\|_2^2=d_\sigma\int w_0^{p-1}|f_0|^2\dd\gamma$ gives
+\begin{equation}\label{eq:vanishing-boundary-form}
+ d_\sigma\int w_0^{p-1}|f_0|^2\dd\gamma\le a(s)\|f\|_X^2\quad\text{for all } f\in X,
+ \qquad a(s)\longrightarrow0 .
+\end{equation}
+
+Since $w_s\in L^2_{\mathrm{loc}}(ds;X^*)$, the chain rule in the Hilbert triple
+$X\subset H_0\subset X^*$ applied to the energy identity \eqref{eq:weak-energy} with $g=w$
+gives
+\begin{equation}\label{eq:zero-test-energy}
+ \tfrac12\bigl(\|w\|_{H_0}^2\bigr)'
+ =-\|\nabla w\|_{H_0}^2-\beta\|w\|_{H_0}^2+d_\sigma\int w_0^{p+1}\dd\gamma .
+\end{equation}
+For $s$ sufficiently negative we have $a(s)\le\min\{1/2,\beta/2\}$, and since
+$\|w\|_X^2=\|w\|_{H_0}^2+\|\nabla w\|_{H_0}^2$, the two relations give
+\begin{align}
+ \tfrac12\bigl(\|w\|_{H_0}^2\bigr)'
+ &=-\|\nabla w\|_{H_0}^2-\beta\|w\|_{H_0}^2+\|m_s w_0\|_2^2\notag\\
+ &\le-(1-a(s))\|\nabla w\|_{H_0}^2-(\beta-a(s))\|w\|_{H_0}^2
+ \le-\tfrac\beta2\|w\|_{H_0}^2 ,
+ \label{eq:zero-end-diff}\\
+ \|w(s)\|_{H_0}^2&\le e^{-\beta(s-r)}\|w(r)\|_{H_0}^2
+ \qquad(r\le s\ \text{sufficiently negative}).\label{eq:zero-end-gronwall}
+\end{align}
+Since $\|w(r)\|_{H_0}^2\le M^2\mu(\HH)$ is uniformly bounded in $r$, letting
+$r\to-\infty$ in \eqref{eq:zero-end-gronwall} yields $\|w(s)\|_{H_0}^2=0$ for each
+sufficiently negative $s$. The trace estimate and the forward Gronwall inequality
+then extend this equality to all later times. To continue forward, choose $\eps>0$ with
+$d_\sigma M^{p-1}\eps\le1/2$. By Lemma~\ref{lem:compact-trace},
+\begin{align}
+ \tfrac12(\|w\|_{H_0}^2)'
+ &=-\|\nabla w\|_{H_0}^2-\beta\|w\|_{H_0}^2
+       +d_\sigma\int w_0^{p-1}w_0^2\dd\gamma\notag\\
+ &\le-\|\nabla w\|_{H_0}^2-\beta\|w\|_{H_0}^2
+   +d_\sigma M^{p-1}\bigl[\eps\|\nabla w\|_{H_0}^2+
+                        (\eps+C_\eps)\|w\|_{H_0}^2\bigr]\notag\\
+ &\le-\tfrac12\|\nabla w\|_{H_0}^2+C\|w\|_{H_0}^2 .
+ \label{eq:zero-forward-test}
+\end{align}
+For any $s_*$ with $w(s_*)=0$, integration gives
+\[
+ \|w(s)\|_{H_0}^2\le e^{2C(s-s_*)}\|w(s_*)\|_{H_0}^2=0,\qquad s\ge s_* .
+\]
+\end{proof}
+
+If $w_0$ is neither identically $0$ nor identically $\kappa$, the two lemmas give
+\begin{equation}\label{eq:end-limits}
+ w_0(\cdot,s)\to\kappa\quad(s\to-\infty),\qquad
+ w_0(\cdot,s)\to0\quad(s\to+\infty) .
+\end{equation}
+We also need convergence of the extension, $v(s)\to0$ in $H_0$ as $s\to-\infty$.
+In \eqref{eq:poisson-extension}, put $h=e^{-s}\tau$ and
+$Z\sim N(0,I_n)$. With $x=e^{-s/2}y'$ and $r=e^{-s/2}\eta$, the change of variables gives
+\begin{align}
+ r^{2\sigma}h^{-1-\sigma}\dd h
+ &=\eta^{2\sigma}\tau^{-1-\sigma}\dd\tau,\qquad
+ \frac{r^2}{4h}=\frac{\eta^2}{4\tau},\notag\\
+ \frac{x+\sqrt{2h}Z}{\sqrt{-(t-h)}}
+ &=\frac{y'+\sqrt{2\tau}Z}{\sqrt{1+\tau}},\qquad
+ -\log(-(t-h))=s-\log(1+\tau),\notag\\
+ e^{-\beta s}u(x+\sqrt{2h}Z,t-h)
+ &=(1+\tau)^{-\beta}
+ w_0\Bigl(\frac{y'+\sqrt{2\tau}Z}{\sqrt{1+\tau}},\,s-\log(1+\tau)\Bigr).
+ \label{eq:causal-kernel-change}
+\end{align}
+Taking the spatial heat average, we obtain
+\begin{equation}\label{eq:causal-similar-kernel}
+ w(y,s)=\frac{\eta^{2\sigma}}{4^\sigma\Gamma(\sigma)}
+ \int_0^\infty\frac{e^{-\eta^2/(4\tau)}}{\tau^{1+\sigma}(1+\tau)^\beta}
+ \mathbb{E}\Bigl[
+ w_0\Bigl(\frac{y'+\sqrt{2\tau}Z}{\sqrt{1+\tau}},\,s-\log(1+\tau)\Bigr)
+ \Bigr]\dd\tau .
+\end{equation}
+With $z=\eta^2/(4\tau)$, the kernel without $(1+\tau)^{-\beta}$ has mass
+\begin{align}
+ \frac{\eta^{2\sigma}}{4^\sigma\Gamma(\sigma)}
+ \int_0^\infty e^{-\eta^2/(4\tau)}\frac{\dd\tau}{\tau^{1+\sigma}}
+ &=\frac1{\Gamma(\sigma)}\int_0^\infty e^{-z}z^{\sigma-1}\dd z
+ =\frac{\Gamma(\sigma)}{\Gamma(\sigma)}=1 .
+ \label{eq:causal-kernel-mass}
+\end{align}
+As $(1+\tau)^{-\beta}\le1$, this gives $0\le w\le M$. By dominated convergence and
+\eqref{eq:end-limits}, for $\eta>0$,
+\begin{align}
+ \lim_{s\to-\infty}w(y,s)
+ &=\frac{\kappa\eta^{2\sigma}}{4^\sigma\Gamma(\sigma)}
+   \int_0^\infty e^{-\eta^2/(4\tau)}
+      (1+\tau)^{-\beta}\frac{\dd\tau}{\tau^{1+\sigma}}\notag\\
+ &=\frac{\kappa}{\Gamma(\sigma)}\int_0^\infty
+     e^{-z}z^{\sigma-1}\Bigl(1+\frac{\eta^2}{4z}\Bigr)^{-\beta}\dd z
+ =\kappa P_\beta(\eta)=\Phi(\eta),
+ \label{eq:causal-past-limit}
+\end{align}
+The convergence in $H_0$ follows from the same domination:
+\begin{equation}\label{eq:causal-H0-limit}
+ \lim_{s\to-\infty}\|v(s)\|_{H_0}^2
+ =\int_{\HH}\lim_{s\to-\infty}|w(y,s)-\Phi(y)|^2\dd\mu=0 .
+\end{equation}
+Indeed $|w-\Phi|^2\le(M+\kappa)^2$ and $\mu(\HH)<\infty$.
+The remaining steps concern this nonstationary case.
+
+\section{Robin spectrum, boundary estimates and the trichotomy}\label{step:linear}
+
+\subsection{The vertical eigenvalue problem}
+
+\begin{lemma}[Vertical trace estimate]\label{lem:vertical-trace}
+For every $0<\delta<1/2$ and every $g\in H^1((0,\infty),\omega\dd\eta)$,
+\begin{equation}\label{eq:vertical-trace}
+ |g(0)|^2\le C\delta^{-1-b}\|g\|_{L^2(\omega)}^2
+ +C\delta^{1-b}\|g'\|_{L^2(\omega)}^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On each interval strictly inside $(0,\infty)$ we use the absolutely
+continuous representative of $g$. For $0<t<r\le1$,
+\begin{align*}
+ |g(r)-g(t)|^2
+ &=\left|\int_t^r (g'\sqrt{\omega})\,\omega^{-1/2}\dd\eta\right|^2\\
+ &\le\int_t^r|g'|^2\omega\dd\eta\int_t^r\eta^{-b}e^{\eta^2/4}\dd\eta
+ \le e^{1/4}\frac{r^{1-b}-t^{1-b}}{1-b}\|g'\|_{L^2(\omega)}^2 .
+\end{align*}
+As $b<1$, this proves that $g(0)=\lim_{t\downarrow0}g(t)$ exists.
+Now let $\delta\le r\le2\delta$. Taking $t\downarrow0$,
+\begin{align*}
+ |g(0)|^2
+ &=\left|g(r)-\int_0^r g'(\eta)\dd\eta\right|^2\\
+ &\le2|g(r)|^2+
+ \frac{2 e^{1/4}(2\delta)^{1-b}}{1-b}\|g'\|_{L^2(\omega)}^2,\\
+ \int_\delta^{2\delta}\omega(r)\dd r
+ &\ge e^{-1/4}\int_\delta^{2\delta}r^b\dd r
+ =e^{-1/4}\frac{2^{1+b}-1}{1+b}\delta^{1+b}.
+\end{align*}
+Averaging the first estimate with respect to $\omega(r)\dd r$ and using
+the second one gives
+\begin{align*}
+ |g(0)|^2
+ &=\frac{\int_\delta^{2\delta}|g(0)|^2\omega(r)\dd r}
+          {\int_\delta^{2\delta}\omega(r)\dd r}\\
+ &\le 2e^{1/4}\frac{1+b}{2^{1+b}-1}\delta^{-1-b}
+       \int_\delta^{2\delta}|g(r)|^2\omega(r)\dd r
+      +\frac{2^{2-b}e^{1/4}}{1-b}\delta^{1-b}\|g'\|_{L^2(\omega)}^2 .
+\end{align*}
+The constants are finite since $-1<b<1$. Integrating in $y'$ gives
+\begin{equation}\label{eq:full-vertical-trace}
+ \|\Tr f\|_2^2
+ \le C\delta^{-1-b}\|f\|^2+C\delta^{1-b}\|\partial_\eta f\|^2 .
+\end{equation}
+\end{proof}
+
+The form with constant Robin coefficient $k>0$,
+\begin{equation}\label{eq:vertical-form}
+ \mathfrak b_k[g,h]=\int_0^\infty g'\overline{h'}\,\omega\dd\eta-k\,g(0)\overline{h(0)},
+ \qquad D(\mathfrak b_k)=H^1((0,\infty),\omega\dd\eta),
+\end{equation}
+is closed and bounded below. Indeed, choose $\delta$ so that
+$kC\delta^{1-b}\le1/2$ in \eqref{eq:vertical-trace} and then choose
+$C_k\ge1+kC\delta^{-1-b}$. We obtain
+\begin{align*}
+ \mathfrak b_k[g,g]+C_k\|g\|_{L^2(\omega)}^2
+ &\ge (1-kC\delta^{1-b})\|g'\|_{L^2(\omega)}^2
+      +(C_k-kC\delta^{-1-b})\|g\|_{L^2(\omega)}^2\\
+ &\ge\tfrac12\|g'\|_{L^2(\omega)}^2+\|g\|_{L^2(\omega)}^2 .
+\end{align*}
+The reverse bound follows by dropping the nonpositive trace term. The operator
+associated with $\mathfrak b_k$ is denoted by $-B_k$. Thus $B_k$ is bounded
+above and has differential expression $\omega^{-1}(\omega g')'$ and
+boundary condition $-\lim_{\eta\downarrow0}\omega g'=kg(0)$ in the form sense.
+
+For the form core, take $g_\eps=g(\eps)$ on $[0,\eps]$ and $g_\eps=g$
+elsewhere. The estimate for $g(r)-g(t)$ above gives
+\begin{align*}
+ \|g-g_\eps\|_{L^2(\omega)}^2
+ &=\int_0^\eps |g(r)-g(\eps)|^2\omega(r)\dd r\\
+ &\le C\eps^{1-b}\|g'\|_{L^2(\omega)}^2\int_0^\eps r^b\dd r
+ \le C\eps^2\|g'\|_{L^2(\omega)}^2,\\
+ \|g'-g_\eps'\|_{L^2(\omega)}^2
+ &=\int_0^\eps |g'|^2\omega\dd r\longrightarrow0 .
+\end{align*}
+Multiplying by a cutoff equal to one on $[0,R]$, vanishing past $2R$ and
+with derivative bounded by $C/R$, changes the squared norm by at most
+$C\int_R^\infty (|g|^2+|g'|^2)\omega\dd\eta$ for $R\ge1$. Smoothing away
+from zero now gives a core of smooth, compactly supported functions on $[0,\infty)$.
+
+\begin{lemma}[Compactness of the vertical resolvent]\label{lem:vertical-compact}
+The embedding $H^1(\omega)\hookrightarrow L^2(\omega)$ is compact.
+In particular, $B_k$ has compact resolvent.
+\end{lemma}
+
+\begin{proof}
+Near the origin, a bounded family in $H^1(\omega)$ is equicontinuous and uniformly bounded
+on $[0,1]$, since $|g(r)-g(r')|\le C(\int_{r'}^r\omega^{-1})^{1/2}$; on compact intervals
+away from the origin one uses one-dimensional compactness. For a smooth, compactly
+supported $g$, the identity $(\eta\omega)'=(1+b-\eta^2/2)\omega$ gives
+\begin{equation}\label{eq:vertical-moment}
+\begin{aligned}
+ \tfrac12\int_0^\infty\eta^2|g|^2\omega\dd\eta
+ &=(1+b)\|g\|_{L^2(\omega)}^2-\int_0^\infty |g|^2(\eta\omega)'\dd\eta\\
+ &=(1+b)\|g\|_{L^2(\omega)}^2
+   +2\operatorname{Re}\int_0^\infty\eta\overline g g'\omega\dd\eta\\
+ &\le (1+b)\|g\|_{L^2(\omega)}^2
+   +\tfrac14\int_0^\infty\eta^2|g|^2\omega\dd\eta+4\|g'\|_{L^2(\omega)}^2 .
+\end{aligned}
+\end{equation}
+The boundary term at zero vanishes since $1+b>0$. Absorbing the moment on the
+right and passing by density and Fatou's lemma yields
+$\int_R^\infty |g|^2\omega\dd\eta\le CR^{-2}\|g\|_{H^1(\omega)}^2$.
+Local compactness and this uniform tail estimate prove the claim.
+\end{proof}
+
+\begin{lemma}[The eigenfunction $\psi$]\label{lem:psi-eigen}
+Let $k=d_\sigma p\kappa^{p-1}$. Then $\psi=P_{\beta+1}\in D(B_k)$ and
+$B_k\psi=(\beta+1)\psi$.
+\end{lemma}
+
+\begin{proof}
+Proposition~\ref{prop:profiles} gives $\psi\in H^1(\omega)$ and $\psi(0)=1$,
+and \eqref{eq:psi-flux-main} gives
+$-\lim_{\eta\downarrow0}\omega(\eta)\psi'(\eta)=k$.
+For a real smooth compactly supported test function $g$ on $[0,\infty)$,
+\begin{equation}\label{eq:vertical-eigenvalue}
+\begin{aligned}
+ -\mathfrak b_k[\psi,g]
+ &=\lim_{\eps\downarrow0}\left\{
+ \int_\eps^\infty(\omega\psi')'g\dd\eta+
+ \omega(\eps)\psi'(\eps)g(\eps)\right\}+k\psi(0)g(0)\\
+ &=(\beta+1)\int_0^\infty\psi g\,\omega\dd\eta-kg(0)+kg(0)\\
+ &=(\beta+1)\int_0^\infty\psi g\,\omega\dd\eta .
+\end{aligned}
+\end{equation}
+Density in the form norm and continuity of the trace extend this identity to all
+$g\in H^1((0,\infty),\omega\dd\eta)$. Hence $\psi\in D(B_k)$ and $B_k\psi=(\beta+1)\psi$.
+\end{proof}
+
+Suppose there were a second positive eigenvector $\varphi$ orthogonal to
+$\psi$, with $B_k\varphi=\nu\varphi$, $\nu>0$. This includes the case of a
+multiple eigenvalue $\nu=\beta+1$. Since $\psi(0)=1$, the function
+$g=\varphi-\varphi(0)\psi$ has trace zero and is nonzero by orthogonality.
+Computing the same quadratic form in the two ways gives
+\begin{align}
+ -\mathfrak b_k[g,g]
+ &=-\int_0^\infty |g'|^2\omega\dd\eta+k|g(0)|^2
+ =-\int_0^\infty |g'|^2\omega\dd\eta\le0,\notag\\
+ -\mathfrak b_k[g,g]
+ &=(B_kg,g)_{L^2(\omega)}
+ =\nu\|\varphi\|_{L^2(\omega)}^2
+   +(\beta+1)|\varphi(0)|^2\|\psi\|_{L^2(\omega)}^2>0.
+ \label{eq:robin-positive-unique}
+\end{align}
+This is impossible. Compactness of the resolvent then shows that $\beta+1$
+is simple and that all other vertical spectral values are nonpositive.
+
+\subsection{The tangential Hermite decomposition}
+
+Write $h_\alpha$ for the normalized Hermite polynomials in $L^2(d\gamma)$
+with the following generating function ($t\in\R^n$):
+\[
+ G(y',t)=e^{y'\cdot t-|t|^2}
+  =\sum_{\alpha\in\mathbb N_0^n}
+     \frac{2^{|\alpha|/2}}{\sqrt{\alpha!}}h_\alpha(y')t^\alpha.
+\]
+Indeed, completing the square under $d\gamma$ gives
+$\int G(y',t)G(y',z)\dd\gamma=e^{|t+z|^2-|t|^2-|z|^2}
+=e^{2t\cdot z}$, so comparison of coefficients gives orthonormality.
+These polynomials span the ordinary polynomials, which are dense in Gaussian
+$L^2$. Applying the spatial differentiation, raising and Ornstein--Uhlenbeck operators
+to $G$ gives $t_iG$, $\tfrac12\partial_{t_i}G$ and $-\tfrac12 t\cdot\nabla_tG$,
+respectively. Comparing coefficients gives
+\begin{equation}\label{eq:hermite-raising}
+\begin{aligned}
+ \partial_{y'_i}h_\alpha&=\sqrt{\alpha_i/2}\,h_{\alpha-e_i},\qquad
+ (\tfrac12 y'_i-\partial_{y'_i})h_\alpha
+ =\sqrt{(\alpha_i+1)/2}\,h_{\alpha+e_i},\\
+ (\Delta_{y'}-\tfrac12y'\cdot\nabla_{y'})h_\alpha
+ &=-\tfrac{|\alpha|}{2}h_\alpha .
+\end{aligned}
+\end{equation}
+For $f\in X$, let $f_\alpha(\eta)=\int f(y',\eta)h_\alpha(y')\dd\gamma$.
+Gaussian integration by parts (with a cutoff removed in the Gaussian norm)
+gives $\int \partial_{y'_i}f\, h_\alpha\dd\gamma
+=\sqrt{(\alpha_i+1)/2}\,f_{\alpha+e_i}$, and the vertical derivative has
+coefficient $f_\alpha'$. Parseval and reindexing give
+\begin{equation}\label{eq:hermite-form-norm}
+ \|f\|_X^2
+ =\sum_\alpha\left[
+ (1+\tfrac{|\alpha|}{2})\|f_\alpha\|_{L^2(\omega)}^2
+ +\|f_\alpha'\|_{L^2(\omega)}^2\right].
+\end{equation}
+In particular, finite tangential degree projections converge in $X$.
+Each retained vertical coefficient can be approximated in $H^1(\omega)$ by
+finite eigenexpansions of $B_k$, since the shifted form norm is equivalent to the
+$H^1(\omega)$ norm. The resulting product functions form a core in $X$.
+
+If $B_k\varphi=\nu\varphi$ and $m=|\alpha|$, testing the form against this core yields
+\begin{equation}\label{eq:product-action}
+\begin{aligned}
+ A(\varphi h_\alpha)
+ &=(B_k\varphi)h_\alpha+
+ \varphi(\Delta_{y'}-\tfrac12y'\cdot\nabla_{y'})h_\alpha-\beta\varphi h_\alpha\\
+ &=(\nu-\beta-\tfrac m2)\varphi h_\alpha .
+\end{aligned}
+\end{equation}
+For $\varphi=\psi$ the eigenvalue is $(\beta+1)-\beta-m/2=1-m/2$;
+for any other vertical eigenfunction orthogonal to $\psi$ it is at most
+$-\beta-m/2$. The only nonnegative eigenspaces are therefore
+\begin{itemize}
+\item $1$: multiples of $\psi$, spatially constant on the boundary;
+\item $1/2$: $\psi\,\ell\cdot y'$ with $\ell\in\R^n$, the first order spatial mode;
+\item $0$: $\psi H_D(y')$ with $H_D(y')=(y')^{\mathsf T}Dy'-2\operatorname{tr}D$ and $D$ a
+real symmetric matrix, the second order spatial mode.
+\end{itemize}
+Indeed $(\Delta-\tfrac12y'\cdot\nabla)H_D=2\operatorname{tr}D-(y')^{\mathsf T}Dy'=-H_D$.
+For $m\ge3$ one has $1-m/2\le-1/2$. All vertical modes orthogonal to
+$\psi$ give $\nu-\beta-m/2\le-\beta$. Hence
+\begin{equation}\label{eq:extended-spectral-gap}
+ \sup\bigl(\operatorname{spec}(A)\setminus\{1,1/2,0\}\bigr)
+ \le-\min\{\beta,1/2\}<0 .
+\end{equation}
+This is the spectrum of the extension evolution, not of the stationary trace
+operator in \cite[Lemma 2.7]{SWWY}.
+
+\subsection{Three boundary estimates}
+
+\smallskip
+\noindent\textbf{(a) Compact trace and one-step linearization.}
+\begin{lemma}[Compact trace]\label{lem:compact-trace}
+The map $\Tr:X\to L^2(d\gamma)$ is compact, and for every $\eps>0$ there is $C_\eps$
+such that $\|f_0\|_2^2\le\eps\|f\|_X^2+C_\eps\|f\|_{H_0}^2$.
+\end{lemma}
+\begin{proof}
+Let $P_{\le m}$ project onto tangential degrees at most $m$.
+For $\|f\|_X\le1$, by \eqref{eq:hermite-form-norm},
+\[
+ \|(I-P_{\le m})f\|^2
+ =\sum_{|\alpha|>m}\|f_\alpha\|_{L^2(\omega)}^2
+ \le\frac{2}{m+1}\sum_\alpha\frac{|\alpha|}{2}\|f_\alpha\|_{L^2(\omega)}^2
+ =\frac{2}{m+1}\|\nabla_{y'}f\|^2 .
+\]
+The vertical derivative tail has norm at most $\|\partial_\eta f\|$.
+Applying \eqref{eq:vertical-trace} to the tail and integrating in $y'$ gives
+\begin{equation}\label{eq:trace-hermite-tail}
+ \|\Tr(I-P_{\le m})f\|_2^2
+ \le C\delta^{1-b}+\frac{2C}{m+1}\delta^{-1-b}.
+\end{equation}
+First choose $\delta$ small and then $m$ large. Thus $\Tr$ is a norm limit of
+the finite-rank maps $\Tr P_{\le m}$. Applying the same trace estimate to $f$
+with $C\delta^{1-b}\le\eps$ proves the second assertion.
+\end{proof}
+
+Let $a_s=N(v_0(s))/v_0(s)$, prolonged by $0$ where $v_0=0$. It is uniformly bounded and
+tends to zero uniformly on every bounded spatial region as $s\to-\infty$. Hence, on the
+image of the compact trace,
+\[
+ \sup_{\|f\|_X\le1}\int|a_s|\,|f_0|^2\dd\gamma\longrightarrow0 ,
+\]
+because the multiplication by $|a_s|^{1/2}$ tends strongly to zero on $L^2(d\gamma)$ and is
+uniformly bounded, hence tends to zero uniformly on relatively compact sets.
+
+\begin{lemma}[One-step linearization]\label{lem:one-step}
+Let $w$ be a trajectory of Theorem \ref{thm:main} with
+$w_0(\cdot,s)\to\kappa$ locally uniformly as $s\to-\infty$.
+For every $0\le r\le1$,
+\begin{equation}\label{eq:one-step-linearization}
+ \|v(s+r)-e^{rA}v(s)\|_{H_0}\le\eps_s\|v(s)\|_{H_0},
+ \qquad \eps_s\to0\quad(s\to-\infty) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set
+\[
+ \delta_s=\sup_{\substack{\tau\in[s,s+1]\\\|f\|_X\le1}}
+ d_\sigma\int|a_\tau|\,|f_0|^2\dd\gamma ,
+\]
+so that $\delta_s\to0$ by the compactness above. With
+$G(\tau)=d_\sigma\Tr^*(a_\tau v_0(\tau))$, for $\tau\in[s,s+1]$ and $g\in X$,
+\begin{align*}
+ |\langle G(\tau),g\rangle|
+ &=d_\sigma\left|\int a_\tau v_0(\tau)g_0\dd\gamma\right|\\
+ &\le d_\sigma\left(\int|a_\tau||v_0(\tau)|^2\dd\gamma\right)^{1/2}
+             \left(\int|a_\tau||g_0|^2\dd\gamma\right)^{1/2}
+ \le\delta_s\|v(\tau)\|_X\|g\|_X.
+\end{align*}
+The coefficient $k+d_\sigma a_\tau$ is bounded, say in absolute value by $K$.
+Test \eqref{eq:weak-perturbation} with $v$ and apply Lemma~\ref{lem:compact-trace}
+with $\eps K\le1/2$:
+\begin{equation}\label{eq:one-step-test}
+\begin{aligned}
+ \tfrac12\frac{\dd}{\dd\tau}\|v\|^2
+ &= -\|\nabla v\|^2-\beta\|v\|^2+
+ \int(k+d_\sigma a_\tau)|v_0|^2\dd\gamma\\
+ &\le -\tfrac12\|\nabla v\|^2+C\|v\|^2 .
+\end{aligned}
+\end{equation}
+Multiplying by $e^{-2C(\tau-s)}$ and integrating gives
+\[
+ e^{-2C(r-s)}\|v(r)\|^2+\int_s^r e^{-2C(\tau-s)}\|\nabla v(\tau)\|^2\dd\tau
+ \le\|v(s)\|^2,\qquad s\le r\le s+1 .
+\]
+Taking the supremum in $r$ and using $\|v\|_X^2=\|v\|^2+\|\nabla v\|^2$ gives
+\begin{equation}\label{eq:v-uniform-bound}
+ \sup_{[s,s+1]}\|v\|_{H_0}^2+\int_s^{s+1}\|v\|_X^2\dd\tau\le C\|v(s)\|_{H_0}^2 .
+\end{equation}
+Put $D(\tau)=v(\tau)-e^{(\tau-s)A}v(s)$. For $C_A>1$ large, the shifted
+form norm is equivalent to $\|\cdot\|_X$. The spectral bound
+\begin{align*}
+ \int_0^1(C_A-\lambda)e^{2r\lambda}\dd r
+ &=(C_A-\lambda)
+ \begin{cases}
+ (e^{2\lambda}-1)/(2\lambda),&\lambda\ne0,\\
+ 1,&\lambda=0
+ \end{cases}\\
+ &\le
+ \begin{cases}
+ (C_A+1)/2,&\lambda<-1,\\
+ (C_A+1)e^2,&-1\le\lambda\le1
+ \end{cases}
+\end{align*}
+shows that $e^{(\tau-s)A}v(s)\in L^2([s,s+1];X)$ by the spectral theorem.
+Thus $D'=AD+G$ can be tested with $D$, since its derivative lies in
+$L^2([s,s+1];X^*)$. The shifted form bound and Young's inequality give
+\begin{align*}
+ \tfrac12\frac{\dd}{\dd\tau}\|D\|^2
+ &=\mathfrak a(D,D)+\langle G,D\rangle\\
+ &\le C_A\|D\|^2-c\|D\|_X^2+\|G\|_{X^*}\|D\|_X\\
+ &\le C_A\|D\|^2-\tfrac c2\|D\|_X^2+\tfrac1{2c}\|G\|_{X^*}^2 .
+\end{align*}
+With $D(s)=0$ and $0\le r\le1$, integration gives
+\begin{align}
+ \|D(s+r)\|^2
+ &\le c^{-1}\int_s^{s+r} e^{2C_A(s+r-\tau)}\|G(\tau)\|_{X^*}^2\dd\tau\notag\\
+ &\le c^{-1}e^{2C_A}\delta_s^2\int_s^{s+1}\|v(\tau)\|_X^2\dd\tau
+ \le C\delta_s^2\|v(s)\|^2 .\label{eq:linearization-energy}
+\end{align}
+The last inequality follows from \eqref{eq:v-uniform-bound}. Taking the
+supremum and square roots proves \eqref{eq:one-step-linearization}.
+\end{proof}
+
+\smallskip
+\noindent\textbf{(b) A delayed bound for the boundary trace.}
+For every $2\le q<\infty$ there is $L=L(q)>0$ such that, for all $s$,
+\begin{equation}\label{eq:delayed-trace}
+ \|v_0(s)\|_{L^q(\gamma)}\le C_L\|v(s-L)\|_{H_0} .
+\end{equation}
+The same statement holds for the difference of two bounded nonnegative trajectories. The
+flux of a difference $D$ at the boundary is $h(y',s)\Tr D$, where
+\[
+ h=d_\sigma\frac{w_{1,0}^p-w_{2,0}^p}{w_{1,0}-w_{2,0}},
+ \qquad h=d_\sigma p\,w_{1,0}^{p-1}\ \text{where } w_{1,0}=w_{2,0} .
+\]
+If $M_*$ bounds both traces then $0\le h\le K=d_\sigma pM_*^{p-1}$; for $v=w-\Phi$ one takes
+$M_*=\max\{M,\kappa\}$. Let $S_K(r)$ denote the positive linear semigroup with constant flux
+coefficient $K$, including the factor $e^{-\beta r}$. Then
+$|D(s)|\le S_K(L)|D(s-L)|$, and the same holds after taking traces. Positivity and comparison
+are proved as follows: test the linear equation with the negative part to get positivity, and
+test the equations for $D-G$ and $-D-G$ with their positive parts, where
+$G=S_K(r)|D(s-L)|\ge0$. These tests use the energy-space chain rule for
+$\frac12\|f_+\|_{H_0}^2$: one may first average the weak equation in time and
+then pass to the limit using the positive-part map on $H^1(d\mu)$.
+The trace preserves the positive part, as follows from the continuous vertical
+representatives near zero. Thus with $Z_+=(D-G)_+$,
+on $\{\Tr Z_+>0\}$ one has $\Tr D=\Tr G+\Tr Z_+$. Testing with $Z_+$ gives
+\begin{align*}
+ \tfrac12\bigl(\|Z_+\|^2\bigr)'
+ &=-\|\nabla Z_+\|^2-\beta\|Z_+\|^2
+ +\int h|\Tr Z_+|^2\dd\gamma+\int(h-K)(\Tr G)(\Tr Z_+)\dd\gamma\\
+ &\le-\|\nabla Z_+\|^2-\beta\|Z_+\|^2+K\|\Tr Z_+\|_2^2 ,
+\end{align*}
+the last line by $h\le K$, $\Tr G\ge0$ and $\Tr Z_+\ge0$. Choosing the coefficient of the
+gradient in the trace estimate smaller than $1/(2K)$ (no choice is needed when $K=0$)
+absorbs the gradient, and $Z_+(s-L)=0$ gives $D\le G$ by Gronwall. Replacing $D$ by $-D$
+gives $-D\le G$.
+
+The constant Robin semigroup factors as $S_K(L)=e^{-\beta L}P_L\otimes Q_K(L)$, where $P_L$
+is the tangential Mehler semigroup and $Q_K$ the vertical $B_K$ semigroup. For fixed $L>0$
+the spectral theorem gives that $Q_K(L):L^2(\omega)\to H^1(\omega)$ is bounded: for
+$C>\sup\operatorname{spec}(B_K)$ the function $(C-\lambda)^{1/2}e^{L\lambda}$ is bounded, and
+the form norm is equivalent to the $H^1(\omega)$ norm. Hence
+$g\mapsto[Q_K(L)g](0)$ is a bounded functional. Let $a=e^{-L/2}$; the tangential transition
+distribution is Gaussian with mean $ay'$ and covariance $2(1-a^2)I$, and its kernel $k_a$
+with respect to $d\gamma$ is
+\[
+ k_a(y',z)=(1-a^2)^{-n/2}
+ \exp\Bigl(-\frac{|z-ay'|^2}{4(1-a^2)}+\frac{|z|^2}{4}\Bigr).
+\]
+Squaring the kernel, multiplying by the Gaussian density and completing the square
+in $z$ leaves a centered Gaussian; translating and integrating it gives
+\begin{equation}\label{eq:mehler-square}
+\begin{aligned}
+ \int k_a(y',z)^2\dd\gamma(z)
+ &=(1-a^2)^{-n}\left(\frac{1-a^2}{1+a^2}\right)^{n/2}
+   \exp\left(\frac{a^2|y'|^2}{2(1+a^2)}\right)\\
+ &=(1-a^4)^{-n/2}\exp\left(\frac{a^2|y'|^2}{2(1+a^2)}\right).
+\end{aligned}
+\end{equation}
+By Cauchy--Schwarz $|P_Lg(y')|\le\|k_a(y',\cdot)\|_2\|g\|_2$.
+For $L>\log(q-1)$, the resulting $q$-th moment is
+\begin{equation}\label{eq:mehler-q-moment}
+\begin{aligned}
+ \int\|k_a(y',\cdot)\|_2^q\dd\gamma(y')
+ &=\frac{(1-a^4)^{-nq/4}}{(4\pi)^{n/2}}
+ \int_{\R^n}\exp\left(-\frac{1-(q-1)a^2}{4(1+a^2)}|y'|^2\right)\dd y'\\
+ &=(1-a^4)^{-nq/4}
+ \left(\frac{1+a^2}{1-(q-1)a^2}\right)^{n/2}<\infty .
+\end{aligned}
+\end{equation}
+Indeed, $1-(q-1)a^2=1-(q-1)e^{-L}>0$. For
+$g(z)=\|D(z,\cdot,s-L)\|_{L^2(\omega)}$ the vertical functional gives
+\[
+ [\Tr S_K(L)|D(s-L)|](y')
+ =e^{-\beta L}\int k_a(y',z)
+ [Q_K(L)|D(z,\cdot,s-L)|](0)\dd\gamma(z)
+ \le C_{K,L}(P_Lg)(y').
+\]
+At each time where the trace comparison holds,
+\begin{align}
+ \|\Tr D(s)\|_q
+ &\le C_{K,L}\|P_Lg\|_q\le C_{K,L,q}\|g\|_2\notag\\
+ &=C_{K,L,q}\left(\int_{\HH}|D(y,s-L)|^2\dd\mu\right)^{1/2}
+ =C_{K,L,q}\|D(s-L)\|.\label{eq:mehler-application}
+\end{align}
+Fixing an arbitrary initial time
+$s_0$, the comparison in $H_0$ holds at all later times by continuity. At almost every time
+with $D,G\in X$ the trace is order preserving, hence comparable. Given $L>\log(q-1)$, take
+good times $s_0+L_j\to s_0+L$; the constants in the Mehler estimate are uniform in a
+neighbourhood of $L$, and the local continuity of the trace, the global boundedness and the
+finiteness of the Gaussian measure give
+$\Tr D(s_0+L_j)\to\Tr D(s_0+L)$ in $L^q(d\gamma)$. Hence \eqref{eq:delayed-trace} holds at
+every $s=s_0+L$.
+
+\smallskip
+\noindent\textbf{(c) Short-time trace and two-trace estimates.}
+Fix $C_A>1$ sufficiently large for the shifted form norm to be equivalent to
+$\|\cdot\|_X$. For $0<h\le1$, the spectral theorem and the substitution
+$x=h(C_A-\lambda)$ give
+\[
+ \|e^{hA}\|_{H_0\to X}
+ \le C\sup_{\lambda\le1}(C_A-\lambda)^{1/2}e^{h\lambda}
+ \le Ch^{-1/2}e^{hC_A}\sup_{x\ge0}\sqrt x\,e^{-x}\le Ch^{-1/2}.
+\]
+With $\delta=\sqrt h/4$, \eqref{eq:vertical-trace} yields
+\begin{align*}
+ \|\Tr e^{hA}f\|_2^2
+ &\le C\delta^{-1-b}\|e^{hA}f\|^2
+     +C\delta^{1-b}\|\partial_\eta e^{hA}f\|^2\\
+ &\le C\left(h^{-(1+b)/2}+h^{(1-b)/2}h^{-1}\right)\|f\|^2
+ =2C h^{-(1+b)/2}\|f\|^2 .
+\end{align*}
+Taking square roots gives
+\begin{equation}\label{eq:short-trace}
+ \|\Tr e^{hA}\|_{H_0\to L^2(\gamma)}\le Ch^{-\theta},
+ \qquad\theta=\frac{1+b}{4}=\frac{1-\sigma}{2} .
+\end{equation}
+The bare $\Tr^*$ maps into $X^*$, not necessarily $H_0$. For $h>0$ write
+$R_h=\Tr e^{hA/2}:H_0\to L^2(d\gamma)$. By duality and self-adjointness,
+$e^{hA}\Tr^*=(\Tr e^{hA})^*=e^{hA/2}R_h^*$, so that
+$\Tr e^{hA}\Tr^*=R_hR_h^*$. Consequently,
+\begin{equation}\label{eq:two-trace-kernel}
+ \|\Tr e^{hA}\Tr^*\|_{2\to2}
+ =\|R_hR_h^*\|_{2\to2}=\|R_h\|_{H_0\to L^2(\gamma)}^2
+ \le Ch^{-2\theta}=Ch^{\sigma-1},\quad 0<h\le1 .
+\end{equation}
+In particular $\int_0^\delta h^{\sigma-1}\dd h=\delta^\sigma/\sigma$.
+For $h\ge1$, factor $R_h=R_1e^{(h-1)A/2}$ to get
+$\|R_hR_h^*\|_{2\to2}\le \|R_1\|^2 e^{h-1}$.
+
+\subsection{Forward one step and the backward trichotomy}
+
+For a nonstationary connection one has $v(s)\ne0$ at every time: if $v$ vanished at some
+time, the forward energy uniqueness for the bounded difference quotient would force the
+trajectory to equal $\Phi$ for all later times, contradicting the forward endpoint $0$.
+Set $x_j=v(j)$; then $x_j\to0$ as $j\to-\infty$ and
+\begin{equation}\label{eq:discrete-linearization}
+ x_{j+1}=e^{A}x_j+r_j,\qquad\|r_j\|\le\eps_j\|x_j\|,\qquad\eps_j\to0 .
+\end{equation}
+\smallskip
+\noindent\emph{A single spectral gap.}
+Let $P$ be the upper spectral projection of $e^A$ at a gap, $Q=I-P$, and
+suppose the spectral values on these subspaces are respectively at least $a$
+and at most $b_1$, where $0\le b_1<a$. Put $U_j=\|Px_j\|$, $D_j=\|Qx_j\|$.
+Because $e^A$ is positive and self-adjoint, the spectral theorem gives
+$\|e^A Px_j\|\ge aU_j$ and $\|e^A Qx_j\|\le b_1D_j$.
+Since $P,Q$ commute with $e^A$ and $\|x_j\|=(U_j^2+D_j^2)^{1/2}\le U_j+D_j$,
+\begin{equation}\label{eq:gap-dynamics}
+\begin{aligned}
+ U_{j+1}&=\|e^A Px_j+Pr_j\|
+ \ge\|e^A Px_j\|-\|r_j\|\ge aU_j-\eps_j(U_j+D_j),\\
+ D_{j+1}&=\|e^A Qx_j+Qr_j\|
+ \le\|e^A Qx_j\|+\|r_j\|\le b_1 D_j+\eps_j(U_j+D_j).
+\end{aligned}
+\end{equation}
+We show that one of $D_j=o(U_j)$ or $U_j=o(D_j)$ holds as $j\to-\infty$.
+Use $D_j/U_j=+\infty$ when $U_j=0$.
+
+If $\liminf_{j\to-\infty}D_j/U_j=0$, fix $h>0$ and choose $J$ so negative
+that $\eps_j(1+h)^2<(a-b_1)h$ for all $j\le J$. Whenever $D_j\le hU_j$
+we have $U_j>0$ and
+\begin{align}
+ D_{j+1}-hU_{j+1}
+ &\le b_1 D_j-haU_j+(1+h)\eps_j(U_j+D_j)\notag\\
+ &\le \bigl[-(a-b_1)h+\eps_j(1+h)^2\bigr]U_j<0 .
+ \label{eq:discrete-invariant-cone}
+\end{align}
+For each $j\le J$, the lower limit supplies an index $i<j$ with
+$D_i\le hU_i$. Iteration from $i$ up to $j$ gives $D_j\le hU_j$. Since
+$h$ was arbitrary, $D_j/U_j\to0$.
+
+Otherwise $D_j>0$ and $U_j/D_j\le C$ for all sufficiently negative $j$.
+For these indices, with $j+1$ in the same range, \eqref{eq:gap-dynamics} gives
+\begin{align*}
+ \frac{D_{j+1}}{D_j}
+ &\le b_1+\eps_j(1+U_j/D_j)\le b_1+(1+C)\eps_j,\\
+ a\frac{U_j}{D_j}
+ &\le\frac{U_{j+1}}{D_{j+1}}\frac{D_{j+1}}{D_j}
+       +\eps_j(1+U_j/D_j)\\
+ &\le [b_1+(1+C)\eps_j]\frac{U_{j+1}}{D_{j+1}}+(1+C)\eps_j .
+\end{align*}
+Writing $d=\limsup_{j\to-\infty}U_j/D_j$, we find
+$0\le ad\le b_1d$ and $d\le C$. Hence $(a-b_1)d\le0$ forces $d=0$.
+The argument uses only the forward evolution.
+
+\smallskip
+\noindent\emph{Applying the gap argument three times.}
+Let $\Pi_\lambda$ be the orthogonal projection onto the $\lambda$ eigenspace
+of $A$, and put $\Pi_- = I-\Pi_1-\Pi_{1/2}-\Pi_0$. Orthogonality gives
+\begin{equation}\label{eq:four-spectral-parts}
+ \|x_j\|^2=\|\Pi_1x_j\|^2+\|\Pi_{1/2}x_j\|^2+\|\Pi_0x_j\|^2+\|\Pi_-x_j\|^2 .
+\end{equation}
+For each cut and $U_j>0$, the relative size of the lower group is
+\[
+ \frac{\|Qx_j\|}{\|x_j\|}
+ =\frac{D_j}{\sqrt{U_j^2+D_j^2}}
+ =\frac{D_j/U_j}{\sqrt{1+(D_j/U_j)^2}} .
+\]
+Thus $D_j=o(U_j)$ exactly when $\|Qx_j\|/\|x_j\|\to0$.
+Exchanging $P$ and $Q$ gives the other case.
+
+First take $P=I-\Pi_-$, $a=1$, $b_1=e^{-\min(\beta,1/2)}<1$ by
+\eqref{eq:extended-spectral-gap}. If $U_j=o(D_j)$, fix $b_1<q<1$. For
+$j$ sufficiently negative,
+\[
+ D_{j+1}\le[b_1+\eps_j(1+U_j/D_j)]D_j\le qD_j.
+\]
+Fix $j_0$ in this range, so that $D_{j_0}>0$. Iteration gives the contradiction
+\[
+ 0<D_{j_0}\le q D_{j_0-1}\le\cdots\le q^{j_0-j}D_j
+ \le q^{j_0-j}\|x_j\|\longrightarrow0\qquad(j\to-\infty).
+\]
+Therefore $\|\Pi_-x_j\|=o(\|x_j\|)$.
+
+Next take $P=\Pi_1$, $a=e$, $b_1=e^{1/2}$. Either
+$\|(I-\Pi_1)x_j\|=o(\|x_j\|)$, giving dominance of $\lambda=1$,
+or $\|\Pi_1x_j\|=o(\|x_j\|)$. In the latter case we use the last gap:
+$P=\Pi_1+\Pi_{1/2}$, $a=e^{1/2}$ and $b_1=1$. If $D_j=o(U_j)$, then
+\[
+ \|(I-\Pi_{1/2})x_j\|^2
+ =\|\Pi_1x_j\|^2+\|Qx_j\|^2=o(\|x_j\|^2).
+\]
+If $U_j=o(D_j)$, then
+\[
+ \|(I-\Pi_0)x_j\|^2
+ =\|Px_j\|^2+\|\Pi_-x_j\|^2=o(\|x_j\|^2).
+\]
+In each case $\|\Pi_\lambda x_j\|^2=\|x_j\|^2-\|(I-\Pi_\lambda)x_j\|^2
+=(1+o(1))\|x_j\|^2$. Thus for exactly one $\lambda\in\{1,1/2,0\}$,
+\begin{equation}\label{eq:mode-dominance}
+ \|(I-\Pi_\lambda)x_j\|=o(\|\Pi_\lambda x_j\|),\qquad j\to-\infty .
+\end{equation}
+
+\begin{lemma}[Trichotomy]\label{lem:trichotomy}
+Let $w$ be as in Theorem \ref{thm:main}, and assume that $w_0$ is neither identically $0$ nor
+identically $\kappa$. Then there is a unique $\lambda\in\{1,1/2,0\}$ such that
+$\Pi_\lambda v(s)\ne0$ for all sufficiently negative $s$ and
+\[
+ \frac{\|(I-\Pi_\lambda)v(s)\|}{\|\Pi_\lambda v(s)\|}\longrightarrow 0
+ \qquad(s\to-\infty).
+\]
+Here $\Pi_\lambda$ is the orthogonal projection for the eigenvalue $\lambda$ of $A$.
+\end{lemma}
+
+\begin{proof}
+The gap argument gives \eqref{eq:mode-dominance}. For $0\le r\le1$,
+\begin{align*}
+ v(j+r)-e^{\lambda r}\Pi_\lambda x_j
+ &=v(j+r)-e^{rA}x_j+e^{rA}(I-\Pi_\lambda)x_j,\\
+ \|v(j+r)-e^{\lambda r}\Pi_\lambda x_j\|
+ &\le\eps_j\|x_j\|+e^r\|(I-\Pi_\lambda)x_j\|=o(\|x_j\|),
+\end{align*}
+uniformly in $r$ by \eqref{eq:one-step-linearization}.
+Since $\|\Pi_\lambda x_j\|/\|x_j\|\to1$, projecting this equality yields
+\[
+ \frac{\|\Pi_\lambda v(j+r)\|}{\|x_j\|}=e^{\lambda r}+o(1),
+ \qquad
+ \frac{\|(I-\Pi_\lambda)v(j+r)\|}{\|x_j\|}=o(1).
+\]
+The first ratio stays bounded away from zero. Division gives the asserted limit
+for all real times, and orthogonality rules out a second dominant eigenspace.
+\end{proof}
+
+For each fixed $L>0$, it follows that in the far past, uniformly for $0\le r\le L$,
+\begin{equation}\label{eq:time-comparability}
+ C_L^{-1}\|v(s)\|\le\|v(s-r)\|\le C_L\|v(s)\| .
+\end{equation}
+Indeed, taking norms in the preceding expansion yields, uniformly for
+$0\le t\le1$,
+\[
+ \frac{\|v(j+t)\|}{\|x_j\|}
+ =e^{\lambda t}\frac{\|\Pi_\lambda x_j\|}{\|x_j\|}+o(1)
+ =e^{\lambda t}(1+o(1)).
+\]
+With $i=\lfloor s-r\rfloor$, $j=\lfloor s\rfloor$, $u=s-r-i$ and $t=s-j$, at most
+$\lceil L\rceil$ unit intervals separate the two integer times, and each of them
+contributes the factor $e^{-\lambda}(1+o(1))$; the empty product for $i=j$ is one.
+Comparing over this fixed finite number of unit intervals, with the error uniform
+since every index is at most $j$, gives
+$\|v(s-r)\|/\|v(s)\|=e^{-\lambda r}(1+o(1))$. Now $e^{-L}\le e^{-\lambda r}\le1$,
+which proves \eqref{eq:time-comparability}.
+
+\section{Identification of the time branch}\label{step:time}
+
+\begin{lemma}[Sign of the average]\label{lem:mean-sign}
+With $J(s)=\ip{v(s)}{\psi}$ one has
+\begin{equation}\label{eq:mean-no-shift}
+ J(s)=-d_\sigma\int_s^\infty e^{s-r}\int N(v_0(r))\dd\gamma\dd r\le0
+ \qquad\text{for all } s\in\R .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Testing \eqref{eq:weak-perturbation} with $\psi$, and using $A\psi=\psi$ and
+$\psi_0=1$, we obtain
+\begin{align}
+ J'(s)
+ &=\mathfrak a(v(s),\psi)+d_\sigma\int N(v_0(s))\psi_0\dd\gamma\notag\\
+ &=\ip{v(s)}{A\psi}+d_\sigma\int N(v_0(s))\dd\gamma
+ =J(s)+d_\sigma\int N(v_0(s))\dd\gamma. \label{eq:J-test-detailed}
+\end{align}
+For $R>s$, integrate the identity after multiplication by $e^{-s}$:
+\begin{align}
+ e^{-R}J(R)-e^{-s}J(s)
+ &=\int_s^R \frac{\dd}{\dd r}(e^{-r}J(r))\dd r
+ =d_\sigma\int_s^R e^{-r}\int N(v_0(r))\dd\gamma\dd r .
+ \label{eq:J-integrating-factor}
+\end{align}
+Since $|J(R)|\le(M+\kappa)\|\psi\|_{L^1(d\mu)}$, the term $e^{-R}J(R)$ tends to zero.
+This proves \eqref{eq:mean-no-shift}, with the sign given by $N\ge0$.
+\end{proof}
+
+Assume now that the time mode dominates, that is $v=g(s)\psi+o_{H_0}(|g|)$ with
+$g=\ip{v}{\psi}/S$. In the far past $g\ne0$ by \eqref{eq:mode-dominance}, and
+\eqref{eq:mean-no-shift} gives $g\le0$; hence $g<0$ there.
+
+\begin{lemma}[The time amplitude]\label{lem:time-amplitude}
+Under the above assumption there is $c_0<0$ such that
+\begin{equation}\label{eq:time-amplitude}
+ e^{-s}g(s)\longrightarrow c_0,\qquad
+ v(s)=c_0e^s\psi+o_{H_0}(e^s)\qquad(s\to-\infty) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:delayed-trace}, mode dominance and \eqref{eq:time-comparability},
+$\|v_0(s)\|_4\le C\|v(s-L)\|_{H_0}\le C|g(s-L)|\le C|g(s)|$
+in the far past. Since $d\gamma$ is a probability measure, \eqref{eq:J-test-detailed}
+and the bound for $N$ give
+\begin{align}
+ g'&=S^{-1}J'=g+\frac{d_\sigma}{S}\int N(v_0)\dd\gamma,
+   \label{eq:time-projection}\\
+ 0\le g'-g&\le C\|v_0\|_2^2\le C\|v_0\|_4^2\le C|g|^2 .\notag
+\end{align}
+For all sufficiently negative $s$ we have $g(s)<0$, and \eqref{eq:time-projection}
+gives $(g'-g)/g=O(|g|)$. Since $g(s)\to0$, choose $s_1$ such that
+$C|g(s)|\le1/2$ on $s\le s_1$. There
+$\frac{\dd}{\dd s}\log(-g(s))=1+(g'(s)-g(s))/g(s)\ge1/2$, hence
+$|g(s)|\le|g(s_1)|e^{(s-s_1)/2}\le Ce^{s/2}$ and $(g'-g)/g$ is integrable on
+$(-\infty,s_1]$. Consequently $\log(-g(s))-s$ has a finite limit $c$, so that
+$e^{-s}g(s)\to c_0=-e^c<0$, and
+\[
+ e^{-s}v(s)-c_0\psi=\bigl(e^{-s}g(s)-c_0\bigr)\psi
+       +e^{-s}\bigl(v(s)-g(s)\psi\bigr)\longrightarrow0\quad\text{in }H_0 ,
+\]
+because $\|v-g\psi\|/|g|\to0$ and $e^{-s}|g|\to|c_0|$. This proves
+\eqref{eq:time-amplitude}.
+\end{proof}
+
+Set $T_0=-c_0/(\beta\kappa)>0$ and let $u_*(x,t)=\kappa(T_0-t)^{-\beta}$,
+an exact solution by \eqref{eq:gamma-power}. Its similarity trace is
+$w_{*,0}=\kappa(1+T_0e^s)^{-\beta}$. In the Poisson integral for $u_*$, take
+$z=r^2/(4h)$. Since $r^2/(T_0-t)=\eta^2/(1+T_0e^s)$, its extension is
+\begin{align}
+ w_*(y,s)
+ &=\frac{\kappa e^{-\beta s}(T_0-t)^{-\beta}}{\Gamma(\sigma)}
+   \int_0^\infty e^{-z}z^{\sigma-1}
+       \Bigl(1+\frac{r^2}{4z(T_0-t)}\Bigr)^{-\beta}\dd z\notag\\
+ &=(1+T_0e^s)^{-\beta}\Phi\bigl(\eta/\sqrt{1+T_0e^s}\bigr) .
+ \label{eq:star-solution}
+\end{align}
+For $a\ge0$, Taylor's formula at $a=0$ is
+\begin{equation}\label{eq:star-expansion}
+ (1+a)^{-\beta}=1-\beta a
+   +\beta(\beta+1)a^2\int_0^1(1-\zeta)(1+\zeta a)^{-\beta-2}\dd\zeta.
+\end{equation}
+In \eqref{eq:causal-similar-kernel} for $w_*$, its trace at the earlier time
+$s-\log(1+\tau)$ equals $\kappa(1+a)^{-\beta}$ with $a=T_0e^s/(1+\tau)$.
+Inserting \eqref{eq:star-expansion} gives
+\begin{align}
+ w_*(y,s)-\Phi(\eta)
+ &=-\frac{\beta\kappa T_0e^s\eta^{2\sigma}}{4^\sigma\Gamma(\sigma)}
+   \int_0^\infty \frac{e^{-\eta^2/(4\tau)}}{\tau^{1+\sigma}(1+\tau)^{\beta+1}}
+      \dd\tau +R_*(\eta,s)\notag\\
+ &=-\beta\kappa T_0e^sP_{\beta+1}(\eta)+R_*(\eta,s)
+ =c_0e^s\psi(\eta)+R_*(\eta,s),\label{eq:time-explicit-expansion}\\
+ |R_*(\eta,s)|
+ &\le\frac{C e^{2s}\eta^{2\sigma}}{4^\sigma\Gamma(\sigma)}
+    \int_0^\infty \frac{e^{-\eta^2/(4\tau)}}{\tau^{1+\sigma}(1+\tau)^{\beta+2}}
+      \dd\tau=C e^{2s}P_{\beta+2}(\eta).\label{eq:time-explicit-remainder}
+\end{align}
+Both evaluations use $z=\eta^2/(4\tau)$, and the remainder bound uses
+$\int_0^1(1-\zeta)(1+\zeta a)^{-\beta-2}\dd\zeta\le1/2$.
+In particular $\|R_*(s)\|_{H_0}\le C e^{2s}\mu(\HH)^{1/2}$, so
+\begin{equation}\label{eq:z-small}
+ z(s):=w(s)-w_*(s)=(v(s)-c_0e^s\psi)+O_{H_0}(e^{2s})
+   =o_{H_0}(e^s).
+\end{equation}
+
+\begin{lemma}[Rigidity at the time branch]\label{lem:rigidity}
+Let $w$ be as above and let $w_*$ be given by \eqref{eq:star-solution}. Then $w=w_*$.
+\end{lemma}
+
+\begin{proof}
+Let $z_0=z(\cdot,0)$, $v_{*,0}=w_{*,0}-\kappa$ and
+$B(s)=\sup_{r\le s}e^{-r}\|z(r)\|_{H_0}<\infty$. Applying the delayed trace estimate to the
+difference and using \eqref{eq:time-amplitude} for the individual trajectory gives,
+for $r\le s$ in the far past,
+\begin{align}
+ \|z_0(r)\|_4&\le C\|z(r-L)\|
+   =Ce^{r-L}\bigl(e^{-(r-L)}\|z(r-L)\|\bigr)\le Ce^rB(s),\notag\\
+ \|v_0(r)\|_4&\le C\|v(r-L)\|\le Ce^{r-L}\le Ce^r,\notag\\
+ |v_{*,0}(r)|&\le\beta\kappa T_0e^r .
+ \label{eq:time-three-traces}
+\end{align}
+The last bound is the mean value theorem applied on $[0,1]$ to
+$a\mapsto\kappa(1+aT_0e^r)^{-\beta}$, whose derivative is $v_{*,0}(r)$.
+Also $N'(\xi)=p[(\kappa+\xi)^{p-1}-\kappa^{p-1}]$; this is
+$O(|\xi|)$ by the mean value theorem on $|\xi|\le\kappa/2$, and by
+boundedness and $|\xi|\ge\kappa/2$ on the rest of the allowed range. Hence
+\begin{equation}\label{eq:N-difference-equality}
+ N(v_0)-N(v_{*,0})
+ =z_0\int_0^1 N'\bigl((1-a)v_{*,0}+a v_0\bigr)\dd a .
+\end{equation}
+With $\|v_{*,0}(r)\|_4=|v_{*,0}(r)|$ since $d\gamma$ has mass one,
+\begin{align}
+ \|N(v_0(r))-N(v_{*,0}(r))\|_2
+ &\le C\bigl\|(|v_0(r)|+|v_{*,0}(r)|)|z_0(r)|\bigr\|_2\notag\\
+ &\le C\bigl(\|v_0(r)\|_4+|v_{*,0}(r)|\bigr)\|z_0(r)\|_4
+ \le Ce^{2r}B(s) .
+ \label{eq:time-boundary-difference}
+\end{align}
+In the mild formulation for the difference, $\|e^{hA}\|\le e^h$, and the boundary-to-interior
+term is controlled by the adjoint of \eqref{eq:short-trace} and the semigroup property;
+see Appendix \ref{app:mild}:
+\[
+ \|e^{hA}\Tr^*\|_{2\to H_0}\le Ce^h(1+h^{-\theta}),\qquad h>0 .
+\]
+Hence, for $r_0<s$,
+\begin{equation}\label{eq:difference-duhamel}
+ z(s)=e^{(s-r_0)A}z(r_0)
+ +d_\sigma\int_{r_0}^{s}e^{(s-r)A}\Tr^*
+ \bigl[N(v_0(r))-N(v_{*,0}(r))\bigr]\dd r .
+\end{equation}
+Since $\|z(r_0)\|=o(e^{r_0})$, the first term has norm at most
+$e^{s-r_0}o(e^{r_0})=o(1)$ for fixed $s$. Letting $r_0\to-\infty$, the second term is
+estimated by
+\begin{align}
+ \|z(s)\|
+ &\le CB(s)\int_{-\infty}^s e^{s-r}\bigl[1+(s-r)^{-\theta}\bigr]e^{2r}\dd r
+ \notag\\
+ &=CB(s)\int_0^\infty e^{h}(1+h^{-\theta})e^{2(s-h)}\dd h
+ \notag\\
+ &=Ce^{2s}B(s)\int_0^\infty e^{-h}(1+h^{-\theta})\dd h
+ =Ce^{2s}B(s)\bigl(1+\Gamma(1-\theta)\bigr).
+ \label{eq:backwards-integral}
+\end{align}
+Here the second line uses $h=s-r$; near $h=0$ the integrability comes from $\theta<1$ and at
+infinity from the exponential factor. In particular, $\|z(s)\|\le Ce^{2s}B(s)$ for every sufficiently negative $s$.
+Applying this at every $\tau\le s$, we obtain the contraction on the past supremum:
+\begin{align}
+ B(s)&=\sup_{\tau\le s}e^{-\tau}\|z(\tau)\|
+ \le C\sup_{\tau\le s}e^\tau B(\tau)
+ \le Ce^s B(s),\notag\\
+ 0&\le(1-Ce^s)B(s)\le0 \qquad\text{when }Ce^s<1.
+ \label{eq:time-contraction}
+\end{align}
+Since the coefficient is strictly positive at such an $s$, $B(s)=0$ and
+$\|z(\tau)\|\le e^\tau B(s)=0$ for every $\tau\le s$. To continue forward from a time where $z=0$, use the energy identity for the difference.
+The quotient
+$p\int_0^1[(1-a)w_{*,0}+aw_0]^{p-1}\dd a$ is uniformly bounded, say by $C_0$.
+The gradient term absorbs the boundary contribution by
+\eqref{eq:vertical-trace} with a sufficiently small trace coefficient:
+\begin{align}
+ \frac12\frac{\dd}{\dd s}\|z\|_{H_0}^2
+ &=-\|\nabla z\|_{H_0}^2-\beta\|z\|_{H_0}^2
+     +d_\sigma\int (w_0^p-w_{*,0}^p)z_0\dd\gamma \notag\\
+ &\le-\|\nabla z\|_{H_0}^2-\beta\|z\|_{H_0}^2+d_\sigma C_0\|z_0\|_2^2
+ \le C\|z\|_{H_0}^2.\label{eq:time-forward-uniqueness}
+\end{align}
+Gronwall's inequality gives $z=0$ at all later times.
+\end{proof}
+
+\section{Exclusion of the first spatial mode}\label{step:degree1}
+
+\subsection*{The sign at every physical center}
+For a fixed $a\in\R^n$, the function $u_a(x,t)=u(x+a,t)$ satisfies the same weak
+equation and the same global Type I bound: for each $h>0$, translation invariance of
+the heat semigroup gives
+$(e^{h\Delta}u_a(\cdot,t-h))(x)=(e^{h\Delta}u(\cdot,t-h))(x+a)$, where $G_h$ is the
+heat kernel. Hence the canonical extension and the weak equation commute with
+physical translations, and in similarity variables
+\begin{equation}\label{eq:center-perturbation}
+ v^a(y,\tau)=v(y'+e^{\tau/2}a,\eta,\tau).
+\end{equation}
+Fix an observation time $s$ and $\alpha\in\R^n$. Choose $a=e^{-s/2}\alpha$
+and keep it fixed throughout the integral in \eqref{eq:mean-no-shift}. Thus
+\begin{align}
+ L_\alpha(v(s))&:=\int_{\HH}v(y'+\alpha,\eta,s)\psi(\eta)\dd\mu
+   =\ip{v^a(s)}{\psi}\notag\\
+ &=-d_\sigma\int_s^\infty e^{s-\tau}
+     \int_{\R^n}N(v^a_0(y',\tau))\dd\gamma\dd\tau\notag\\
+ &=-d_\sigma\int_s^\infty e^{s-\tau}
+ \int_{\R^n}N\bigl(v_0(y'+e^{(\tau-s)/2}\alpha,\tau)\bigr)\dd\gamma\dd\tau
+ \le0 .\label{eq:all-translate-sign}
+\end{align}
+The displacement is $\alpha$ only at $\tau=s$; a fixed translation in similarity
+coordinates need not preserve the equation.
+
+For $f\in H_0$ define $L_\alpha(f)$ by the same spatial integral.
+Changing variables $z=y'+\alpha$ gives
+\begin{align*}
+ L_\alpha(f)&=\int_{\HH}f(z,\eta)\psi(\eta)r_\alpha(z)\dd\mu(z,\eta),\\
+ r_\alpha(z)&=\frac{\rho_0(z-\alpha)}{\rho_0(z)}
+ =\exp\!\left(\frac{z\cdot\alpha}{2}-\frac{|\alpha|^2}{4}\right).
+\end{align*}
+Completing the square gives $\int r_\alpha^2\dd\gamma=e^{|\alpha|^2/2}$, and the
+product structure of $\mu$ then yields $\|\psi r_\alpha\|^2=Se^{|\alpha|^2/2}$.
+In particular,
+\begin{equation}\label{eq:translated-functional-bound}
+ |L_\alpha(f)|=|\ip{f}{\psi r_\alpha}|
+ \le \sqrt S\,e^{|\alpha|^2/4}\|f\| .
+\end{equation}
+This is uniform over all unit directions, even if the direction varies with $s$.
+Only the functional, not the translation operator on $H_0$, needs this bound.
+
+\begin{lemma}[Exclusion of the first spatial mode]\label{lem:deg1}
+The eigenvalue $1/2$ cannot dominate in Lemma~\ref{lem:trichotomy}.
+\end{lemma}
+
+\begin{proof}
+First compute the Gaussian moments with the normalization in
+\eqref{eq:measures2}. For every polynomial $f$ the Gaussian decay removes
+the boundary term at infinity, so
+\begin{align}
+ \int y'_i f\dd\gamma
+ &=-\frac{2}{(4\pi)^{n/2}}\int_{\R^n} f\,\partial_i\rho_0\dd y'\notag\\
+ &=\frac{2}{(4\pi)^{n/2}}\int_{\R^n}(\partial_i f)\rho_0\dd y'
+ =2\int\partial_i f\dd\gamma .\label{eq:spatial-ibp}
+\end{align}
+Taking $f=1$ and $f=y'_j$ gives
+\begin{align}
+ \int y'_i\dd\gamma&=2\int\partial_i 1\dd\gamma=0,\notag\\
+ \int y'_i y'_j\dd\gamma
+ &=2\int\partial_i y'_j\dd\gamma
+ =2\delta_{ij}\int 1\dd\gamma=2\delta_{ij}.
+ \label{eq:spatial-second-moment}
+\end{align}
+Consequently the modes $\psi y'_i$ are orthogonal:
+\[
+ \ip{\psi y'_i}{\psi y'_j}
+ =\left(\int_0^\infty \psi^2\omega\dd\eta\right)
+    \int y'_i y'_j\dd\gamma=2S\delta_{ij}.
+\]
+If the eigenvalue $1/2$ dominated, its projection and norm would satisfy
+\begin{align}
+ \Pi_{1/2}v(s)
+ &=\sum_{i=1}^n\frac{\ip{v(s)}{\psi y'_i}}{\|\psi y'_i\|^2}\psi y'_i
+ =\psi\sum_{i=1}^n\ell_i(s)y'_i,\qquad
+ \ell_i(s)=\frac{\ip{v(s)}{\psi y'_i}}{2S},\notag\\
+ \|\Pi_{1/2}v(s)\|^2
+ &=\sum_{i,j=1}^n\ell_i\ell_j\ip{\psi y'_i}{\psi y'_j}
+ =2S\sum_{i,j=1}^n\ell_i\ell_j\delta_{ij}=2S|\ell|^2 .
+ \label{eq:linear-projection-expansion}
+\end{align}
+By Lemma~\ref{lem:trichotomy}, $\ell(s)\ne0$ for sufficiently negative $s$, and
+\[
+ \frac{\|v(s)-\Pi_{1/2}v(s)\|}{|\ell(s)|}
+ =\sqrt{2S}\,
+ \frac{\|(I-\Pi_{1/2})v(s)\|}{\|\Pi_{1/2}v(s)\|}\longrightarrow0 .
+\]
+At each such $s$, take $\alpha=\ell(s)/|\ell(s)|$. The translated projection equals
+\begin{align}
+ L_\alpha(\Pi_{1/2}v(s))
+ &=\int_0^\infty\psi^2\omega\dd\eta
+     \int_{\R^n}\ell\cdot(y'+\alpha)\dd\gamma\notag\\
+ &=S\ell\cdot\int y'\dd\gamma+S(\ell\cdot\alpha)\int 1\dd\gamma
+ =S\frac{|\ell|^2}{|\ell|}=S|\ell| .\label{eq:linear-main-shift}
+\end{align}
+Since $|\alpha|=1$, \eqref{eq:translated-functional-bound} gives, uniformly
+in this choice of direction,
+\[
+ |L_\alpha((I-\Pi_{1/2})v(s))|
+ \le\sqrt S\,e^{1/4}\|(I-\Pi_{1/2})v(s)\|
+ \le\tfrac S2|\ell(s)|
+\]
+once $s$ is sufficiently negative. Hence
+\begin{align}
+ L_\alpha(v(s))
+ &=L_\alpha(\Pi_{1/2}v(s))+L_\alpha((I-\Pi_{1/2})v(s))\notag\\
+ &\ge S|\ell|-\tfrac S2|\ell|=\tfrac S2|\ell|>0,
+ \label{eq:first-contradiction}
+\end{align}
+contrary to \eqref{eq:all-translate-sign}.
+\end{proof}
+
+\section{The quadratic branch and the end of the proof}\label{step:degree2}
+
+\begin{lemma}[Exclusion of the quadratic mode]\label{lem:deg2}
+The eigenvalue $0$ cannot dominate in Lemma~\ref{lem:trichotomy}.
+\end{lemma}
+
+\begin{proof}
+Assume the contrary. We compute the quadratic projection, transfer the approximation
+to the boundary and then determine the sign of its leading matrix.
+
+\smallskip
+\noindent\emph{The projection and the factor $8S$.}
+For a symmetric matrix $D$ write
+\[
+ h_{ij}(y')=y'_i y'_j-2\delta_{ij},\qquad
+ H_D(y')=\sum_{k,l=1}^n D_{kl} h_{kl}(y')
+        =(y')^{\mathsf T}Dy'-2\operatorname{tr}D .
+\]
+Here $|D|^2=\sum_{i,j}D_{ij}^2$. Taking $f=y'_j y'_k y'_l$ in
+\eqref{eq:spatial-ibp} and using \eqref{eq:spatial-second-moment}, we find
+\begin{align}
+ \int y'_i y'_j y'_k y'_l\dd\gamma
+ &=2\int\partial_i(y'_j y'_k y'_l)\dd\gamma\notag\\
+ &=2\delta_{ij}\int y'_k y'_l\dd\gamma
+   +2\delta_{ik}\int y'_j y'_l\dd\gamma
+   +2\delta_{il}\int y'_j y'_k\dd\gamma\notag\\
+ &=4(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}).
+ \label{eq:spatial-fourth-moment}
+\end{align}
+The centered products satisfy $\int h_{ij}\dd\gamma=0$ and, by
+\eqref{eq:spatial-fourth-moment},
+\begin{equation}\label{eq:spatial-centered-fourth}
+ \int h_{ij}h_{kl}\dd\gamma
+ =4(\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}),
+\end{equation}
+so that $\|h_{ii}\|_2^2=8$ and $\|h_{ij}\|_2^2=4$ for $i\ne j$. The off-diagonal
+terms appear twice in the full sum
+$H_D=\sum_i D_{ii}h_{ii}+2\sum_{i<j}D_{ij}h_{ij}$, so both types of entries carry
+the same coefficient:
+\begin{align}
+ \int h_{ij}H_D\dd\gamma&=8D_{ij} ,\label{eq:spatial-contraction}\\
+ \|\psi H_D\|^2&=S\int H_D^2\dd\gamma
+ =S\sum_{i,j}D_{ij}\int h_{ij}H_D\dd\gamma
+ =8S|D|^2 .\label{eq:matrix-mode-normalization}
+\end{align}
+Write $\Pi_0v(s)=\psi H_{D(s)}$ and $R(s)=(I-\Pi_0)v(s)$.
+Since $R$ is orthogonal to every $\psi h_{ij}$,
+\begin{align}
+ \ip{v}{\psi h_{ij}}
+ &=\ip{\psi H_D}{\psi h_{ij}}+\ip{R}{\psi h_{ij}}
+ =S\int H_D h_{ij}\dd\gamma+0=8SD_{ij},\notag\\
+ D_{ij}(s)&=\frac{\ip{v(s)}{\psi h_{ij}}}{8S},\qquad
+ v(s)=\psi H_{D(s)}+R(s).
+ \label{eq:matrix-projection}
+\end{align}
+Dominance implies $|D(s)|>0$ for all sufficiently negative $s$. Orthogonality gives
+\begin{align}
+ \frac{\|R(s)\|}{|D(s)|}
+ &=\sqrt{8S}\,\frac{\|(I-\Pi_0)v(s)\|}{\|\Pi_0v(s)\|}\longrightarrow0,\notag\\
+ \|v(s)\|^2
+ &=\|\Pi_0v(s)\|^2+\|R(s)\|^2
+ =8S|D(s)|^2+\|R(s)\|^2
+ =(8S+o(1))|D(s)|^2 .
+ \label{eq:matrix-bulk-size}
+\end{align}
+In particular $|D(s)|\le\|v(s)\|/\sqrt{8S}\to0$ as $s\to-\infty$.
+
+\smallskip
+\noindent\emph{The equation for the coefficients.}
+The coefficients are locally absolutely continuous by
+\eqref{eq:weak-perturbation}. Since $A(\psi h_{ij})=0$ and $\psi(0)=1$,
+for almost every $s$ we have
+\begin{align}
+ 8S D'_{ij}(s)
+ &=\mathfrak a(v,\psi h_{ij})+
+ d_\sigma\int N(v_0)\Tr(\psi h_{ij})\dd\gamma\notag\\
+ &=\ip{v}{A(\psi h_{ij})}+d_\sigma\int h_{ij}N(v_0)\dd\gamma
+ =d_\sigma\int h_{ij}N(v_0)\dd\gamma .\label{eq:matrix-derivative}
+\end{align}
+For each fixed finite $q\ge2$ choose $L>\log(q-1)$. By
+\eqref{eq:delayed-trace}, \eqref{eq:time-comparability} and \eqref{eq:matrix-projection},
+\[
+ \|v_0(s)\|_q\le C_{q,L}\|v(s-L)\|
+ \le C_{q,L}'\|v(s)\|\le C_q|D(s)|.
+\]
+Using $0\le N(v_0)\le C|v_0|^2$ gives
+\begin{align*}
+ \|N(v_0)\|_2
+ &=\left(\int N(v_0)^2\dd\gamma\right)^{1/2}
+ \le C\left(\int |v_0|^4\dd\gamma\right)^{1/2}
+ =C\|v_0\|_4^2\le C|D|^2,\\
+ |D'_{ij}|
+ &=\frac{d_\sigma}{8S}\left|\int h_{ij}N(v_0)\dd\gamma\right|
+ \le \frac{d_\sigma\sqrt8}{8S}\|N(v_0)\|_2
+ \le C|D|^2,\\
+ |D'|&=\left(\sum_{i,j}|D'_{ij}|^2\right)^{1/2}
+ \le n\max_{i,j}|D'_{ij}|\le C|D|^2 .
+\end{align*}
+For $0\le h\le1$, \eqref{eq:time-comparability} and
+\eqref{eq:matrix-bulk-size} give the uniform bound
+\begin{equation}\label{eq:matrix-uniform-delay}
+ |D(s-h)|=\frac{\|\Pi_0v(s-h)\|}{\sqrt{8S}}
+ \le\frac{\|v(s-h)\|}{\sqrt{8S}}
+ \le C\|v(s)\|\le C|D(s)|.
+\end{equation}
+
+\smallskip
+\noindent\emph{The boundary remainder.}
+An error small in $H_0$ need not have a small trace. We therefore use the
+boundary formula of Appendix~\ref{app:technical} over a unit interval:
+\begin{equation}\label{eq:trace-duhamel}
+ v_0(s)=\Tr e^{A}v(s-1)+d_\sigma\int_0^1\Tr e^{hA}\Tr^*N(v_0(s-h))\dd h .
+\end{equation}
+The zero-mode part is unchanged by the semigroup:
+\begin{align*}
+ \Tr e^{A}v(s-1)
+ &=\Tr e^{A}(\psi H_{D(s-1)})+\Tr e^{A}R(s-1)\\
+ &=e^0\psi(0)H_{D(s-1)}+\Tr e^{A}R(s-1)
+ =H_{D(s-1)}+\Tr e^{A}R(s-1).
+\end{align*}
+Subtracting $H_{D(s)}$ in \eqref{eq:trace-duhamel} yields three terms:
+\begin{align*}
+ v_0(s)-H_{D(s)}
+ &=H_{D(s-1)}-H_{D(s)}+\Tr e^{A}R(s-1)\\
+ &\quad+d_\sigma\int_0^1\Tr e^{hA}\Tr^*N(v_0(s-h))\dd h .
+\end{align*}
+For the first term, \eqref{eq:matrix-mode-normalization} divided by $S$ gives
+$\|H_D\|_2^2=8|D|^2$. Hence
+\begin{align}
+ \|H_{D(s-1)}-H_{D(s)}\|_2
+ &=\|H_{D(s-1)-D(s)}\|_2
+ =\sqrt8\left|\int_{s-1}^s D'(r)\dd r\right|\notag\\
+ &\le C\int_{s-1}^s |D(r)|^2\dd r
+ =C\int_0^1|D(s-h)|^2\dd h\le C|D(s)|^2 ,
+ \label{eq:matrix-duhamel-shift}
+\end{align}
+where the last estimate uses \eqref{eq:matrix-uniform-delay}.
+For the second term, apply \eqref{eq:short-trace} at $h=1$:
+\begin{equation}\label{eq:matrix-duhamel-linear}
+ \frac{\|\Tr e^{A}R(s-1)\|_2}{|D(s)|}
+ \le C\,\frac{\|R(s-1)\|}{|D(s-1)|}
+         \frac{|D(s-1)|}{|D(s)|}\longrightarrow0 .
+\end{equation}
+The first ratio vanishes by \eqref{eq:matrix-bulk-size}, and the second stays bounded.
+The third term uses the two-trace estimate \eqref{eq:two-trace-kernel}:
+\begin{equation}\label{eq:matrix-duhamel-integral}
+\begin{aligned}
+ &\left\|\int_0^1\Tr e^{hA}\Tr^*N(v_0(s-h))\dd h\right\|_2\\
+ &\qquad\le\int_0^1\|\Tr e^{hA}\Tr^*\|_{2\to2}\|N(v_0(s-h))\|_2\dd h\\
+ &\qquad\le C\int_0^1 h^{\sigma-1}|D(s-h)|^2\dd h
+ \le C|D(s)|^2\left[\frac{h^\sigma}{\sigma}\right]_0^1
+ =\frac C\sigma|D(s)|^2 .
+\end{aligned}
+\end{equation}
+Adding the bounds gives $\|v_0-H_D\|_2\le C|D|^2+o(|D|)=o(|D|)$.
+By Cauchy--Schwarz for the matrix entries,
+\begin{align*}
+ |H_D(y')|
+ &\le |D|\left(\sum_{i,j}(y'_i)^2(y'_j)^2\right)^{1/2}
+     +2\sqrt n\left(\sum_i D_{ii}^2\right)^{1/2}\\
+ &\le |D|\bigl(|y'|^2+2\sqrt n\bigr).
+\end{align*}
+In particular $\|H_D\|_8\le C|D|$ by Gaussian integrability. Combining this with
+the delayed bound for $q=8$ gives $\|v_0-H_D\|_8\le C|D|$. Writing
+$f=v_0-H_D$, H\"older's inequality with exponents $3/2$ and $3$ yields
+\begin{align*}
+ \|f\|_4^4
+ &=\int(|f|^2)^{2/3}(|f|^8)^{1/3}\dd\gamma\\
+ &\le\left(\int |f|^2\dd\gamma\right)^{2/3}
+       \left(\int |f|^8\dd\gamma\right)^{1/3}
+ =\|f\|_2^{4/3}\|f\|_8^{8/3}.
+\end{align*}
+After taking fourth roots and dividing by $|D|$,
+\begin{equation}\label{eq:matrix-trace-remainder}
+ \frac{\|v_0-H_D\|_4}{|D|}
+ \le\left(\frac{\|v_0-H_D\|_2}{|D|}\right)^{1/3}
+    \left(\frac{\|v_0-H_D\|_8}{|D|}\right)^{2/3}
+ =o(1).
+\end{equation}
+
+\smallskip
+\noindent\emph{The quadratic term and the factor $64$.}
+Put $q_2=p(p-1)\kappa^{p-2}/2$. For $|\xi|\le\kappa/2$,
+Taylor's formula with integral remainder gives
+\begin{align}
+ N(\xi)-q_2\xi^2
+ &=\frac{p(p-1)(p-2)}{2}\,\xi^3
+    \int_0^1(1-a)^2(\kappa+a\xi)^{p-3}\dd a .
+ \label{eq:matrix-cubic-remainder}
+\end{align}
+The integral is bounded since $\kappa/2\le\kappa+a\xi\le3\kappa/2$.
+If $|\xi|\ge\kappa/2$ and $-\kappa\le\xi\le M-\kappa$, we instead use
+\[
+ |N(\xi)-q_2\xi^2|
+ \le(C+q_2)|\xi|^2\le \frac{2(C+q_2)}{\kappa}|\xi|^3 .
+\]
+Thus the cubic error is uniform even for $1<p<2$. To isolate the leading term,
+write
+\begin{align*}
+ \int h_{ij}N(v_0)\dd\gamma
+ &=q_2\int h_{ij}H_D^2\dd\gamma
+   +q_2\int h_{ij}(v_0-H_D)(v_0+H_D)\dd\gamma\\
+ &\quad+\int h_{ij}\bigl[N(v_0)-q_2v_0^2\bigr]\dd\gamma .
+\end{align*}
+The last two integrals satisfy
+\begin{align*}
+ \left|\int h_{ij}(v_0-H_D)(v_0+H_D)\dd\gamma\right|
+ &\le\|h_{ij}\|_2\|v_0-H_D\|_4\|v_0+H_D\|_4\\
+ &\le C\,o(|D|)\,O(|D|)=o(|D|^2),\\
+ \left|\int h_{ij}[N(v_0)-q_2v_0^2]\dd\gamma\right|
+ &\le C\|h_{ij}\|_4\left(\int |v_0|^4\dd\gamma\right)^{3/4}\\
+ &\le C|D|^3=o(|D|^2).
+\end{align*}
+
+For any polynomial $f$, two integrations by parts give
+$\int h_{ij}f\dd\gamma=4\int\partial_{ij}f\dd\gamma$. Since
+$\partial_iH_D=2(Dy')_i$, hence $\partial_{ij}(H_D^2)=8(Dy')_i(Dy')_j+4D_{ij}H_D$,
+and since $\int(Dy')_i(Dy')_j\dd\gamma=2(D^2)_{ij}$ while $\int H_D\dd\gamma=0$, it
+follows that
+\begin{equation}\label{eq:matrix-wick}
+ \int h_{ij}H_D^2\dd\gamma
+ =4\int\partial_{ij}(H_D^2)\dd\gamma
+ =32\cdot 2(D^2)_{ij}=64(D^2)_{ij} .
+\end{equation}
+Substitution into \eqref{eq:matrix-derivative} now gives
+\begin{align}
+ D'_{ij}
+ &=\frac{d_\sigma}{8S}
+   \left(q_2\int h_{ij}H_D^2\dd\gamma+o(|D|^2)\right)\notag\\
+ &=\frac{64d_\sigma}{8S}\frac{p(p-1)\kappa^{p-2}}2(D^2)_{ij}
+   +o(|D|^2)\notag\\
+ &=c(D^2)_{ij}+o(|D|^2),\qquad
+ c=\frac{4d_\sigma p(p-1)\kappa^{p-2}}{S}>0 .
+ \label{eq:matrix-entry-evolution}
+\end{align}
+Summing over the $n^2$ entries gives
+\begin{align}
+ \frac{|D'-cD^2|^2}{|D|^4}
+ &=\sum_{i,j=1}^n
+ \left|\frac{D'_{ij}-c(D^2)_{ij}}{|D|^2}\right|^2=o(1),\notag\\
+ D'&=cD^2+o(|D|^2).\label{eq:matrix-riccati}
+\end{align}
+
+\smallskip
+\noindent\emph{The sign contradiction.}
+For a symmetric matrix,
+\[
+ \operatorname{tr}(D^2)=\sum_i(D^2)_{ii}
+ =\sum_{i,j}D_{ij}D_{ji}=\sum_{i,j}D_{ij}^2=|D|^2 .
+\]
+For almost every sufficiently negative $s$, \eqref{eq:matrix-riccati} implies
+\begin{align*}
+ \left|(\operatorname{tr}D)'-c|D|^2\right|
+ &=\left|\sum_{i=1}^n (D'-cD^2)_{ii}\right|\\
+ &\le\sqrt n\,|D'-cD^2|\le \tfrac c2|D|^2 .
+\end{align*}
+In particular $(\operatorname{tr}D)'\ge(c/2)|D|^2$.
+Integrate first over a finite interval $[r,s]$ and then use $D(r)\to0$:
+\begin{align}
+ \operatorname{tr}D(s)
+ &=\lim_{r\to-\infty}\bigl(\operatorname{tr}D(s)-\operatorname{tr}D(r)\bigr)
+ =\lim_{r\to-\infty}\int_r^s(\operatorname{tr}D)'(\tau)\dd\tau
+ \notag\\
+ &\ge\frac c2\int_{-\infty}^s|D(\tau)|^2\dd\tau\ge0 .
+ \label{eq:matrix-trace-sign}
+\end{align}
+If $\lambda_i$ are the eigenvalues of $D(s)$, then
+\[
+ |D|=\left(\sum_i\lambda_i^2\right)^{1/2}
+ \le\sum_i|\lambda_i|
+ =2\sum_{\lambda_i>0}\lambda_i-\operatorname{tr}D
+ \le 2n\,\lambda_{\max}.
+\]
+In particular, $\lambda_{\max}\ge |D|/(2n)>0$. Choose a corresponding unit
+eigenvector $\alpha=\alpha(s)$. As $D$ is symmetric,
+\begin{align*}
+ \int H_D(y'+\alpha)\dd\gamma
+ &=\int H_D(y')\dd\gamma
+ +2\alpha^{\mathsf T}D\int y'\dd\gamma+\alpha^{\mathsf T}D\alpha\\
+ &=0+0+\lambda_{\max}|\alpha|^2=\lambda_{\max}.
+\end{align*}
+The uniform bound \eqref{eq:translated-functional-bound} shows
+that the error is strictly smaller than the main term. Indeed, by
+\eqref{eq:matrix-bulk-size}, for all sufficiently negative $s$,
+\[
+ |L_\alpha(R)|\le\sqrt S\,e^{1/4}\|R\|
+ =\sqrt S\,e^{1/4}\frac{\|R\|}{|D|}|D|
+ \le\frac S{4n}|D| .
+\]
+Consequently
+\begin{align}
+ L_\alpha(v(s))
+ &=S\int H_D(y'+\alpha)\dd\gamma+L_\alpha(R)\notag\\
+ &=S\lambda_{\max}+L_\alpha(R)\notag\\
+ &\ge \frac{S}{2n}|D|-\frac{S}{4n}|D|
+ =\frac{S}{4n}|D|>0 ,
+ \label{eq:quadratic-contradiction}
+\end{align}
+contradicting \eqref{eq:all-translate-sign}.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:main}]
+For a trace other than the two constant solutions, Lemma~\ref{lem:trichotomy}
+gives exactly one dominant eigenvalue. Lemmas~\ref{lem:deg1} and~\ref{lem:deg2}
+exclude $1/2$ and $0$. For the remaining eigenvalue $1$, Section~\ref{step:time}
+gives $T_0>0$ and
+\[
+ w_0(y',s)=\kappa(1+T_0e^s)^{-\beta}
+          =\kappa(1+e^{s-s_0})^{-\beta},\qquad s_0=-\log T_0 .
+\]
+Conversely, the zero solution and the power solutions of
+Proposition~\ref{prop:profiles} with $T_0=0$ or $T_0=e^{-s_0}>0$ give the
+three traces, and their canonical extensions satisfy the energy formulation by
+Appendix~\ref{app:extension}. Since
+\[
+ \partial_s\bigl[\kappa(1+T_0e^s)^{-\beta}\bigr]
+ =-\beta\kappa T_0e^s(1+T_0e^s)^{-\beta-1}<0\quad (T_0>0),
+\]
+the third trace is nonconstant. Its shift is uniquely recovered from any of its
+values by $s_0=s-\log[(\kappa/w_0(y',s))^{1/\beta}-1]$.
+\end{proof}
+
+\section{Ancient solutions in the original variables}\label{sec:ancient}
+
+\begin{proof}[Proof of Theorem \ref{thm:ancient}]
+Translate the observation endpoint to $0$ to apply the local regularity argument in
+Appendix~\ref{app:extension}. It gives a continuous representative $\widetilde u$;
+the distributional equation is unchanged. By continuity the almost everywhere $I$-type
+bound holds everywhere for $\widetilde u$, since otherwise it fails on a set of positive
+measure. In the sequel we denote this representative by $u$ and use the original time
+notation,
+writing $s=-\log(T-t)$, $y'=x/\sqrt{T-t}$ and $w_0(y',s)=(T-t)^\beta u(x,t)$.
+
+Appendix~\ref{app:extension} gives the required weak formulation, and
+$\sup w_0=\sup_{t<T,x\in\R^n}(T-t)^\beta u(x,t)\le M$.
+Theorem~\ref{thm:main} gives $u\equiv0$ if $w_0\equiv0$, and $T_*=T$ if
+$w_0\equiv\kappa$. For the third case, use $e^s=(T-t)^{-1}$:
+\begin{align}
+ u(x,t)&=e^{\beta s}\kappa(1+e^{s-s_0})^{-\beta}
+ =\kappa\bigl(e^{-s}(1+e^{s-s_0})\bigr)^{-\beta}\notag\\
+ &=\kappa(e^{-s}+e^{-s_0})^{-\beta}
+ =\kappa\bigl((T+e^{-s_0})-t\bigr)^{-\beta}.
+ \label{eq:recover-ancient-time-shift}
+\end{align}
+Thus $T_*=T+e^{-s_0}>T$. Conversely, these power solutions are verified directly by the Gamma
+ratio formula of Proposition \ref{prop:profiles}.
+\end{proof}
+
+\appendix
+
+\section{Canonical extension and weak correspondence}\label{app:extension}
+
+\subsection{Extension and scaling}
+
+Write $S_hu=e^{h\Delta}u(\cdot,t-h)$ and
+\[
+ q_r(h)=r^{2\sigma}e^{-r^2/(4h)}h^{-1-\sigma}/(4^\sigma\Gamma(\sigma)).
+\]
+The extension is
+\begin{equation}\label{eq:poisson-extension}
+ U(x,r,t)=\int_0^\infty q_r(h)S_hu(x,t)\dd h .
+\end{equation}
+The substitution $z=r^2/(4h)$ gives $q_r(h)|\dd h|=e^{-z}z^{\sigma-1}\dd z/\Gamma(\sigma)$.
+In particular the kernel has mass one. For a continuous $u$ bounded on each past half-line, this
+substitution and Gaussian localization give $U(\cdot,r,\cdot)\to u$ locally uniformly. Indeed
+for each fixed $z>0$ the heat average at $h=r^2/(4z)$ tends locally uniformly to $u$,
+and the integrable Gamma density dominates the error.
+
+For $r>0$, $(\partial_{rr}+br^{-1}\partial_r)q_r=\partial_hq_r$ and
+$(\partial_t-\Delta)S_hu=-\partial_h S_hu$. Integration by parts gives
+$(\partial_t-\Delta)U=U_{rr}+br^{-1}U_r$: the boundary terms vanish by the small-$h$
+exponential and the large-$h$ decay of $q_r$. The identities hold also for bounded-past
+distributional data by testing against the adjoint. Interior differentiations are justified by
+writing $h=t-\tau$ and differentiating the kernels, bounded integrably on compact subsets of $r>0$.
+
+\begin{lemma}[Scaling]\label{lem:scaling}
+Let $t=-e^{-s}$, $(x,r)=e^{-s/2}(y',\eta)$ and $w=e^{-\beta s}U$.
+Then the interior extension equation becomes the interior equation of \eqref{eq:similarity};
+a physical flux $d_\sigma u^p$ becomes the boundary flux $d_\sigma w_0^p$ there.
+\end{lemma}
+\begin{proof}
+At fixed $y=(y',\eta)$ the chain rule gives
+\[
+ w_s=-\beta w-\tfrac12y\cdot\nabla w+e^{-(\beta+1)s}U_t,\qquad
+ \Delta_{y'}w+w_{\eta\eta}+b\eta^{-1}w_\eta
+ =e^{-(\beta+1)s}(\Delta_xU+U_{rr}+br^{-1}U_r).
+\]
+Since $w_\eta=e^{-(\beta+1/2)s}U_r$, the flux obeys
+\[
+ -\eta^bw_\eta=e^{-(\beta+\sigma)s}(-r^bU_r)
+ \longrightarrow d_\sigma e^{(\beta p-\beta-\sigma)s}w_0^p=d_\sigma w_0^p.
+\]
+Here $(1-b)/2=\sigma$ and $\beta p=\beta+\sigma$.
+\end{proof}
+
+\subsection{Local regularity and the two weak formulations}
+
+\noindent\emph{Local regularity.}
+A distributional solution on $t<0$ satisfying \eqref{eq:I-type} is bounded on
+$t\le t_1<0$. It belongs to $L^p_{\mathrm{loc}}$ and to the tail class of
+\cite[Definition 2]{SWWY}: integration in space bounds the tail by a constant
+times $\int_0^\infty h^{n/2}(1+h^{n/2+1+\sigma})^{-1}\dd h<\infty$.
+We show $u\in C^{\theta,\theta/2}_{x,t,\mathrm{loc}}$ for some noninteger
+$2\sigma<\theta<2$, after choosing a representative.
+
+Take a smooth compactly supported cutoff $\chi$ in $t<0$ equal to one with a
+margin on an interior cylinder, and extend $\chi u$ by zero. There
+\begin{equation}\label{eq:regularity-localization}
+ H^\sigma(\chi u)=u^p+f_\chi,\qquad
+ f_\chi(x,t)=\frac{1}{|\Gamma(-\sigma)|}\int_{-\infty}^t\int_{\R^n}
+ \frac{G_{t-\tau}(x-z)(1-\chi(z,\tau))u(z,\tau)}{(t-\tau)^{1+\sigma}}\dd z\dd\tau ,
+\end{equation}
+where $G_h$ is the heat kernel. The plus sign comes from the past term in
+\eqref{eq:heat-power}. Differentiating the kernel at fixed $(z,\tau)$ gives
+spatially integrated bounds $C h^{-1-\sigma-j-|\alpha|/2}$ for
+$\partial_t^j\partial_x^\alpha$ at large $h$ and the same bound times $e^{-c/h}$
+for small $h$, by spatial separation. Thus the tail is smooth.
+
+For a parabolic mollifier $\rho_\eps$, the functions $\rho_\eps*(\chi u)$
+are smooth compactly supported members of $D(H^\sigma)$ (by the Fourier
+multiplier) and are uniformly bounded. On smaller cylinders
+\begin{equation}\label{eq:regularity-mollification}
+ H^\sigma(\rho_\eps*(\chi u))=\rho_\eps*(u^p+f_\chi).
+\end{equation}
+The right-hand side is initially uniformly bounded.
+Apply \cite[Theorem 1.20(2)]{ST} after translating and rescaling to the
+prescribed cylinders to get a uniform local $C^{\alpha,\alpha/2}_{x,t}$ bound
+for $0<\alpha<\min(1,2\sigma)$. At $2\sigma=1$ the Zygmund estimate implies
+this bound by dyadic telescoping. Compactness and local $L^1$ convergence give
+the same regularity for a representative of $u$. On its bounded range $u^p$
+is now also H\"older. For $0<\alpha_1<\min(\alpha,2-2\sigma)$ with
+$\theta=2\sigma+\alpha_1\ne1$, the mollified right-hand sides have uniform
+$C^{\alpha_1,\alpha_1/2}_{x,t}$ norms on nested interior cylinders. Apply
+\cite[Theorem 1.20(1)(a)]{ST} and pass to the limit on smaller compact sets
+to obtain the claimed $C^{\theta,\theta/2}_{x,t}$ regularity.
+
+\smallskip
+\noindent\emph{From distributional to energy weak solutions.}
+The preceding regularity gives $|u-S_hu|\le Ch^{\theta/2}$ locally as $h\downarrow0$:
+when $\theta>1$, subtract the linear spatial increment, whose heat average is zero.
+The Gaussian tail is exponentially small. Thus the integral in \eqref{eq:heat-power}
+represents the distribution (truncate first, then transfer $S_h$ to the test).
+Differentiating \eqref{eq:poisson-extension} and subtracting its constant mass term,
+as in \eqref{eq:flux-pairing} below, gives a normal flux dominated near $h=0$ by
+$Ch^{\theta/2-1-\sigma}$, integrable since $\theta>2\sigma$. Dominated convergence
+gives the locally uniform limit $-r^bU_r\to d_\sigma u^p$.
+
+For a smooth compact spatial cutoff $\chi$, testing on $\eta>\eps$ with $w\chi^2$,
+integrating from $s_1$ to $s_2$, and absorbing the cross term gives
+\begin{align*}
+ &\tfrac12\|w\chi(s_2)\|_{2,\eta>\eps}^2+
+ \tfrac12\int_{s_1}^{s_2}\!\int_{\eta>\eps}\chi^2|\nabla w|^2\dd\mu\dd s\\
+ &\quad\le \tfrac12\|w\chi(s_1)\|_{2,\eta>\eps}^2+
+ 2\int_{s_1}^{s_2}\!\int_{\eta>\eps}w^2|\nabla\chi|^2\dd\mu\dd s\\
+ &\qquad+\int_{s_1}^{s_2}\!\int_{\eta=\eps}|w_\eta w|\chi^2\rho\,
+ \frac{\dd y'\dd s}{(4\pi)^{n/2}} .
+\end{align*}
+The flux bound allows $\eps\downarrow0$ for fixed $\chi$, yielding local energy
+and passage to the compact-test weak formulation. For radial $\chi_R$ with
+$|\nabla\chi_R|\le C/R$, the limiting flux term is bounded by
+$d_\sigma M^{p+1}(s_2-s_1)\gamma(\R^n)$, while the other right-hand terms are
+bounded by $CM^2\mu(\HH)(1+(s_2-s_1)/R^2)$. Fatou gives
+$w\in L^2_{\mathrm{loc}}(ds;X)$. The energy trace agrees with the Poisson limit
+since $\omega^{-1}$ is integrable at zero and almost every vertical section is
+in $H^1(\omega)$. Smooth tests up to the boundary are dense in $X$ by finite
+Hermite projections, the smooth vertical core, and horizontal cutoffs. The trace
+bound extends the identity to all of $X$ and gives
+$w_s\in L^2_{\mathrm{loc}}(ds;X^*)$, hence continuity in $H_0$.
+
+\smallskip
+\noindent\emph{From energy to distributional weak solutions.}
+For a compactly supported physical test $\phi(x,r,t)$ write
+$\widetilde\phi(y,s)=\phi(e^{-s/2}y,-e^{-s})$, $a=\beta-(n+1+b)/2$.
+Use $(4\pi)^{n/2}e^{as+|y|^2/4}\widetilde\phi$ in the integrated energy identity.
+The Gaussian cancels; integration by parts in the drift uses
+$\diverg(\eta^by)=(n+1+b)\eta^b$, with the boundary error $O(\eps^{1+b})$
+on $\eta=\eps$. The mass term cancels because $\beta-a=(n+1+b)/2$.
+Using $\phi_t=e^s(\widetilde\phi_s+\tfrac12y\cdot\nabla\widetilde\phi)$
+and $\beta p-n/2-1=a$ then gives
+\begin{equation}\label{eq:physical-weak}
+ \int_{r>0}r^b[-U\phi_t+\nabla U\cdot\nabla\phi]\dd x\dd r\dd t
+ =d_\sigma\int u^p\phi(x,0,t)\dd x\dd t .
+\end{equation}
+
+For a smooth compactly supported boundary test $\zeta$, let
+$S_h^*\zeta=e^{h\Delta}\zeta(\cdot,t+h)$. The canonical kernel gives
+\begin{equation}\label{eq:flux-pairing}
+ \langle-r^bU_r,\zeta\rangle=
+ \frac{1}{4^\sigma\Gamma(\sigma)}
+ \int_0^\infty e^{-r^2/(4h)}(2\sigma-r^2/(2h))
+ \langle u,\zeta-S_h^*\zeta\rangle\frac{\dd h}{h^{1+\sigma}} .
+\end{equation}
+Indeed, differentiate \eqref{eq:poisson-extension}, subtract the constant mass
+contribution, and transfer $S_h$ to $\zeta$. The pairing is $O(\min(h,1))$:
+the semigroup integral formula bounds the $L^1$ difference by
+$h\|(\partial_t+\Delta)\zeta\|_1$, contraction bounds it by $2\|\zeta\|_1$,
+and both tests are supported at times no later than the upper time of $\zeta$.
+The exponential times its polynomial factor is bounded, so dominated convergence
+gives $d_\sigma\langle u,(-\partial_t-\Delta)^\sigma\zeta\rangle$ as $r\downarrow0$.
+
+To identify this flux in \eqref{eq:physical-weak}, test the interior equation with
+$\phi\,\chi(r/\eps)$, where $\phi=\zeta(x,t)\xi(r)$, $\xi=1$ near zero and has
+compact support, and $\chi$ rises from zero to one on $[1,2]$. The derivative on
+$\chi$ yields $\int\eps^{-1}\chi'(r/\eps)\langle r^bU_r,\zeta\rangle\dd r$,
+whose limit is the negative of the flux above. The omitted strip in the other terms
+is $o(1)$ by boundedness, local weighted gradient energy and $b>-1$.
+Comparison with \eqref{eq:physical-weak} proves
+$\langle u,(-\partial_t-\Delta)^\sigma\zeta\rangle=\int u^p\zeta$.
+The reconstructed trace satisfies the global Type I bound and the tail condition
+above. It is thus in the weak class of \cite{SWWY}; their terminal rigidity
+requires the additional terminal nondegeneracy condition.
+
+\subsection{Vertical profiles}
+
+\begin{proposition}[Profiles]\label{prop:profiles}
+For $q>0$, the function $P_q$ in \eqref{eq:vertical-profile} satisfies $P_q(0)=1$,
+$0<P_q\le1$, $P_q\in H^1(\omega)$ and $BP_q=qP_q$ for $Bf=(\omega f')'/\omega$.
+Its flux is $-\lim_{\eta\downarrow0}\eta^bP_q'(\eta)=d_\sigma F(q)$.
+For $T_0\ge0$ one has
+\begin{equation}\label{eq:gamma-power}
+ H^\sigma(T_0-t)^{-q}=F(q)(T_0-t)^{-q-\sigma},\qquad
+ F(q)=\frac{\Gamma(q+\sigma)}{\Gamma(q)}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The bounds on $P_q$ follow from its integral. The extension of $(-t)^{-q}$ is
+$(-t)^{-q}P_q(r/\sqrt{-t})$, so the interior scaling with $q$ in place of
+$\beta$ gives $BP_q=qP_q$. Differentiation and the substitution $z=\eta^2/(4\tau)$ give
+\[
+ -\eta^bP_q'(\eta)=\frac{2^{1-2\sigma}q}{\Gamma(\sigma)}
+ \int_0^\infty e^{-\eta^2/(4\tau)}\tau^{-\sigma}(1+\tau)^{-q-1}\dd\tau .
+\]
+The integral is bounded by the beta integral $B(1-\sigma,q+\sigma)$ and converges
+to it as $\eta\downarrow0$, giving the flux and the bound
+$|P_q'|\le C_q\eta^{2\sigma-1}$. The latter is square integrable with weight
+$\omega$ near zero and at infinity. Finally, using $h=(T_0-t)\tau$ in
+\eqref{eq:heat-power} and integrating by parts gives the constant
+$qB(1-\sigma,q+\sigma)/\Gamma(1-\sigma)=F(q)$ in \eqref{eq:gamma-power};
+the boundary term is zero since $[1-(1+\tau)^{-q}]\tau^{-\sigma}$ vanishes
+at both ends. For $q=\beta$, $F(\beta)=\kappa^{p-1}$ and $\beta+\sigma=\beta p$
+give the explicit solution.
+\end{proof}
+
+\section{Mild formulation for the boundary source}\label{app:technical}
+
+\subsection{Variation of constants}\label{app:mild}
+Let $F\in L^\infty([s_0,s_1];L^2(d\gamma))$. Assume
+$v\in L^2([s_0,s_1];X)\cap C([s_0,s_1];H_0)$ satisfies
+\[
+ \frac{\dd}{\dd t}\ip{v}{g}=\mathfrak a(v,g)+d_\sigma\ip{F}{g_0}_{L^2(d\gamma)}
+ \qquad(g\in X)
+\]
+in distributions. With $\theta=(1-\sigma)/2$, duality and
+\eqref{eq:short-trace} give
+$\|e^{hA}\Tr^*\|_{L^2(d\gamma)\to H_0}\le Ch^{-\theta}$ for $0<h\le1$;
+for $h\ge1$, factoring off $e^{(h-1)A}$ gives $Ce^h$.
+The source integrand below is strongly measurable: its coordinates in a
+complete orthonormal eigenbasis $A\varphi_j=\lambda_j\varphi_j$ are measurable.
+It is integrable since $\theta<1$. Testing with $\varphi_j$ and solving
+the scalar equation yields
+\[
+ \ip{v(t)}{\varphi_j}
+ =e^{\lambda_j(t-s_0)}\ip{v(s_0)}{\varphi_j}
+  +d_\sigma\int_{s_0}^te^{\lambda_j(t-r)}
+        \ip{F(r)}{\Tr\varphi_j}_{L^2(d\gamma)}\dd r .
+\]
+The right-hand side is the $\varphi_j$ coordinate of the following
+$H_0$-valued expression; completeness proves
+\begin{equation}\label{eq:rigorous-mild}
+ v(t)=e^{(t-s_0)A}v(s_0)+d_\sigma\int_{s_0}^t e^{(t-r)A}\Tr^*F(r)\dd r,
+ \qquad s_0<t\le s_1.
+\end{equation}
+
+\subsection{Taking the trace}
+For $0<h\le1$, the half-step factorization gives
+\begin{equation}\label{eq:source-form-domain}
+ \|e^{hA}\Tr^*\|_{L^2(d\gamma)\to X}
+ \le \|e^{hA/2}\|_{H_0\to X}\|\Tr e^{hA/2}\|_{H_0\to L^2(d\gamma)}
+ \le Ch^{-1/2-\theta}=Ch^{-1+\sigma/2}.
+\end{equation}
+On compact positive $h$-intervals the same operators are uniformly bounded
+by factoring off a fixed positive-time semigroup into $X$. They depend
+strongly continuously on $h>0$, by the same factorization and strong
+continuity in $H_0$. Thus \eqref{eq:rigorous-mild} is also a Bochner
+formula in $X$ for $t>s_0$: its source term is integrable in $X$ since
+$-1+\sigma/2>-1$, and its free term lies in $X$.
+The bounded trace on $X$ then gives, in $L^2(d\gamma)$,
+\begin{equation}\label{eq:rigorous-trace-mild}
+ v_0(t)=\Tr e^{(t-s_0)A}v(s_0)
+ +d_\sigma\int_{s_0}^t\Tr e^{(t-r)A}\Tr^*F(r)\dd r .
+\end{equation}
+If $v$ has a continuous canonical boundary trace, then \eqref{eq:rigorous-trace-mild}
+holds for that trace. In fact, set $K_h=\Tr e^{hA}\Tr^*$ and fix $t>s_0$.
+For $t_j\to t$, split the difference of the two source integrals at
+$t-\delta$, where $0<\delta<\min\{(t-s_0)/2,1/2\}$. On the common interval,
+$h\ge\delta/2$ for all large $j$, and $K_h$ is strongly continuous there:
+$K_h=R_{\delta/2}e^{(h-\delta/2)A}R_{\delta/2}^*$ in the notation of
+\eqref{eq:two-trace-kernel}. Dominated convergence gives convergence on the
+common interval. The two tails have total norm at most
+$C\|F\|_{L^\infty L^2}\int_0^{3\delta/2} h^{\sigma-1}\dd h
+\le C\|F\|_{L^\infty L^2}\delta^\sigma$, so letting $\delta\downarrow0$
+proves continuity. The free trace is continuous by the positive-time
+trace bound and the semigroup property. Agreement almost everywhere of
+the canonical trace with the energy trace, and continuity of both sides
+in $L^2(d\gamma)$, give agreement at every $t>s_0$.
+
+\begin{thebibliography}{99}
+
+\bibitem{MZ}
+Frank Merle and Hatem Zaag. Optimal estimates for blowup rate and behavior for nonlinear heat
+equations. \emph{Comm. Pure Appl. Math.}, 51(2):139--196, 1998.
+
+\bibitem{SWWY}
+Yannick Sire, Juncheng Wei, Ke Wu, and Zikai Ye. Giga-Kohn-type results for the fully
+fractional heat equation. Preprint, 2026, \href{https://arxiv.org/abs/2607.16785v1}{arXiv:2607.16785v1}.
+
+\bibitem{ST}
+Pablo Ra\'ul Stinga and Jos\'e Luis Torrea. Regularity theory and extension problem for
+fractional nonlocal parabolic equations and the master equation. \emph{SIAM J. Math. Anal.},
+49(5):3893--3924, 2017; preprint arXiv:1511.01945v3.
+
+\bibitem{FdP}
+Ra\'ul Ferreira and Arturo de Pablo. Blow-up for a fully fractional heat equation.
+\emph{Discrete Contin. Dyn. Syst.}, 44(2):569--584, 2024; preprint arXiv:2212.10603.
+
+\bibitem{Har}
+Junichi Harada. Blow-up behavior of solutions to the heat equation with nonlinear boundary
+conditions. \emph{Adv. Differential Equations}, 20(1--2):23--76, 2015.
+
+\bibitem{GOX}
+Y. Guo, Y. Ouyang, and J. Xie. An optimal Liouville theorem for the fully fractional heat
+equation. Preprint arXiv:2611.26767.
+
+\bibitem{Qui}
+Pavol Quittner. An optimal Liouville theorem for the linear heat equation with a nonlinear
+boundary condition. \emph{J. Dyn. Differ. Equ.}, 36(suppl.~1):53--63, 2024.
+\href{https://doi.org/10.1007/s10884-020-09917-5}{doi:10.1007/s10884-020-09917-5}.
+
+\bibitem{Bus}
+Ignacio Bustamante. A monotonicity formula for a semilinear fractional parabolic equation.
+\emph{Nonlinear Anal.}, 273:114224, 2026; preprint arXiv:2504.10383v2.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,1709 @@
+% !TeX program = xelatex
+% ======================================================================
+%  中文版：版式按《附件2-预发布平台英文论文模板》设置
+%  （US Letter，左右 1.25 in，上下 1 in，正文五号，标题黑体）
+%  正文文字取自中文译稿，未作改动。
+% ======================================================================
+\documentclass[10pt,leqno,letterpaper]{article}
+\usepackage[letterpaper,left=3.175cm,right=3.175cm,top=2.54cm,bottom=2.54cm]{geometry}
+
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setmainfont{Times New Roman}
+\setCJKmainfont[AutoFakeBold=2,AutoFakeSlant=.15]{SimSun}
+\setsansfont{Arial}
+\IfFontExistsTF{SimHei}
+  {\setCJKsansfont[AutoFakeBold=2,AutoFakeSlant=.15]{SimHei}}
+  {\setCJKsansfont[BoldFont=SimHei,AutoFakeBold=2,AutoFakeSlant=.15]{SimSun}}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{unicode-math}
+\IfFontExistsTF{texgyretermes-math.otf}
+  {\setmathfont{texgyretermes-math.otf}}
+  {\setmathfont{Latin Modern Math}}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\urlstyle{same}
+
+% ---- 正文：五号（10.5 pt），行距约 1.3 倍 ----
+\AtBeginDocument{\fontsize{10.5}{13.6}\selectfont}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.1em}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+
+% ---- 标题：黑体 / Arial 加粗，14 pt、12 pt，左对齐 ----
+\titleformat{\section}[block]
+  {\normalfont\sffamily\bfseries\fontsize{14}{17}\selectfont}
+  {\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{16pt plus 2pt minus 2pt}{7pt}
+\titleformat{\subsection}[block]
+  {\normalfont\sffamily\bfseries\fontsize{12}{15}\selectfont}
+  {\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{5pt}
+\titleformat{\subsubsection}[runin]
+  {\normalfont\sffamily\bfseries\fontsize{10.5}{13}\selectfont}
+  {\thesubsubsection}{0.6em}{}[.]
+\titlespacing*{\subsubsection}{0pt}{9pt plus 1pt minus 1pt}{0.5em}
+
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}{定义}
+\newtheorem{remark}[theorem]{注}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diverg}{\operatorname{div}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\ip}[2]{(#1,#2)}
+
+\begin{document}
+
+% ======================= 题名、作者、单位 =======================
+\begin{center}
+{\sffamily\bfseries\fontsize{16}{19}\selectfont
+完全分数阶热方程的 Merle--Zaag 型分类\par}
+\vspace{12pt}
+{\fontsize{11}{13.2}\selectfont WuXiao\par}
+\vspace{5pt}
+{\fontsize{9}{11}\selectfont 云南师范大学数学学院，昆明 650500，中国\par}
+\end{center}
+\vspace{10pt}
+
+% ======================= 摘要（小五，模板版式） =======================
+{\sffamily\bfseries\fontsize{14}{17}\selectfont 摘\quad 要\par}
+\vspace{5pt}
+{\fontsize{9}{12.2}\selectfont
+\noindent
+本文分类半线性完全分数阶热方程 $(\partial_t-\Delta)^\sigma u=u^p$
+在 $\R^n\times(-\infty,T)$ 上的非负古弱解，其中 $0<\sigma<1$、$p>1$、$(n-2\sigma)p<n+2\sigma$，
+并满足整体 $I$ 型界 $u(x,t)\le M(T-t)^{-\beta}$，$\beta=\sigma/(p-1)$。
+结论是：这类解或者恒为零，或者为 $u(x,t)=\kappa(T_*-t)^{-\beta}$，其中 $T_*\ge T$，
+$\kappa=[\Gamma(\beta+\sigma)/\Gamma(\beta)]^{1/(p-1)}$。
+在相似变量下，非定常解构成一条单一轨道（相差相似时间平移），
+它把正的边界迹 $\kappa$ 连接到零；典范延拓的正平衡态是竖向剖面 $\Phi=\kappa P_\beta$。
+利用 Sire--Wei--Wu--Ye 的两端极限结果，我们按 Merle--Zaag 的五步框架，
+围绕 $\Phi$ 作加权 Robin 线性化：平移后的谱投影符号排除两个空间分支，
+边界 Duhamel 估计确定剩下的时间分支。
+
+\medskip
+\noindent\textbf{2020 数学主题分类.}\ 35R11, 35K58, 35B40, 35B44
+
+\noindent\textbf{关键词.}\ 完全分数阶热方程；相似变量；Merle--Zaag 分类；非线性边界条件；Robin 谱
+}
+\vspace{8pt}
+\par
+\section{引言}
+
+\subsection{问题}
+
+设 $H=\partial_t-\Delta_x$，$n\ge1$，$0<\sigma<1$，$p>1$。我们考虑
+\begin{equation}\label{eq:intro-equation}
+ H^\sigma u=u^p \quad\text{在 } \R^n\times(-\infty,T)\text{ 中},\qquad u\ge0 ,
+\end{equation}
+其中热算子的分数幂是因果的：它在 $(x,t)$ 处的值依赖于 $u$ 在时刻 $t$ 之前的整段历史。
+按热半群的规范化，
+\begin{equation}\label{eq:heat-power}
+ H^\sigma u(x,t)=\frac{1}{|\Gamma(-\sigma)|}
+ \int_0^\infty\Bigl[u(x,t)-e^{h\Delta}u(\cdot,t-h)(x)\Bigr]\frac{dh}{h^{1+\sigma}} ,
+\end{equation}
+该积分对充分正则的 $u$ 逐点理解，对弱解则按伴随算子理解。
+自然的齐次性指数与显式幂解的常数是
+\begin{equation}\label{eq:intro-constants}
+ \beta=\frac{\sigma}{p-1},\qquad
+ \kappa=\Bigl[\frac{\Gamma(\beta+\sigma)}{\Gamma(\beta)}\Bigr]^{\frac{1}{p-1}} .
+\end{equation}
+
+全文假定严格次临界范围
+\begin{equation}\label{eq:range}
+ (n-2\sigma)p<n+2\sigma ,
+\end{equation}
+当 $n>2\sigma$ 时它等价于 $1<p<\frac{n+2\sigma}{n-2\sigma}$，而当 $n\le2\sigma$ 时不加任何限制。
+注意 $\beta p=\beta+\sigma$ 正是 \eqref{eq:intro-constants} 背后的恒等式。
+
+我们所分类的解定义在\emph{整段}过去上，并满足整体 $I$ 型界
+\begin{equation}\label{eq:I-type}
+ 0\le u(x,t)\le M(T-t)^{-\beta}\qquad\text{对一切 } (x,t)\in\R^n\times(-\infty,T) .
+\end{equation}
+这比 $t=T$ 附近的局部 $I$ 型界更强，本文不把两种概念等同。
+正是 \eqref{eq:I-type} 使相似轨迹在整条时间轴上有界，下文分类也恰在这一假设下陈述。
+
+\subsection{经典结果与分数阶文献}
+
+对经典半线性热方程，Merle 与 Zaag \cite{MZ} 分类了定义在整条相似时间轴上的全部有界非负轨迹：
+除零解与平衡态之外，只出现空间齐次的一参数连接（见 \cite{MZ}，期刊版定理 1.4）。
+他们的论证包含两端极限、谱三分以及空间模态的排除；我们借用这一组织方式，
+但不借用局部算子的能量或特征值公式。
+
+Stinga 与 Torrea \cite{ST} 建立 $H^\sigma$ 的退化抛物延拓与正则性理论，这是本文的分析框架。
+Ferreira 与 de Pablo \cite{FdP} 研究同一方程在给定过去历史下的爆破与速率；
+因此本文使用的显式幂解与标度并非新的。
+Bustamante \cite{Bus} 已为这一分数阶半线性方程的延拓证明了单调性公式，
+所以本文不声称首次构造这样的单调量。
+
+最接近的文献是 Sire--Wei--Wu--Ye \cite{SWWY}：他们在包含本文严格次临界范围的参数范围内
+分类了自相似弱解（定理 1.1），对有界相似轨迹得到两端极限（命题 5.3），
+并在终端非退化条件成立时证明刚性（定理 1.2）。
+该条件不覆盖 $T_*>T$ 的解 $u(x,t)=\kappa(T_*-t)^{-\beta}$，因为此时 $t\uparrow T$ 有
+$(T-t)^\beta u(0,t)\to0$。
+幂族本身是已知的；本文的结论是：在整体 $I$ 型类中，每条非定常轨道都是这条空间齐次连接
+（相差相似时间的平移）。
+
+Guo--Ouyang--Xie \cite{GOX} 讨论原时间变量下的非负整解与一般 Liouville 估计；
+整条直线 $\R$ 上的整解与本文考虑的 $(-\infty,T)$ 上的古解时间区域不同，
+故其非存在性结论本身并不排除下面的幂解。
+Quittner \cite{Qui} 研究无加权半空间上的整时间 Liouville 问题，
+Harada \cite{Har} 研究带非线性边界条件的热方程的爆破渐近。
+其中带非线性 Neumann 通量的热方程在 $\sigma=1/2$（此时 $b=0$、$d_\sigma=1$）时
+与本文的物理延拓方程一致；但他们提出的问题与解类不同于本文考虑的有界典范相似轨迹的分类。
+
+\subsection{主要结果}
+
+我们研究由 $u$ 在原变量中的整段历史决定的典范因果延拓；其构造在第 \ref{sec:prelim} 节
+与附录 \ref{app:extension} 中回顾。
+分类结论由定理 \ref{thm:main} 给出，它在原变量中的形式是定理 \ref{thm:ancient}。
+全文不假定径向对称；非负性与整体界 \eqref{eq:I-type} 始终成立。
+
+与经典情形的结构性差别在于：分数阶算子在相似变量下带一个边界源，
+平衡态在延拓变量中是 $\Phi=\kappa P_\beta$，它\emph{不是}内部常数。
+把正特征函数 $\psi=P_{\beta+1}$ 与切向 Hermite 多项式相乘，生成三个非负谱子空间：
+时间模态、一次空间模态与二次空间模态。
+两个空间模态由非线性余项的下凸性与\emph{所有}物理中心上的平移平均的符号共同排除；
+时间模态的精确识别则需要两条轨迹之差的加权边界 Duhamel 压缩估计。
+
+\begin{theorem}[Merle--Zaag 型分类]\label{thm:main}
+设 $w_0:\R^n\times\R\to[0,\infty)$ 连续，$w$ 是它的典范延拓，且 $w$ 是下文
+\eqref{eq:similarity} 的能量弱解，$\sup_{\R^n\times\R}w_0\le M<\infty$。则以下三者恰有一个成立：
+\begin{enumerate}
+\item[(i)] $w_0\equiv0$；
+\item[(ii)] $w_0\equiv\kappa$；
+\item[(iii)] 存在 $s_0\in\R$ 使得
+\begin{equation}\label{eq:classification}
+ w_0(y',s)=\kappa(1+e^{s-s_0})^{-\beta}
+ \qquad\text{对一切 } (y',s)\in\R^n\times\R .
+\end{equation}
+\end{enumerate}
+特别地，每个这样的解都与空间变量 $y'$ 无关，且非定常连接 $\kappa\to0$ 在相似时间平移下唯一。
+\end{theorem}
+
+\begin{theorem}[$I$ 型古解]\label{thm:ancient}
+在同一参数范围内，设 $u$ 是 \eqref{eq:intro-equation} 在 $\R^n\times(-\infty,T)$ 上的
+非负分布弱解，算子按整段过去历史定义。假定 $0\le u(x,t)\le M(T-t)^{-\beta}$ 几乎处处成立。
+则 $u$ 的局部 H\"older 连续代表元 $\widetilde u$ 或者恒为零，或者存在 $T_*\ge T$ 使得
+\begin{equation}\label{eq:ancient-classification}
+ \widetilde u(x,t)=\kappa(T_*-t)^{-\beta},\qquad (x,t)\in\R^n\times(-\infty,T) .
+\end{equation}
+该等式对连续代表元处处成立，对原来的分布解几乎处处成立。
+\end{theorem}
+
+\begin{remark}
+定义 \ref{def:weak} 是关于延拓系统的能量弱形式；原方程按分布意义理解，
+即用 $H^\sigma$ 的伴随作测试。
+附录 \ref{app:extension} 对满足整体 $I$ 型界 \eqref{eq:I-type} 的解的典范延拓，
+建立了这两种表述的等价性。
+仅在 $T$ 附近的界无法控制整条相似时间轴上的轨迹。
+\end{remark}
+
+\begin{remark}
+定理 \ref{thm:ancient} 不是自相似解分类的重新陈述。
+\eqref{eq:ancient-classification} 中 $T_*>T$ 的解相对于观测时刻 $T$ 不是自相似的，
+它们相对于 $T_*$ 自相似。
+在把观测时刻平移到零之前，\cite[定理 1.2]{SWWY} 的终端非退化条件是
+$\limsup_{t\uparrow T}(T-t)^\beta u(0,t)>0$，因此当 $T_*>T$ 时不适用。
+\end{remark}
+
+\begin{remark}
+定理 \ref{thm:main} 中的空间无关性是结论而非假设。
+特别地，分类并不限于径向对称轨迹，除 $w_0$ 的有界性之外也不加任何空间无穷远处的增长条件。
+\end{remark}
+
+\smallskip
+\noindent\emph{主要困难与思路.}
+对局部情形 $\sigma=1$，Merle 与 Zaag \cite{MZ} 用定态剖面的 Pohozaev 恒等式确定两端极限，
+然后用 Hermite 谱分解、并通过改变物理中心与爆破判据排除两个空间分支。
+
+对 $0<\sigma<1$，情形在三个方面改变。
+第一，非线性项不是内部源而是边界通量：在相似变量下方程是 \eqref{eq:similarity}，
+即半空间中的线性漂移扩散方程配上 $\eta=0$ 处的非线性 Robin 条件。
+因此平衡态不是常数而是竖向剖面 $\Phi=\kappa P_\beta$，
+经典 Merle--Zaag 判据中起作用的“质量”泛函 $\int v\rho$ 被换成一个到竖向剖面的投影。
+第二，正特征函数 $\psi=P_{\beta+1}$ 由 Gamma 积分给出；
+有用的恒等式是 $F(\beta+1)=pF(\beta)$，它迫使 $\psi$ 的通量系数等于 $d_\sigma p\kappa^{p-1}$，
+从而 $\psi$ 对竖向算子的特征值是 $\beta+1$，对全算子 $A$ 的特征值是 $1$。
+第三，全谱在下无界，前向半群在 $H_0$ 上无有界逆；
+我们改用前向单步估计加不变锥，得到反向三分。
+
+排除空间模态时，两个要素替代了经典爆破判据。
+边界余项 $N(v_0)=(\kappa+v_0)^p-\kappa^p-p\kappa^{p-1}v_0$ 由下凸性非负，
+且在允许的有界范围内为 $O(|v_0|^2)$。
+恒等式 $A\psi=\psi$ 给出 $v$ 在 $\psi$ 上投影的标量微分方程，其时间积分给出平均的符号。
+对空间模态，原变量中的平移不变性给出一族以位移 $\alpha$ 为参数的平均，
+其符号恒非正；适当选取 $\alpha$ 使该平均为正，即可排除一次与二次模态。
+这替代了经典证明中爆破点的前向二阶渐近，而后者在此不可用。
+
+局部抛物估计的三个替代品收集在第 \ref{step:linear} 节：
+迹映射的紧性、由 Mehler 核得到的边界迹延迟 $L^q$ 界，
+以及短时双迹估计——其核可积恰因 $0<\sigma<1$。
+它们就是 \cite{MZ} 中局部光滑化效应所剩下的全部。
+
+\smallskip
+\noindent\emph{端点分析的输入.}
+两端极限与终端刚性分别引用 \cite[命题 5.3 与定理 1.2]{SWWY}；
+附录 \ref{app:extension} 证明能量弱形式与分布弱形式的等价性；
+第 \ref{step:ends} 节还用 \cite[定理 1.20]{ST} 的内部估计，
+直接给出所引单调性论证所需的混合增量界。
+
+\smallskip
+\noindent\emph{全文结构.}
+第 \ref{sec:prelim} 节引入相似系统、弱形式与剖面；
+第 \ref{step:ends} 节处理两端极限；
+第 \ref{step:linear} 节建立 Robin--Hermite 谱理论与三个边界估计，并证明三分；
+第 \ref{step:time}、\ref{step:degree1}、\ref{step:degree2} 节识别时间分支并排除两个空间分支，
+从而完成定理 \ref{thm:main} 的证明；
+第 \ref{sec:ancient} 节证明定理 \ref{thm:ancient}；
+附录 \ref{app:extension} 汇集典范延拓、两种弱形式与竖向剖面，
+附录 \ref{app:technical} 给出边界源的适度表述与迹估计的细节。
+
+\section{预备}\label{sec:prelim}
+
+\subsection*{记号}
+
+全文 $n\ge1$、$0<\sigma<1$、$p>1$ 满足 \eqref{eq:range}，并记
+\begin{equation}\label{eq:constants}
+ \beta=\frac{\sigma}{p-1},\qquad b=1-2\sigma,\qquad
+ F(q)=\frac{\Gamma(q+\sigma)}{\Gamma(q)},\qquad
+ \kappa=F(\beta)^{\frac{1}{p-1}},\qquad
+ d_\sigma=2^{1-2\sigma}\frac{\Gamma(1-\sigma)}{\Gamma(\sigma)} .
+\end{equation}
+半空间 $\HH=\R^n\times(0,\infty)$ 中的点写作 $y=(y',\eta)$，并记
+\begin{equation}\label{eq:measures}
+ \rho(y)=\eta^b e^{-\frac{|y|^2}{4}},\qquad
+ \rho_0(y')=e^{-\frac{|y'|^2}{4}},
+\end{equation}
+\begin{equation}\label{eq:measures2}
+ d\mu=\frac{\rho(y)\dd y}{(4\pi)^{n/2}},\qquad
+ d\gamma=\frac{\rho_0(y')\dd y'}{(4\pi)^{n/2}},\qquad
+ \omega(\eta)=\eta^b e^{-\frac{\eta^2}{4}} .
+\end{equation}
+公共因子 $(4\pi)^{-n/2}$ 不影响任何弱形式；保留它是为了让 $d\gamma$ 成为概率测度、
+从而可直接计算 Gaussian 矩。内部空间为 $H_0=L^2(d\mu)$，能量空间为 $X=H^1(d\mu)$。
+对测试函数 $f$，记 $f_0=\Tr f=f(\cdot,0)$ 为其迹；单独的符号 $\Tr$ 表示迹算子 $X\to L^2(d\gamma)$。
+除非另有下标，$\ip{\cdot}{\cdot}$ 与 $\norm{\cdot}$ 表示 $H_0$ 的内积与范数，
+$\norm{\cdot}_{q}$ 表示 $L^q(d\gamma)$ 的范数；半空间函数的 $0$ 下标表示其边界迹。
+
+\subsection*{相似系统}
+
+附着于观测点 $t=T=0$ 的相似变量为
+\begin{equation}\label{eq:similarity-variables}
+\begin{gathered}
+ t=-e^{-s},\qquad x=e^{-\frac{s}{2}}y',\qquad r=e^{-\frac{s}{2}}\eta,\\
+ U(x,r,t)=e^{\beta s}w(y,s),\qquad u(x,t)=e^{\beta s}w_0(y',s).
+\end{gathered}
+\end{equation}
+其中 $r$ 是物理延拓变量。链式法则把延拓方程及其边界通量化为系统
+\begin{equation}\label{eq:similarity}
+\begin{cases}
+ w_s=\rho^{-1}\diverg(\rho\nabla w)-\beta w, & (y,s)\in\HH\times\R,\\[2pt]
+ -\displaystyle\lim_{\eta\downarrow0}\eta^b w_\eta=d_\sigma w_0^p,\qquad
+ w_0(y',s)=w(y',0,s), & (y',s)\in\R^n\times\R .
+\end{cases}
+\end{equation}
+\eqref{eq:similarity} 中的通量按下文定义 \ref{def:weak} 的能量意义理解。
+定理 \ref{thm:main} 陈述中的\emph{典范}二字意指：先由迹回推 $u$ 在 $t<0$ 上的值
+\begin{equation}\label{eq:trace-recovery}
+ u(x,t)=(-t)^{-\beta}w_0\bigl(x/\sqrt{-t},-\log(-t)\bigr),
+\end{equation}
+再用附录 \ref{app:extension} 的因果 Poisson 核作延拓并重新标度。
+因此 $w$ 不是与它有相同迹的任意半空间函数。
+
+\begin{definition}[弱解]\label{def:weak}
+若 $w\in L^2_{\mathrm{loc}}(ds;X)\cap C_{\mathrm{loc}}(ds;H_0)$，且对每个 $g\in X$，
+在 $s$ 的分布意义下成立
+\begin{equation}\label{eq:weak-energy}
+ \frac{\dd}{\dd s}\ip{w}{g}
+ =-\int\nabla w\cdot\nabla g\dd\mu-\beta\ip{w}{g}
+ +d_\sigma\int w_0^p\,g_0\dd\gamma ,
+\end{equation}
+则称 $w$ 是 \eqref{eq:similarity} 的能量弱解。
+\end{definition}
+
+Poisson 核的正性给出 $0\le w_0\le M$ 与 $0\le w\le M$；
+我们既不需要也不使用逐点不等式 $w(y,s)\le w_0(y',s)$。
+对有界迹的典范延拓，附录 \ref{app:extension} 建立了定义 \ref{def:weak} 与
+带整体 $I$ 型界的 \eqref{eq:intro-equation} 的分布表述之间的等价性。
+这一等价性并不对任意半空间延拓断言。
+
+\subsection*{平衡态与线性化}
+
+记 $\Phi$ 为迹等于 $\kappa$ 的定态剖面，$\psi$ 为其线性化的正特征函数，并令
+\begin{equation}\label{eq:Phi-psi}
+ \Phi=\kappa P_\beta,\qquad \psi=P_{\beta+1},\qquad
+ S=\int_{\HH}\psi^2\dd\mu\in(0,\infty),
+\end{equation}
+其中竖向剖面为
+\begin{equation}\label{eq:vertical-profile}
+ P_q(\eta)=\frac{1}{\Gamma(\sigma)}\int_0^\infty e^{-z}z^{\sigma-1}
+ \Bigl(1+\frac{\eta^2}{4z}\Bigr)^{-q}\dd z .
+\end{equation}
+由下文命题 \ref{prop:profiles}，$P_q(0)=1$、$0<P_q\le1$、$P_q\in H^1(\omega)$，
+且 $P_q$ 的通量为 $d_\sigma F(q)$。
+由于 $F(\beta)=F(\beta+1)/p$，剖面 $\psi$ 满足
+$-\lim_{\eta\downarrow0}\eta^b\psi'(\eta)=d_\sigma F(\beta+1)=d_\sigma p\kappa^{p-1}$；
+这个恒等式正是线性化的正特征函数取 $\psi$（而不是 $\Phi$）的原因。
+
+记
+\begin{equation}\label{eq:v-N}
+ v=w-\Phi,\qquad v_0=w_0-\kappa,\qquad
+ N(v_0)=(\kappa+v_0)^p-\kappa^p-p\kappa^{p-1}v_0 ,
+\end{equation}
+则由下凸性 $N\ge0$，且在 $v_0$ 的任何有界范围内 $0\le N(v_0)\le C|v_0|^2$。
+
+\begin{lemma}\label{lem:A}
+设 $k=d_\sigma p\kappa^{p-1}$，并定义对称形式
+\begin{equation}\label{eq:form-A}
+ \mathcal{a}(f,g)=-\int\nabla f\cdot\nabla g\dd\mu-\beta\ip{f}{g}
+ +k\int f_0g_0\dd\gamma,\qquad f,g\in X .
+\end{equation}
+则 $-\mathcal{a}$ 是闭的且下有界，它在 $H_0$ 上定义自伴算子 $-A$。
+特别地，$A$ 上有界且具紧预解式。
+此外，对几乎每个 $s$，$v$ 在 $X^*$ 中满足
+\begin{equation}\label{eq:weak-perturbation}
+ v_s=Av+d_\sigma\Tr^*N(v_0),
+\end{equation}
+其中 $\Tr^*:L^2(d\gamma)\to X^*$ 是迹的伴随。
+\end{lemma}
+
+\begin{proof}
+下文的迹估计 \eqref{eq:vertical-trace} 表明：对每个 $\delta>0$ 存在 $C_\delta$ 使
+$\|f_0\|_2^2\le\delta\|f\|_X^2+C_\delta\|f\|_{H_0}^2$。
+取 $\delta$ 使 $k\delta<1/2$，则当 $C$ 充分大时
+$-\mathcal{a}(f,f)+C\|f\|_{H_0}^2\asymp\|f\|_X^2$。
+故 $-\mathcal{a}$ 闭且下有界。对 $f\in D(A)$ 有 $\mathcal{a}(f,g)=(Af,g)_{H_0}$；
+在整个 $X$ 上，该形式定义 $A:X\to X^*$。
+
+为证 $X\hookrightarrow H_0$ 的紧性，设 $P_{\le m}$ 为到切向 Hermite 次数不超过 $m$ 的投影。
+Hermite 能量和给出 $\|(I-P_{\le m})f\|_{H_0}^2\le 2(m+1)^{-1}\|\nabla_{y'}f\|_{H_0}^2$。
+对固定的 $m$，$P_{\le m}f$ 的有限个竖向系数函数在 $H^1(\omega)$ 中有界、
+在 $L^2(\omega)$ 中相对紧（由引理 \ref{lem:vertical-compact} 证明的嵌入）。
+高次尾部在 $X$ 的单位球上一致地小，于是得到紧性。
+又由平移后的形式估计，$(C-A)^{-1}:H_0\to X$ 对大 $C$ 有界，故 $H_0$ 上的预解式紧。
+
+最后，从 \eqref{eq:weak-energy} 中减去定态剖面 $\Phi$ 的弱方程，并利用
+$(\kappa+v_0)^p-\kappa^p=p\kappa^{p-1}v_0+N(v_0)$，即得 \eqref{eq:weak-perturbation}。
+\end{proof}
+
+\section{两端极限}\label{step:ends}
+
+本节对应 \cite[第 3 节]{MZ} 的第一步：确定轨迹在相似时间轴两端的极限。
+我们回顾相关的端点结果，并给出其单调性论证所需的混合增量估计。
+
+\subsection*{边界迹的混合增量估计}
+
+在 \cite[命题 4.2]{SWWY} 的证明中，项 $I_{12}$ 同时含时间增量与切向空间增量。
+我们在此不使用 \cite[(2.5)]{SWWY} 中对空间梯度的 H\"older 时间估计，而直接导出该项的界。
+端点分类与终端刚性仍按所引定理使用。
+
+置终端时刻 $T=0$，并设 $u$ 由 $w_0$ 按附录 \ref{app:extension} 还原。固定
+\begin{equation}\label{eq:end-theta}
+ \frac{1+\sigma}{2}<\vartheta<\min\{1,\sigma+\tfrac12\}.
+\end{equation}
+该区间非空；指数 $2\vartheta-2\sigma$ 严格位于 $0$ 与 $1$ 之间，且 $1<2\vartheta<2$。
+
+对 $\lambda>0$，令 $u_\lambda(x,t)=\lambda^{2\beta}u(\lambda x,\lambda^2t)$。
+这些函数满足同一方程，并有 $0\le u_\lambda(x,t)\le M(-t)^{-\beta}$。我们断言一致界
+\begin{equation}\label{eq:end-uniform-holder}
+ \sup_{\lambda>0,\ z\in\R^n}
+ \|u_\lambda\|_{C^{2\vartheta,\vartheta}_{x,t}
+ (B_1(z)\times[-2,-1])}\le C .
+\end{equation}
+细节上，使用附录 \ref{app:extension} 的局部化与磨光，取截断函数在更大的柱体上等于 $1$、
+支集在 $t<-1/2$ 内。所有柱体都取固定尺寸与固定余量，与 $z$、$\lambda$ 无关。
+对这些柱体相关的更早时刻有 $u_\lambda\le2^\beta M$；于是局部化的 $L^\infty$ 界
+与 \eqref{eq:regularity-localization} 中分离尾项的导数界都是一致的。
+因此 \cite[定理 1.20(2)]{ST} 的有界强迫估计给出空间指数为 $0<\alpha<\min\{1,2\sigma\}$
+的一致抛物 H\"older 界。在内层柱体上，因 $r\mapsto r^p$ 在有界范围上 Lipschitz，
+$u_\lambda^p$ 具同样的界。
+再由 \cite[定理 1.20(1)(a)]{ST} 在更小的柱体上把指数从 $\alpha$ 提升到 $\alpha+2\sigma$。
+在本应用中，先按 \eqref{eq:regularity-mollification} 磨光已被控制住的强迫项，
+在内层柱体上取极限后再重复论证。
+取一串输入指数，每次增加不足 $\sigma$，直到 $2\vartheta-2\sigma$，
+并避免把 $1-2\sigma$ 当作输入指数，使任何输出指数都不等于 $1$。
+若初始指数已大于目标输入，则直接降到目标。应用次数有限，且所有输入指数都小于 $1$，
+故只需幂函数的 Lipschitz 性质。最后一次的输出是 $2\vartheta$。
+在固定嵌套柱体上应用这些估计并覆盖 $B_1(z)\times[-2,-1]$，即得 \eqref{eq:end-uniform-holder}。
+
+对 $0<h\le1/2$ 取 $\lambda=e^{-(s+h)/2}$，则
+\[
+ w_0(z,s+h)=u_\lambda(z,-1),\qquad
+ w_0(z,s)=e^{\beta h}u_\lambda(e^{h/2}z,-e^h).
+\]
+由 \eqref{eq:end-uniform-holder} 的时间 H\"older 界与空间 Lipschitz 界可得
+\begin{equation}\label{eq:end-time-increment}
+ |\delta_h w_0(z,s)|\le C(1+|z|)h^\vartheta,
+ \qquad \delta_h w_0(z,s)=w_0(z,s+h)-w_0(z,s).
+\end{equation}
+事实上位移项不超过 $C|z|h$，而前因子至多付出 $Ch$。
+在每个固定时刻，按该时刻作归一化还给出 $\nabla_z w_0$ 在单位球上一致的空间
+$C^{2\vartheta-1}$ 界。
+
+记 $f=\delta_h w_0(\cdot,s)$。对坐标单位向量 $e_i$ 与 $r=\sqrt h$，
+差商与 $\partial_i f(z)$ 之差由两个梯度的空间界至多为 $Cr^{2\vartheta-1}$。于是
+\begin{align}
+ |\partial_i f(z)|
+ &\le r^{-1}|f(z+re_i)-f(z)|+Cr^{2\vartheta-1} \notag\\
+ &\le C(1+|z|)h^{\vartheta-1/2}.\label{eq:end-increment-gradient}
+\end{align}
+沿连接 $z$ 与 $\zeta$ 的线段积分，并在此界与 \eqref{eq:end-time-increment} 中取较优者，得
+\begin{equation}\label{eq:end-mixed-increment}
+ |f(z)-f(\zeta)|\le
+ C(1+|z|+|\zeta|)h^{\vartheta-1/2}\min\{\sqrt h,|z-\zeta|\}.
+\end{equation}
+
+为看出它对 $I_{12}$ 的作用，把 \cite[第 4 节]{SWWY} 中的核写作 $m(\tau)p_\tau(z,\zeta)$，其中
+\[
+ m(\tau)=\frac{e^{(\beta+\sigma)\tau}}{|\Gamma(-\sigma)|(1-e^\tau)^{1+\sigma}},
+ \qquad \tau<0 ,
+\]
+而 $p_\tau$ 是 Mehler 转移密度。在关于 $z$、$\zeta$ 的 Gaussian 积分中，
+质量因子 $(1+|z|+|\zeta|)^2$ 的积分一致有界；再乘一个因子 $|z-\zeta|^2$ 后，
+积分至多为 $C(1-e^\tau)$。
+事实上，取 $Z$、$Y$ 独立且服从 $N(0,2I_n)$，令 $\Xi=e^{\tau/2}Z+\sqrt{1-e^\tau}\,Y$，
+它正是归一化 Gaussian 积分下的联合分布；两个边缘的四阶矩固定，
+而 $Z-\Xi$ 的协方差为 $4(1-e^{\tau/2})I_n$，第二个估计由 Cauchy--Schwarz
+与 $Z-\Xi$ 的四阶矩得到。
+采用我们的时间增量约定不改变 $I_{12}$ 中的平方：
+\begin{equation}\label{eq:end-I12-definition}
+ I_{12}=\frac{1}{4h}\int_{s_1}^{s_2}\int_{-\infty}^{0}
+ \iint_{\R^n\times\R^n}
+ |f(z)-f(\zeta)|^2 m(\tau)p_\tau(z,\zeta)
+ e^{-|z|^2/4}\dd\zeta\dd z\dd\tau\dd s .
+\end{equation}
+这里 $f=\delta_h w_0(\cdot,s)$ 同上。由 \eqref{eq:end-mixed-increment} 与两个 Gaussian 矩界，
+\begin{equation}\label{eq:end-I12}
+ |I_{12}|\le C_{s_1,s_2}h^{2\vartheta-2}
+ \int_{-\infty}^0 m(\tau)\min\{h,1-e^\tau\}\dd\tau.
+\end{equation}
+保留 $m$ 中的指数因子是关键。令 $q=1-e^\tau$，\eqref{eq:end-I12} 中的积分为
+\begin{equation}\label{eq:end-memory-integral}
+ \frac1{|\Gamma(-\sigma)|}\int_0^1
+ \min\{h,q\}\,q^{-1-\sigma}(1-q)^{\beta+\sigma-1}\dd q
+ \le C h^{1-\sigma}.
+\end{equation}
+事实上，在 $(0,h)$ 上它被 $C\int_0^h q^{-\sigma}\dd q$ 控制；
+在 $(h,1/2)$ 上被 $Ch\int_h^{1/2}q^{-1-\sigma}\dd q$ 控制；
+在 $(1/2,1)$ 上被 $Ch\int_{1/2}^1(1-q)^{\beta+\sigma-1}\dd q$ 控制。
+于是由 \eqref{eq:end-theta}，$|I_{12}|\le C_{s_1,s_2}h^{2\vartheta-1-\sigma}\to0$。
+
+\subsection*{端点归结}
+
+\begin{lemma}[两端极限]\label{lem:ends}
+设 $w$ 如定理 \ref{thm:main}。则 $w_0(\cdot,s)$ 当 $s\to-\infty$ 与 $s\to+\infty$ 时的极限
+局部一致存在，且每个极限或为 $0$ 或为 $\kappa$。
+此外，若 $s\to+\infty$ 的极限等于 $\kappa$，则 $w_0\equiv\kappa$。
+\end{lemma}
+
+\begin{proof}
+由 \cite[命题 5.3]{SWWY} 与附录 \ref{app:extension} 中能量弱解和分布弱解的对应关系，
+两个极限局部一致存在且属于 $\{0,\kappa,-\kappa\}$；$w_0$ 的非负性只留下 $0$ 与 $\kappa$。
+这里不需要在延拓通量中取极限。
+
+若 $s\to+\infty$ 的极限为 $\kappa$，则
+\[
+ \limsup_{t\uparrow0}(-t)^\beta u(0,t)=\lim_{s\to+\infty}w_0(0,s)=\kappa>0 ,
+\]
+于是 \cite[定理 1.2]{SWWY} 的非退化条件成立。
+回到相似变量并利用非负性即得 $w_0\equiv\kappa$。
+\end{proof}
+
+为完整起见，下面的引理直接刻画有界的竖向定态剖面；它不用于导出两端极限。
+
+\begin{lemma}[常迹上的定态]\label{lem:stationary}
+设 $A\ge0$，$u\in C^2((0,\infty))\cap C([0,\infty))$ 有界且 $u(0)=A$。
+假定在 $(0,\infty)$ 上 $Bu=\beta u$，其中 $Bf=(\omega f')'/\omega$，
+且通量条件 $-\lim_{\eta\downarrow0}\eta^bu'(\eta)=d_\sigma A^p$ 成立。
+则 $A\in\{0,\kappa\}$ 且 $u=AP_\beta$。
+\end{lemma}
+
+\begin{proof}
+令 $z=u-AP_\beta$，则 $(B-\beta)z=0$，$z(0)=0$，且 $z$ 有界。
+取 $C>0$ 使 $\beta C\ge2(1+b)$。由于 $B(\eta^2)=2(1+b)-\eta^2$，
+\[
+ (B-\beta)(C+\eta^2)=2(1+b)-\beta C-(1+\beta)\eta^2\le0 .
+\]
+对每个 $\eps>0$，取 $R$ 充分大，使 $\eta=R$ 处 $z-\eps(C+\eta^2)\le0$；该不等式在 $\eta=0$ 处亦成立。
+在 $(0,R)$ 上有 $(B-\beta)(z-\eps(C+\eta^2))\ge0$。
+若在内部某点取到正的最大值，则一阶导数为零、二阶导数非正，
+这与零阶项 $-\beta(z-\eps(C+\eta^2))$ 的严格负贡献矛盾。
+对 $-z$ 作同样论证，并取 $R$ 大于所考察的点 $\eta$，得 $|z(\eta)|\le\eps(C+\eta^2)$。
+令 $\eps\downarrow0$ 即得 $u=AP_\beta$。
+由 \eqref{eq:profile-flux}，$u$ 的通量为 $Ad_\sigma F(\beta)$，
+故边界条件为 $Ad_\sigma F(\beta)=d_\sigma A^p$，从而 $A=0$ 或 $A^{p-1}=F(\beta)=\kappa^{p-1}$。
+\end{proof}
+下面排除过去极限为零的非平凡轨迹。
+
+\begin{lemma}[零过去极限]\label{lem:zero-end}
+假定 $s\to-\infty$ 时 $w_0(\cdot,s)$ 在每个紧子集上一致趋于 $0$。则 $w\equiv0$。
+\end{lemma}
+
+\begin{proof}
+引理 \ref{lem:compact-trace} 证明的迹映射 $\Tr:X\to L^2(d\gamma)$ 的紧性不依赖端点的任何性质。
+令 $m_s(y')=\sqrt{d_\sigma w_0(y',s)^{p-1}}$。
+乘子算子 $g\mapsto m_sg$ 在 $L^2(d\gamma)$ 上一致有界，且由控制收敛强收敛到零。
+令 $K_T=\overline{\{\Tr f:\|f\|_X\le1\}}$，并取 $g_1,\dots,g_N$ 为 $K_T$ 的有限 $\eps$-网。
+若 $\|g-g_j\|_2<\eps$，则
+\[
+ \|m_sg\|_2\le\|m_sg_j\|_2+\|m_s\|_\infty\eps ,
+\]
+有限个范数 $\|m_sg_j\|_2$ 的最大值趋于零，而 $\|m_s\|_\infty\le(d_\sigma M^{p-1})^{1/2}$。
+先令 $s\to-\infty$ 再令 $\eps\downarrow0$，即得在 $K_T$ 上的一致收敛，亦即
+\begin{equation}\label{eq:vanishing-boundary-form}
+ d_\sigma\int w_0^{p-1}|f_0|^2\dd\gamma\le a(s)\|f\|_X^2\quad\text{对一切 } f\in X,
+ \qquad a(s)\longrightarrow0 .
+\end{equation}
+
+由于 $w_s\in L^2_{\mathrm{loc}}(ds;X^*)$，在 Hilbert 三元组 $X\subset H_0\subset X^*$ 中
+对能量恒等式 \eqref{eq:weak-energy} 取 $g=w$ 应用链式法则，得
+\begin{equation}\label{eq:zero-test-energy}
+ \tfrac12\bigl(\|w\|_{H_0}^2\bigr)'
+ =-\|\nabla w\|_{H_0}^2-\beta\|w\|_{H_0}^2+d_\sigma\int w_0^{p+1}\dd\gamma .
+\end{equation}
+对充分负的 $s$ 有 $a(s)\le\min\{1/2,\beta/2\}$，而 $\|w\|_X^2=\|w\|_{H_0}^2+\|\nabla w\|_{H_0}^2$，
+两式合并得
+\begin{align}
+ \tfrac12\bigl(\|w\|_{H_0}^2\bigr)'
+ &\le-(1-a(s))\|\nabla w\|_{H_0}^2-(\beta-a(s))\|w\|_{H_0}^2
+ \le-\tfrac\beta2\|w\|_{H_0}^2 ,
+ \label{eq:zero-end-diff}\\
+ \|w(s)\|_{H_0}^2&\le e^{-\beta(s-r)}\|w(r)\|_{H_0}^2
+ \qquad(r\le s\ \text{充分负}).\label{eq:zero-end-gronwall}
+\end{align}
+第二行由积分 $\frac{\dd}{\dd s}(e^{\beta s}\|w(s)\|_{H_0}^2)\le0$ 得到。
+
+固定充分负的 $s$ 并令 $r\to-\infty$。由于 $w$ 一致有界且 $\mu(\HH)<\infty$，
+\eqref{eq:zero-end-gronwall} 右端趋于零，故 $w(s)=0$。
+向前推进：由引理 \ref{lem:compact-trace} 的小系数迹不等式吸收梯度，得
+$(\|w\|_{H_0}^2)'\le C\|w\|_{H_0}^2$，再用 Gronwall 引理即知此后恒有 $w\equiv0$。
+\end{proof}
+
+若 $w_0$ 既不恒为 $0$ 也不恒为 $\kappa$，两条引理给出
+\begin{equation}\label{eq:end-limits}
+ w_0(\cdot,s)\to\kappa\quad(s\to-\infty),\qquad
+ w_0(\cdot,s)\to0\quad(s\to+\infty) .
+\end{equation}
+此外 $s\to-\infty$ 时 $v(s)\to0$（在 $H_0$ 中）。
+事实上，在典范核中令 $h=(-t)\tau$，被积函数便在相似时刻 $s-\log(1+\tau)$、
+空间点 $(y'+\sqrt{2\tau}Z)/\sqrt{1+\tau}$ 处取值，其中 $Z$ 是 $\R^n$ 中的标准 Gaussian 向量，
+并多一个因子 $(1+\tau)^{-\beta}$。
+具体地，对 $t=-e^{-s}$ 有 $t-h=-e^{-s}(1+\tau)$，对应的相似时刻为 $s-\log(1+\tau)$，
+而物理点 $e^{-s/2}y'+\sqrt{2h}Z$ 除以 $\sqrt{-(t-h)}$ 恰为上述点。因此对 $\eta>0$，
+\begin{equation}\label{eq:causal-similar-kernel}
+ w(y,s)=\frac{\eta^{2\sigma}}{4^\sigma\Gamma(\sigma)}
+ \int_0^\infty\frac{e^{-\eta^2/(4\tau)}}{\tau^{1+\sigma}(1+\tau)^\beta}
+ \mathbb{E}\Bigl[
+ w_0\Bigl(\frac{y'+\sqrt{2\tau}Z}{\sqrt{1+\tau}},\,s-\log(1+\tau)\Bigr)
+ \Bigr]\dd\tau .
+\end{equation}
+固定 $y'$、$\eta$、$\tau$ 与 $Z$，迹当 $s\to-\infty$ 时趋于 $\kappa$。
+把 $w_0$ 换成 $\kappa$ 并作代换 $z=\eta^2/(4\tau)$，得到的是 $\kappa P_\beta(\eta)$，
+而不是内部常数 $\kappa$。
+利用典范核的有限质量与 $0\le w_0\le M$，控制收敛给出逐点 $w\to\kappa P_\beta=\Phi$，
+再由 $\mu(\HH)<\infty$ 得到 $H_0$ 中的收敛。
+除个别命题显式涉及两条轨迹或其平移外，以下都在这条非定常连接上工作。
+
+\section{Robin 谱、边界估计与三分}\label{step:linear}
+
+本节对应 \cite[第 3 节]{MZ} 的谱论部分：$\kappa$ 处的线性化、
+替代局部抛物光滑化的三个边界估计，以及有界轨迹的反向三分。
+
+\subsection{竖向特征值问题}
+
+先记录加权直线 $(0,\infty)$ 上带任意系数的一条迹估计。
+
+\begin{lemma}[竖向迹估计]\label{lem:vertical-trace}
+对每个 $0<\delta<1/2$ 与每个 $g\in H^1((0,\infty),\omega\dd\eta)$，
+\begin{equation}\label{eq:vertical-trace}
+ |g(0)|^2\le C\delta^{-1-b}\|g\|_{L^2(\omega)}^2
+ +C\delta^{1-b}\|g'\|_{L^2(\omega)}^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+对 $\delta\le r\le2\delta$，由微积分基本定理与加权 Cauchy--Schwarz 不等式，
+\[
+ |g(0)|^2\le2|g(r)|^2+2\Bigl(\int_0^r|g'|\Bigr)^2
+ \le2|g(r)|^2+2\Bigl(\int_0^{2\delta}|g'|^2\omega\Bigr)
+ \Bigl(\int_0^{2\delta}\omega^{-1}\Bigr) .
+\]
+乘以 $\omega(r)$ 并在 $[\delta,2\delta]$ 上积分，再除以 $\int_\delta^{2\delta}\omega(r)\dd r$。
+由于 $\omega(r)=r^be^{-r^2/4}$，Gaussian 因子在该区间上与 $1$ 同阶，故
+$\int_\delta^{2\delta}\omega\asymp\delta^{1+b}$、$\int_0^{2\delta}\omega^{-1}\le C\delta^{1-b}$。
+两项分别给出指数 $\delta^{-1-b}$ 与 $\delta^{1-b}$。对 $y'$ 积分即得内部版本。
+\end{proof}
+
+常 Robin 系数 $k>0$ 对应的形式
+\begin{equation}\label{eq:vertical-form}
+ \mathcal{b}_k[g,h]=\int_0^\infty g'\overline{h'}\,\omega\dd\eta-k\,g(0)\overline{h(0)},
+ \qquad D(\mathcal{b}_k)=H^1((0,\infty),\omega\dd\eta),
+\end{equation}
+由引理 \ref{lem:vertical-trace} 闭且下有界；记与 $\mathcal{b}_k$ 相伴的自伴算子为 $-B_k$。
+于是 $B_k$ 上有界，其竖向表达式为 $\omega^{-1}(\omega g')'$，
+通量条件为 $-\lim_{\eta\downarrow0}\omega(\eta)g'(\eta)=kg(0)$，均在形式意义下理解。
+
+$[0,\infty)$ 上的光滑紧支函数构成 $\mathcal{b}_k$ 的核心：把 $g$ 在 $[0,\eps]$ 上换成常数 $g(\eps)$，
+导数项改变 $o(1)$，取值项的改变由加权 Cauchy--Schwarz 不等式与 $\int_0^\eps\omega^{-1}<\infty$ 控制；
+再在无穷远处截断、在原点外光滑化即可。因此每个 $H^1(\omega)$ 函数在原点附近都有连续代表元。
+
+\begin{lemma}[竖向预解式的紧性]\label{lem:vertical-compact}
+嵌入 $H^1(\omega)\hookrightarrow L^2(\omega)$ 是紧的；特别地，$B_k$ 具紧预解式。
+\end{lemma}
+
+\begin{proof}
+在原点附近，$H^1(\omega)$ 中的有界族在 $[0,1]$ 上等度连续且一致有界，
+因为 $|g(r)-g(r')|\le C(\int_{r'}^r\omega^{-1})^{1/2}$；在远离原点的紧区间上用一维紧性。
+在无穷远处，令 $X_1=\int\eta^2g^2\omega$、$D_1=\int|g'|^2\omega$；
+用 $(\eta\omega)'=(1+b-\eta^2/2)\omega$ 分部积分给出
+$X_1/2\le(1+b)\|g\|^2+2\sqrt{X_1D_1}$（先对截断光滑函数，再由稠密性），
+故 $\int_R^\infty g^2\omega\le CR^{-2}\|g\|_{H^1(\omega)}^2$。三段合起来即得紧性。
+\end{proof}
+
+\begin{lemma}[特征函数 $\psi$]\label{lem:psi-eigen}
+设 $k=d_\sigma p\kappa^{p-1}$，则 $\psi=P_{\beta+1}\in D(B_k)$ 且 $B_k\psi=(\beta+1)\psi$。
+\end{lemma}
+
+\begin{proof}
+对光滑紧支的竖向测试函数 $g$，在 $\eta>\eps$ 上分部积分并令 $\eps\downarrow0$。
+由命题 \ref{prop:profiles} 的通量公式、$P_{\beta+1}\in H^1(\omega)$ 以及恒等式
+$d_\sigma F(\beta+1)=k$，得到
+\begin{equation}\label{eq:vertical-eigenvalue}
+ -\int\psi'g'\,\omega\dd\eta+k\psi(0)g(0)=(\beta+1)\int\psi g\,\omega\dd\eta .
+\end{equation}
+形式范数下的稠密性与迹的连续性把该恒等式推广到一切 $g\in H^1((0,\infty),\omega\dd\eta)$。
+于是 $\psi\in D(B_k)$ 且 $B_k\psi=(\beta+1)\psi$。
+\end{proof}
+
+在余维一子空间 $\{g(0)=0\}$ 上 $B_k$ 的形式等于 $-\int|g'|^2\omega\le0$。
+若正谱子空间至少二维，则两个正特征向量的非平凡线性组合将落在 $\{g(0)=0\}$ 中，
+其形式值严格为正，矛盾。故正特征值 $\beta+1$ 是单重的，其余竖向谱非正。
+
+\subsection{切向 Hermite 分解}
+
+算子 $\Delta_{y'}-\frac12y'\cdot\nabla_{y'}$ 在 $L^2(d\gamma)$ 上自伴，
+并具有 Hermite 多项式构成的完备正交基，特征值为 $-m/2$，$m=0,1,2,\dots$。
+有限阶切向投影在 $X$ 中收敛：$L^2(d\mu)$ 范数与竖向导数范数的收敛由 Parseval 恒等式得到，
+切向梯度的收敛由以 $m/2$ 加权的 Hermite 能量和得到。
+对每个有限投影，再把每个竖向系数用 $B_k$ 在 $H^1(\omega)$ 中的有限特征展开逼近，
+其收敛性由谱定理以及 $\mathcal{b}_k+C\|\cdot\|_{L^2(\omega)}^2$ 与 $H^1(\omega)$ 范数平方的等价性保证。
+因此竖向特征函数与 Hermite 多项式的张量积构成形式定义域中的稠密集，并把 $A$ 对角化。
+
+由于 $A$ 作用在乘积 $\varphi(\eta)h(y')$ 上为
+\begin{equation}\label{eq:product-action}
+ A(\varphi h)=(B_k\varphi)h+\varphi\bigl(\Delta_{y'}h-\tfrac12y'\cdot\nabla_{y'}h\bigr)
+ -\beta\varphi h ,
+\end{equation}
+$A$ 的非负特征值及相应子空间为
+\begin{itemize}
+\item $1$：$\psi$ 的倍数，在边界上空间常数；
+\item $1/2$：$\psi\,\ell\cdot y'$，$\ell\in\R^n$，即一次空间模态；
+\item $0$：$\psi H_D(y')$，其中 $H_D(y')=(y')^{\mathsf T}Dy'-2\operatorname{tr}D$、$D$ 为实对称矩阵，
+即二次空间模态。
+\end{itemize}
+在正交补上的谱 $\le-\min(\beta,1/2)<0$。
+这个谱是延拓演化的谱，而不是 \cite[引理 2.7]{SWWY} 中定态迹算子的谱。
+还需说明轨迹确实被其中一个子空间主导。
+
+\subsection{三个边界估计}
+
+下面三条命题扮演 \cite[第 3 节]{MZ} 中局部抛物估计的角色：
+第一条是迹的紧性，第二条以时间延迟为代价换取迹的可积性提升，第三条是半群迹的短时正则性。
+
+\smallskip
+\noindent\textbf{(a) 紧迹与单步线性化.}
+设 $P_{\le m}$ 为到 Hermite 次数不超过 $m$ 的投影。在 $X$ 的单位球上，边界的尾部满足
+\begin{equation}\label{eq:trace-hermite-tail}
+ \|\Tr(I-P_{\le m})f\|_2^2\le C\delta^{1-b}+\frac{2C}{m+1}\delta^{-1-b} .
+\end{equation}
+事实上，按归一化 Hermite 展开写 $f=\sum f_\alpha(\eta)h_\alpha(y')$，
+次数超过 $m$ 的内部 $L^2$ 尾部 $\le\frac{2}{m+1}\|\nabla_{y'}f\|^2$，
+竖向导数尾部不超过总的竖向能量；对小 $\delta$ 应用迹估计 \eqref{eq:vertical-trace}，
+再让 $m$ 增大，即可使边界尾部在单位球上一致地小。
+由于 $\Tr P_{\le m}$ 的像有限维，$\Tr$ 是有限秩算子的一致极限。
+
+\begin{lemma}[紧迹]\label{lem:compact-trace}
+映射 $\Tr:X\to L^2(d\gamma)$ 是紧的；且对每个 $\delta>0$ 存在 $C_\delta$ 使
+$\|f_0\|_2^2\le\delta\|f\|_X^2+C_\delta\|f\|_{H_0}^2$。
+\end{lemma}
+
+\begin{proof}
+紧性是 \eqref{eq:trace-hermite-tail} 与 $\Tr P_{\le m}$ 像的有限维性之和；
+第二个断言是 \eqref{eq:vertical-trace} 在小 $\delta$ 时的情形，并对 $y'$ 积分。
+\end{proof}
+
+令 $a_s=N(v_0(s))/v_0(s)$，在 $v_0=0$ 处延拓为 $0$。它一致有界，
+且当 $s\to-\infty$ 时在每个有界空间区域上一致趋于零。
+于是在紧迹的像上
+\[
+ \sup_{\|f\|_X\le1}\int|a_s|\,|f_0|^2\dd\gamma\longrightarrow0 ,
+\]
+因为乘 $|a_s|^{1/2}$ 在 $L^2(d\gamma)$ 上强收敛到零且一致有界，
+从而在相对紧集上一致趋于零。
+
+\begin{lemma}[单步线性化]\label{lem:one-step}
+设 $w$ 是定理 \ref{thm:main} 的轨迹，且 $s\to-\infty$ 时 $w_0(\cdot,s)\to\kappa$ 局部一致。
+则对每个 $0\le r\le1$，
+\begin{equation}\label{eq:one-step-linearization}
+ \|v(s+r)-e^{rA}v(s)\|_{H_0}\le\eps_s\|v(s)\|_{H_0},
+ \qquad \eps_s\to0\quad(s\to-\infty) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+令
+\[
+ \delta_s=\sup_{\substack{\tau\in[s,s+1]\\\|f\|_X\le1}}
+ d_\sigma\int|a_\tau|\,|f_0|^2\dd\gamma ,
+\]
+由上面的紧性 $\delta_s\to0$。取 $G(\tau)=d_\sigma\Tr^*(a_\tau v_0(\tau))$，
+Cauchy--Schwarz 不等式给出 $\|G(\tau)\|_{X^*}\le\delta_s\|v(\tau)\|_X$。
+用 $v$ 测试差分方程，并利用差商的有界性与小系数迹估计，得
+\[
+ \tfrac12\bigl(\|v\|_{H_0}^2\bigr)'+c_1\|\nabla v\|_{H_0}^2\le C_1\|v\|_{H_0}^2 ,
+\]
+再用 Gronwall 引理并对时间积分，得
+\begin{equation}\label{eq:v-uniform-bound}
+ \sup_{[s,s+1]}\|v\|_{H_0}^2+\int_s^{s+1}\|v\|_X^2\dd\tau\le C\|v(s)\|_{H_0}^2 .
+\end{equation}
+对 $D(\tau)=v(\tau)-e^{(\tau-s)A}v(s)$，其在 $[s,s+1]$ 上的自由演化属于 $C(H_0)\cap L^2(X)$：
+由谱定理与形式范数和 $X$ 范数的等价性，只需
+$\sup_{\lambda\le\sup\operatorname{spec}A}\int_0^1(C_A-\lambda)e^{2r\lambda}\dd r<\infty$
+（对某个 $C_A>\sup\operatorname{spec}A$）。
+于是 $D'=AD+G$ 可在能量表述中用 $D$ 作测试。
+用 Young 不等式吸收 $\|G\|_{X^*}\|D\|_X$ 中的梯度部分，再利用零初值与 Gronwall，得
+\begin{equation}\label{eq:linearization-energy}
+ \sup_{0\le r\le1}\|D(s+r)\|_{H_0}^2
+ \le C\int_s^{s+1}\|G(\tau)\|_{X^*}^2\dd\tau
+ \le C\delta_s^2\|v(s)\|_{H_0}^2 ,
+\end{equation}
+末步用了 \eqref{eq:v-uniform-bound}。这就是所需的前向逼近，且不假定空间上的一致收敛。
+带边界源的适度表述及其迹步骤见附录 \ref{app:mild}。
+\end{proof}
+
+\smallskip
+\noindent\textbf{(b) 边界迹的延迟估计.}
+对每个 $2\le q<\infty$ 存在 $L=L(q)>0$，使得对一切 $s$，
+\begin{equation}\label{eq:delayed-trace}
+ \|v_0(s)\|_{L^q(\gamma)}\le C_L\|v(s-L)\|_{H_0} .
+\end{equation}
+同一结论对两条有界非负轨迹之差成立。差 $D$ 在边界上的通量为 $h(y',s)\Tr D$，其中
+\[
+ h=d_\sigma\frac{w_{1,0}^p-w_{2,0}^p}{w_{1,0}-w_{2,0}},
+ \qquad \text{当 } w_{1,0}=w_{2,0}\text{ 时 } h=d_\sigma p\,w_{1,0}^{p-1} .
+\]
+若 $M_*$ 是两条迹的界，则 $0\le h\le K=d_\sigma pM_*^{p-1}$；对 $v=w-\Phi$ 取
+$M_*=\max\{M,\kappa\}$。记 $S_K(r)$ 为常通量系数 $K$ 的正线性半群（含因子 $e^{-\beta r}$），
+则 $|D(s)|\le S_K(L)|D(s-L)|$，取迹后同样成立。
+正性与比较的证明如下：用负部测试线性方程得正性；
+再用 $(D-G)_+$ 与 $(-D-G)_+$ 分别测试 $D-G$ 与 $-D-G$ 的方程，其中 $G=S_K(r)|D(s-L)|\ge0$。
+这些测试用到 $\frac12\|f_+\|_{H_0}^2$ 在能量空间中的链式法则：
+先对弱方程在时间上取平均，再用 $H^1(d\mu)$ 上的正部映射取极限。
+迹保持正部，这由原点附近的连续竖向代表元得到。
+于是令 $Z_+=(D-G)_+$，在 $\{\Tr Z_+>0\}$ 上有 $\Tr D=\Tr G+\Tr Z_+$。用 $Z_+$ 测试得
+\begin{align*}
+ \tfrac12\bigl(\|Z_+\|^2\bigr)'
+ &=-\|\nabla Z_+\|^2-\beta\|Z_+\|^2
+ +\int h|\Tr Z_+|^2\dd\gamma\\
+ &\qquad+\int(h-K)(\Tr G)(\Tr Z_+)\dd\gamma\\
+ &\le-\|\nabla Z_+\|^2-\beta\|Z_+\|^2+K\|\Tr Z_+\|_2^2 ,
+\end{align*}
+末行用了 $h\le K$、$\Tr G\ge0$ 与 $\Tr Z_+\ge0$。
+在迹估计中取梯度的系数小于 $1/(2K)$（$K=0$ 时无需选择）即可吸收梯度，
+而 $Z_+(s-L)=0$ 结合 Gronwall 给出 $D\le G$；把 $D$ 换成 $-D$ 得 $-D\le G$。
+
+常 Robin 半群分解为 $S_K(L)=e^{-\beta L}P_L\otimes Q_K(L)$，其中 $P_L$ 是切向 Mehler 半群，
+$Q_K$ 是竖向 $B_K$ 半群。对固定的 $L>0$，谱定理给出 $Q_K(L):L^2(\omega)\to H^1(\omega)$ 有界：
+对 $C>\sup\operatorname{spec}(B_K)$，函数 $(C-\lambda)^{1/2}e^{L\lambda}$ 有界，
+而形式范数与 $H^1(\omega)$ 范数等价。故 $g\mapsto[Q_K(L)g](0)$ 是有界泛函。
+令 $a=e^{-L/2}$；切向转移分布是以 $ay'$ 为均值、$2(1-a^2)I$ 为协方差的 Gaussian，
+其关于 $d\gamma$ 的核 $k_a$ 满足
+\begin{equation}\label{eq:mehler-square}
+ \int k_a(y',z)^2\dd\gamma(z)
+ =(1-a^4)^{-n/2}\exp\Bigl\{\frac{a^2|y'|^2}{2(1+a^2)}\Bigr\} .
+\end{equation}
+验证常数：把 Mehler 密度除以 $d\gamma/dz$ 得
+\[
+ k_a(y',z)=(1-a^2)^{-n/2}
+ \exp\Bigl(-\frac{|z-ay'|^2}{4(1-a^2)}+\frac{|z|^2}{4}\Bigr),
+\]
+平方后再乘以 Gaussian 密度，关于 $z$ 的指数为
+\[
+ -\frac{|z-ay'|^2}{2(1-a^2)}+\frac{|z|^2}{4}
+ =-\frac{1+a^2}{4(1-a^2)}\Bigl|z-\frac{2a}{1+a^2}y'\Bigr|^2
+ +\frac{a^2|y'|^2}{2(1+a^2)} ;
+\]
+第一项的 Gaussian 积分给出 $((1-a^2)/(1+a^2))^{n/2}$，乘以 $(1-a^2)^{-n}$ 即 $(1-a^4)^{-n/2}$。
+
+由 Cauchy--Schwarz，$|P_Lg(y')|\le\|k_a(y',\cdot)\|_{L^2(d\gamma)}\|g\|_{L^2(d\gamma)}$，
+而平方根的 $q$ 次幂关于 $d\gamma(y')$ 可积当且仅当 $(q-1)a^2<1$，即 $e^L>q-1$。
+把这个结论用于比较时，先取竖向泛函 $g\mapsto[Q_K(L)g](0)$ 再作用 $P_L$。
+由于 $P_L$ 的核非负，取 $g(z)=\|D(z,\cdot,s-L)\|_{L^2(\omega)}$ 得
+\[
+ [\Tr S_K(L)|D(s-L)|](y')\le C_{K,L}(P_Lg)(y').
+\]
+取 $L^q(d\gamma)$ 范数即得 \eqref{eq:delayed-trace}。
+固定任意初始时刻 $s_0$，$H_0$ 中的比较由连续性对一切更晚时刻成立；
+在几乎每个满足 $D,G\in X$ 的时刻，迹保序因而可比。
+给定 $L>\log(q-1)$，取好时刻 $s_0+L_j\to s_0+L$；
+Mehler 估计中的常数在 $L$ 的邻域内一致，
+再由迹的局部连续性、整体有界性与 Gaussian 测度的有限性，得
+$\Tr D(s_0+L_j)\to\Tr D(s_0+L)$（在 $L^q(d\gamma)$ 中）。
+故 \eqref{eq:delayed-trace} 对每个 $s=s_0+L$ 成立。
+
+\smallskip
+\noindent\textbf{(c) 短时迹与双迹估计.}
+在对 $y'$ 积分后的竖向迹估计 \eqref{eq:vertical-trace} 中取 $\delta$ 为 $\sqrt h$ 的固定小倍数，
+并用 $\|e^{hA}\|_{H_0\to X}\le Ch^{-1/2}$，对 $0<h\le1$ 得
+\begin{equation}\label{eq:short-trace}
+ \|\Tr e^{hA}\|_{H_0\to L^2(\gamma)}\le Ch^{-\theta},
+ \qquad\theta=\frac{1+b}{4}=\frac{1-\sigma}{2} .
+\end{equation}
+事实上，对平移后的正算子 $C_A-A$ 用谱定理，
+在 $0<h\le1$ 时 $\sup_{\lambda\le1}(C_A-\lambda)^{1/2}e^{h\lambda}\le Ch^{-1/2}$。
+把 $e^{hA}f$ 代入迹估计，范数平方的两项分别为 $\delta^{-1-b}O(\|f\|^2)$ 与
+$\delta^{1-b}O(h^{-1}\|f\|^2)$；取 $\delta=c\sqrt h$ 后两者均为 $O(h^{-(1+b)/2}\|f\|^2)$，
+开方即得 $\theta=(1+b)/4$。
+
+严格地说，$\Tr e^{hA}\Tr^*$ 指的是 $L^2(d\gamma)$ 上的有界算子
+$(\Tr e^{hA/2})(\Tr e^{hA/2})^*$。
+裸 $\Tr^*$ 的自然靶空间是 $X^*$ 而不是 $H_0$；同样可把 $e^{hA}\Tr^*$ 定义为 $(\Tr e^{hA})^*$，
+两种定义由半群性质相容。自伴性与 \eqref{eq:short-trace} 给出
+\begin{equation}\label{eq:two-trace-kernel}
+ \|\Tr e^{hA}\Tr^*\|_{2\to2}\le Ch^{-2\theta}=Ch^{\sigma-1},
+ \qquad 0<h\le1 .
+\end{equation}
+由于 $0<\sigma<1$，该核在原点附近可积。
+
+\subsection{前向单步与反向三分}
+
+对非定常连接，任一时刻都有 $v(s)\ne0$：若 $v$ 在某时刻为零，
+则有界差商的前向能量唯一性将迫使轨迹此后恒等于 $\Phi$，与正向端点 $0$ 矛盾。
+令 $x_j=v(j)$，则 $j\to-\infty$ 时 $x_j\to0$，且
+\begin{equation}\label{eq:discrete-linearization}
+ x_{j+1}=e^{A}x_j+r_j,\qquad\|r_j\|\le\eps_j\|x_j\|,\qquad\eps_j\to0 .
+\end{equation}
+在任一间隙处切开 $e^A$ 的谱，使上组 $\ge a$、下组 $\le b_1<a$，
+并记相应的投影长度为 $U_j$、$D_j$。由于 $e^A$ 自伴且非负，
+\begin{equation}\label{eq:gap-dynamics}
+ U_{j+1}\ge aU_j-\eps_j(U_j+D_j),\qquad
+ D_{j+1}\le b_1D_j+\eps_j(U_j+D_j) .
+\end{equation}
+约定 $U_j=0$ 时 $D_j/U_j=+\infty$。
+若 $\liminf_{j\to-\infty}D_j/U_j=0$，固定 $h>0$。在锥 $D_j\le hU_j$ 内两式给出
+\[
+ U_{j+1}\ge[a-\eps_j(1+h)]U_j,\qquad
+ D_{j+1}\le[b_1h+\eps_j(1+h)]U_j .
+\]
+当 $\eps_j(1+h)^2<(a-b_1)h$ 时该锥前向不变。锥内存在任意早的时刻，
+故在误差满足此条件的整段远期过去上轨迹都留在锥内；令 $h\downarrow0$ 得 $D_j=o(U_j)$。
+反之，在远期过去 $D_j>0$ 且 $U_j/D_j\le C$。把两个基本不等式除以 $D_j$，
+并用 $U_{j+1}/D_j=(U_{j+1}/D_{j+1})(D_{j+1}/D_j)$，得
+\[
+ a\frac{U_j}{D_j}\le[b_1+C\eps_j]\frac{U_{j+1}}{D_{j+1}}+C\eps_j .
+\]
+令 $j\to-\infty$ 取上极限，由 $b_1<a$ 得 $U_j/D_j\to0$，即 $U_j=o(D_j)$。
+这里只用前向单步，不引入逆半群。
+
+先按特征值 $\lambda\ge0$ 与 $\lambda<0$ 分开，即把 $e^A$ 的谱在
+$e^{-\min(\beta,1/2)}$ 与 $1$ 之间切开。若 $A$ 的负谱部分主导，则 $U_j=o(D_j)$；
+由 $D_{j+1}$ 的不等式与 $b_1<1$，在整段充分远的过去上有 $D_{j+1}\le qD_j$，其中 $b_1<q<1$。
+在该区间取定 $j_0$ 并迭代，得 $0<D_{j_0}\le q^{j_0-j}D_j$，
+而右端趋于零（因 $D_j\le\|x_j\|\to0$），矛盾；故负谱部分相对于非负谱部分是小量。
+再在 $e$ 与 $e^{1/2}$ 间切开：若上组主导，则特征值 $1$ 主导。
+否则特征值 $1$ 的部分也是小量，再在 $e^{1/2}$ 与 $1$ 间切开。
+此时上组含时间模态与一次空间模态，但特征值 $1$ 的特征子空间已可忽略：
+若上组主导，主导者必为特征值 $1/2$；
+若下组主导，则扣掉已为小量的负谱后，只剩零特征子空间。
+因此恰有一个 $\lambda\in\{1,1/2,0\}$ 满足
+\begin{equation}\label{eq:mode-dominance}
+ \|(I-\Pi_\lambda)x_j\|=o(\|\Pi_\lambda x_j\|),\qquad j\to-\infty ,
+\end{equation}
+其中 $\Pi_\lambda$ 是到相应特征子空间的正交投影。
+
+\begin{lemma}[三分]\label{lem:trichotomy}
+设 $w$ 如定理 \ref{thm:main}，且 $w_0$ 既不恒为 $0$ 也不恒为 $\kappa$。
+则存在唯一的 $\lambda\in\{1,1/2,0\}$，使得对一切充分负的 $s$ 有 $\Pi_\lambda v(s)\ne0$，且
+\[
+ \frac{\|(I-\Pi_\lambda)v(s)\|}{\|\Pi_\lambda v(s)\|}\longrightarrow 0
+ \qquad(s\to-\infty).
+\]
+这里 $\Pi_\lambda$ 是 $A$ 的特征值 $\lambda$ 对应的正交投影。
+\end{lemma}
+
+\begin{proof}
+这是前述间隙论证的结论：先对序列 $x_j=v(j)$ 得到，再由
+\eqref{eq:one-step-linearization} 过渡到一切实时刻。
+非定常性给出 $x_j\ne0$，两端极限 \eqref{eq:end-limits} 给出 $x_j\to0$。
+\end{proof}
+
+由前向逼近 \eqref{eq:one-step-linearization}，在时刻 $j+r$（$0\le r\le1$）主项被乘上 $e^{\lambda r}$，
+而余项仍为 $o(\|x_j\|)$，故结论对一切实时刻成立。
+另一个推论是：对每个固定的 $L$，在远期过去上有
+\begin{equation}\label{eq:time-comparability}
+ C_L^{-1}\|v(s)\|\le\|v(s-r)\|\le C_L\|v(s)\|,\qquad 0\le r\le L .
+\end{equation}
+事实上，单步逼近与和谱投影的可交换性给出
+\[
+ v(j+r)=e^{\lambda r}\Pi_\lambda x_j+o(\|x_j\|),\qquad 0\le r\le1 ,
+\]
+余项关于 $r$ 一致；由于 $e^{\lambda r}$ 在该区间上有正的上、下界，
+比值 $\|v(j+r)\|/\|x_j\|$ 一致地远离 $0$ 与 $\infty$。
+取 $r=1$ 得 $\|x_{j+1}\|/\|x_j\|=e^\lambda+o(1)$。
+对固定的 $L$，相差不超过 $L$ 的两个时刻至多跨越 $\lceil L\rceil+1$ 个整数步；
+把这有限多个比值相乘并处理首尾两个部分步，即得 \eqref{eq:time-comparability}。
+这就是在 \eqref{eq:delayed-trace} 中用当前的模态尺度替代先前内部范数的依据。
+
+\section{时间分支的识别}\label{step:time}
+
+这是第三步：有了引理 \ref{lem:trichotomy} 的三分，我们就可以在时间模态主导时识别轨迹，
+并证明它恰是显式解之一。
+
+\begin{lemma}[平均的符号]\label{lem:mean-sign}
+令 $J(s)=\ip{v(s)}{\psi}$，则
+\begin{equation}\label{eq:mean-no-shift}
+ J(s)=-d_\sigma\int_s^\infty e^{s-r}\int N(v_0(r))\dd\gamma\dd r\le0
+ \qquad\text{对一切 } s\in\R .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+用 $\psi$ 测试差分弱形式 \eqref{eq:weak-perturbation}。由 $A\psi=\psi$ 与 $\psi_0=1$ 得
+\[
+ J'=J+d_\sigma\int N(v_0)\dd\gamma .
+\]
+由于 $|v|\le M+\kappa$ 且 $\psi\in L^1(d\mu)$，函数 $J$ 在整条实轴上有界。
+以 $e^{-s}$ 为积分因子向前积分，并用 $J$ 的有界性消去 $s_1\to+\infty$ 的贡献，
+即得 \eqref{eq:mean-no-shift}；$N\ge0$ 给出符号。
+\end{proof}
+
+以下假定时间模态主导，即 $v=g(s)\psi+o_{H_0}(|g|)$，其中 $g=\ip{v}{\psi}/S$。
+由 \eqref{eq:mode-dominance}，在远期过去 $g\ne0$，而 \eqref{eq:mean-no-shift} 给出 $g\le0$，
+故那里 $g<0$。
+
+\begin{lemma}[时间振幅]\label{lem:time-amplitude}
+在上述假定下存在 $c_0<0$ 使
+\begin{equation}\label{eq:time-amplitude}
+ e^{-s}g(s)\longrightarrow c_0,\qquad
+ v(s)=c_0e^s\psi+o_{H_0}(e^s)\qquad(s\to-\infty) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+由 \eqref{eq:delayed-trace} 与平移可比性 \eqref{eq:time-comparability}，
+在远期过去有 $\|v_0\|_4\le C|g|$，于是
+\begin{equation}\label{eq:time-projection}
+ g'=g+\frac{d_\sigma}{S}\int N(v_0)\dd\gamma=g+O(g^2) .
+\end{equation}
+由于 $|g'-g|\le Cg^2$，
+\[
+ \frac{\dd}{\dd s}\bigl(\log(-g(s))-s\bigr)=\frac{g'(s)-g(s)}{g(s)},
+ \qquad\Bigl|\frac{g'(s)-g(s)}{g(s)}\Bigr|\le C|g(s)| .
+\]
+取 $s_1$ 充分负，使 $s\le s_1$ 时 $(\log(-g))'\ge1/2$。从 $s$ 到 $s_1$ 积分得
+$\log(-g(s))\le\log(-g(s_1))-(s_1-s)/2$，即 $|g(s)|\le Ce^{s/2}$。于是
+\[
+ \log(-g(s))-s=\log(-g(s_1))-s_1-\int_s^{s_1}\frac{g'(r)-g(r)}{g(r)}\dd r
+\]
+当 $s\to-\infty$ 时有有限极限，取指数即得 \eqref{eq:time-amplitude}。
+极限非零，因为 $\log(-g)-s$ 有有限的实极限。
+\end{proof}
+
+令 $T_0=-c_0/(\beta\kappa)>0$。\eqref{eq:similarity} 以此参数对应的显式解的迹为
+$w_{*,0}=\kappa(1+T_0e^s)^{-\beta}$，内部剖面为
+\begin{equation}\label{eq:star-solution}
+ w_*=(1+T_0e^s)^{-\beta}\Phi\bigl(\eta/\sqrt{1+T_0e^s}\bigr) .
+\end{equation}
+在远期过去 $w_{*,0}-\kappa=-\beta\kappa T_0e^s+O(e^{2s})$；
+一阶项由因果正 Poisson 核延拓为 $c_0e^sP_{\beta+1}$，误差在内部至多为 $Ce^{2s}P_{\beta+2}$。故
+\begin{equation}\label{eq:z-small}
+ z=w-w_*=o_{H_0}(e^s)\qquad(s\to-\infty) .
+\end{equation}
+这样的渐近重合还不能推出两解相同，这将是下一条引理的内容。
+
+\begin{lemma}[时间分支处的刚性]\label{lem:rigidity}
+设 $w$ 如上，$w_*$ 由 \eqref{eq:star-solution} 给出，则 $w=w_*$。
+\end{lemma}
+
+\begin{proof}
+令 $z_0=z(\cdot,0)$、$v_{*,0}=w_{*,0}-\kappa$，以及
+$B(s)=\sup_{r\le s}e^{-r}\|z(r)\|_{H_0}<\infty$。
+对差应用延迟迹估计，当 $r\le s$ 时 $\|z_0(r)\|_4\le C\|z(r-L)\|\le Ce^rB(s)$。
+由上一段与 \eqref{eq:delayed-trace} 对 $v$ 的应用，有 $\|v_0(r)\|_4\le Ce^r$ 与
+$|v_{*,0}(r)|\le Ce^r$。由于在允许的有界范围上 $|N'(\xi)|\le C|\xi|$，
+\begin{equation}\label{eq:time-boundary-difference}
+ \|N(v_0(r))-N(v_{*,0}(r))\|_2
+ \le C\bigl(\|v_0(r)\|_4+|v_{*,0}(r)|\bigr)\|z_0(r)\|_4
+ \le Ce^{2r}B(s) .
+\end{equation}
+在差的适度表述中 $\|e^{hA}\|\le e^h$，边界到内部的项由 \eqref{eq:short-trace} 的伴随
+与半群性质控制（见附录 \ref{app:mild}）：
+\[
+ \|e^{hA}\Tr^*\|_{2\to H_0}\le Ce^h(1+h^{-\theta}),\qquad h>0 .
+\]
+于是对 $r_0<s$，
+\begin{equation}\label{eq:difference-duhamel}
+ z(s)=e^{(s-r_0)A}z(r_0)
+ +d_\sigma\int_{r_0}^{s}e^{(s-r)A}\Tr^*
+ \bigl[N(v_0(r))-N(v_{*,0}(r))\bigr]\dd r .
+\end{equation}
+由于 $\|z(r_0)\|=o(e^{r_0})$，固定 $s$ 时第一项的范数至多
+$e^{s-r_0}o(e^{r_0})=o(1)$。令 $r_0\to-\infty$，第二项被估计为
+\begin{align}
+ \|z(s)\|
+ &\le CB(s)\int_{-\infty}^s e^{s-r}\bigl[1+(s-r)^{-\theta}\bigr]e^{2r}\dd r
+ \notag\\
+ &=Ce^{2s}B(s)\int_0^\infty e^{-h}(1+h^{-\theta})\dd h\le C'e^{2s}B(s) .
+ \label{eq:backwards-integral}
+\end{align}
+这里第二行用了 $h=s-r$；$h=0$ 附近的可积性来自 $\theta<1$，无穷远处来自指数因子。因此
+\begin{equation}\label{eq:time-contraction}
+ \|z(s)\|\le Ce^{2s}B(s),\qquad B(s)\le Ce^sB(s) .
+\end{equation}
+为得第二个不等式，固定充分负的 $s$，对每个 $\tau\le s$ 用第一个：
+则 $e^{-\tau}\|z(\tau)\|\le Ce^{\tau}B(\tau)\le Ce^sB(s)$，对 $\tau\le s$ 取上确界即得。
+取 $s$ 充分负使 $Ce^s<1$，迫使 $B(s)=0$，于是在整段远期过去上 $z=0$；
+再用有界 Robin 商作能量测试并前向用 Gronwall，即得此后一切时刻 $z=0$。
+\end{proof}
+
+\section{一次空间分支}\label{step:degree1}
+
+现在排除一次空间模态。手段来自方程在原物理变量下平移不变性的一个推论。
+
+平移 $u_a(x,t)=u(x+a,t)$ 保持分布弱形式与同一 $I$ 型界，典范 Poisson 核也与它可交换。
+由附录 \ref{app:extension} 的前向对应，平移后的轨迹属于同一个能量弱类。
+我们对平移后的轨迹重复 \eqref{eq:mean-no-shift} 的推导；
+这一步不需要平移是 Gaussian 加权空间 $H_0$ 上的有界算子。
+
+若把相似坐标的中心取在某个固定物理点，新解为
+$w^a(y,s)=w(y'+ae^{s/2},\eta,s)$，迹为 $w_0^a(y',s)=w_0(y'+ae^{s/2},s)$。
+对每个固定的 $s$ 取 $a=\alpha e^{-s/2}$，则对每个 $\alpha\in\R^n$，
+\begin{equation}\label{eq:all-translate-sign}
+ L_\alpha(v):=\int v(y'+\alpha,\eta,s)\psi(\eta)\dd\mu\le0 .
+\end{equation}
+固定 $\alpha$ 的单时刻不等式并不要求 $w(y'+\alpha,\eta,s)$ 是整条轨迹的解。
+作代换 $z=y'+\alpha$，密度比为
+\[
+ r_\alpha(z)=\frac{\rho_0(z-\alpha)}{\rho_0(z)}
+ =e^{z\cdot\alpha/2-|\alpha|^2/4} .
+\]
+由方差为 $2$ 的 Gaussian 的矩母函数，$\int e^{z\cdot\alpha}\dd\gamma(z)=e^{|\alpha|^2}$，
+故 $\|r_\alpha\|_{L^2(d\gamma)}^2=e^{|\alpha|^2/2}$。
+由于 $\psi$ 只依赖 $\eta$，Cauchy--Schwarz 不等式给出
+\begin{equation}\label{eq:translated-functional-bound}
+ |L_\alpha(f)|\le\|f\|_{H_0}\|\psi r_\alpha\|_{H_0}
+ =\sqrt S\,e^{|\alpha|^2/4}\|f\|_{H_0} .
+\end{equation}
+该界对 $|\alpha|\le1$ 一致，故方向可以随 $s$ 选取，而不必证明平移在 $H_0$ 上有界。
+
+\begin{lemma}[一次模态的排除]\label{lem:deg1}
+一次模态不可能主导。
+\end{lemma}
+
+\begin{proof}
+若不然，远期过去有 $v=\psi\,\ell(s)\cdot y'+o_{H_0}(|\ell|)$。
+取 $\alpha=\ell/|\ell|$ 并用 $\int y'\dd\mu=0$，得
+\[
+ L_\alpha(v)=S|\ell|+o(|\ell|)>0 ,
+\]
+与 \eqref{eq:all-translate-sign} 矛盾。全程未假定径向对称。
+\end{proof}
+
+\section{二次分支与证明的收尾}\label{step:degree2}
+
+剩下要排除零模态。设二次子空间主导；这是引理 \ref{lem:trichotomy} 三分的最后一种情形。
+
+\begin{lemma}[二次模态的排除]\label{lem:deg2}
+零模态不可能主导。
+\end{lemma}
+
+\begin{proof}
+\emph{矩阵投影.} 记 $h_{ij}=y'_iy'_j-2\delta_{ij}$，并令
+\begin{equation}\label{eq:matrix-projection}
+ D_{ij}(s)=\frac{\ip{v}{\psi h_{ij}}}{8S},\qquad
+ v=\psi H_{D(s)}+R(s),\qquad\|R(s)\|=o(|D(s)|) ,
+\end{equation}
+其中 $H_D=\sum_{k,l}D_{kl}h_{kl}$，$|\cdot|$ 为 Frobenius 范数。
+则在远期过去 $|D(s)|>0$ 且 $|D(s)|\to0$。
+
+先验证归一化常数 $8S$。若 $\xi\sim N(0,2I_n)$，则 $\mathbb{E}\xi_i\xi_j=2\delta_{ij}$，
+并由独立性与 $\mathbb{E}\xi_i^4=12$ 得
+\[
+ \mathbb{E}[\xi_i\xi_j\xi_k\xi_l]
+ =4(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}) .
+\]
+特别地 $\int h_{ij}h_{kl}\dd\gamma=4(\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk})$。
+对对称矩阵 $D$ 有 $H_D=\sum_{k,l}D_{kl}h_{kl}$，于是
+\begin{equation}\label{eq:matrix-mode-normalization}
+ \int h_{ij}H_D\dd\gamma=8D_{ij},\qquad
+ \int H_DH_C\dd\gamma=8\operatorname{tr}(DC),\qquad
+ \|\psi H_D\|_{H_0}=\sqrt{8S}\,|D| .
+\end{equation}
+把 $D$ 写成对称矩阵已经计入了 $i\ne j$ 时的交叉项，非对角元不再带额外因子 $2$。
+用零特征函数 $\psi h_{ij}$ 测试，得
+\begin{equation}\label{eq:matrix-derivative}
+ D'_{ij}=\frac{d_\sigma}{8S}\int h_{ij}N(v_0)\dd\gamma .
+\end{equation}
+由 \eqref{eq:delayed-trace} 与固定平移的可比性，对每个固定的有限 $q\ge2$ 有
+$\|v_0(s)\|_q\le C_q|D(s)|$。特别地 $\|N(v_0)\|_2\le C|D|^2$，
+从而 $|D'|\le C|D|^2$ 且 $|D(s)-D(s-1)|\le C|D(s)|^2$。
+
+\smallskip
+\emph{边界余项.} 还需证明比上述有界性更强的 $\|v_0-H_D\|_2=o(|D|)$。
+我们用双迹估计 \eqref{eq:two-trace-kernel}。
+在 $[s-1,s]$ 上对适度表述取迹，
+\begin{equation}\label{eq:trace-duhamel}
+ v_0(s)=\Tr e^{A}v(s-1)+d_\sigma\int_0^1\Tr e^{hA}\Tr^*N(v_0(s-h))\dd h .
+\end{equation}
+附录 \ref{app:mild} 对连续边界迹证明了这个公式：内部适度表述中的时间积分实际取值于 $X$，
+因此可以在那里取迹。投影方程 \eqref{eq:matrix-derivative} 是绝对连续系数的几乎处处恒等式，
+这对下面的积分已经足够。
+
+先控制三个误差项。由 $h\in[0,1]$ 上的平移可比性与 $\|N(v_0)\|_2\le C|D|^2$，
+\begin{align}
+ \Bigl\|\int_0^1\Tr e^{hA}\Tr^*N(v_0(s-h))\dd h\Bigr\|_2
+ &\le C\int_0^1h^{\sigma-1}|D(s-h)|^2\dd h\le C_\sigma|D(s)|^2 ,
+ \label{eq:matrix-duhamel-integral}\\
+ \|\Tr e^A R(s-1)\|_2&\le C\|R(s-1)\|_{H_0}=o(|D(s)|) ,
+ \label{eq:matrix-duhamel-linear}\\
+ \|H_{D(s-1)}-H_{D(s)}\|_2&=\sqrt8\,|D(s-1)-D(s)|\\
+ &\le\sqrt8\int_{s-1}^s|D'(r)|\dd r\le C|D(s)|^2 .
+ \label{eq:matrix-duhamel-shift}
+\end{align}
+由于 $e^A(\psi H_D)=\psi H_D$ 且 $\psi_0=1$，边界适度表述减去 $H_{D(s)}$ 恰是这三项之和
+（第一项乘以 $d_\sigma$），这就给出边界处 $L^2(d\gamma)$ 意义下的小性。
+再由 $|H_D(y')|\le C|D|(1+|y'|^2)$ 与 Gaussian 矩的有限性，得 $\|v_0-H_D\|_8=O(|D|)$。
+由于 $1/4=(1/3)(1/2)+(2/3)(1/8)$，插值不等式
+$\|f\|_4\le\|f\|_2^{1/3}\|f\|_8^{2/3}$ 给出
+\begin{equation}\label{eq:matrix-trace-remainder}
+ \|v_0-H_D\|_4=o(|D|) .
+\end{equation}
+
+\smallskip
+\emph{矩阵 Riccati 方程.} 现在可以合法地把 $v_0^2$ 换成 $H_D^2$。
+令 $q_2=p(p-1)\kappa^{p-2}/2$。在整个有界范围上
+$N(v_0)=q_2v_0^2+O(|v_0|^3)$（在 $0$ 附近作 Taylor 展开，远离 $0$ 时有界）。
+对每个 $h=h_{ij}$，交叉误差满足
+\[
+ \Bigl|\int h(v_0^2-H_D^2)\dd\gamma\Bigr|
+ \le\|h\|_2\|v_0+H_D\|_4\|v_0-H_D\|_4=o(|D|^2) ,
+\]
+而 $\int|h||v_0|^3\dd\gamma\le\|h\|_4\|v_0\|_4^3=O(|D|^3)$。
+计算二次矩阵项时注意 $\partial_iH_D=2(Dy')_i$、$\partial_{ij}H_D=2D_{ij}$，故
+\[
+ \partial_{ij}(H_D^2)=8(Dy')_i(Dy')_j+4D_{ij}H_D .
+\]
+其积分为 $16(D^2)_{ij}$，因为 $\int H_D\dd\gamma=0$ 且
+$\int(Dy')_i(Dy')_j\dd\gamma=2(D^2)_{ij}$。
+用 Gaussian 密度的导数 $\partial_{ij}\rho_0=(h_{ij}/4)\rho_0$ 作两次分部积分，
+得 Wick 型恒等式
+\begin{equation}\label{eq:matrix-wick}
+ \int h_{ij}H_D^2\dd\gamma=4\int\partial_{ij}(H_D^2)\dd\gamma=64(D^2)_{ij} .
+\end{equation}
+代入投影方程，系数为 $d_\sigma q_2\cdot64/(8S)=4d_\sigma p(p-1)\kappa^{p-2}/S$，故
+\begin{equation}\label{eq:matrix-riccati}
+ D'=cD^2+o(|D|^2),\qquad c=\frac{4d_\sigma p(p-1)\kappa^{p-2}}{S}>0 .
+\end{equation}
+
+\smallskip
+\emph{与平均符号的矛盾.} 对 \eqref{eq:matrix-riccati} 取迹得
+$(\operatorname{tr}D)'\ge(c/2)|D|^2$。严格地，在 $[R,s]$ 上积分并令 $R\to-\infty$：
+由于 $D(R)\to0$，
+\[
+ \operatorname{tr}D(s)\ge\frac c2\int_{-\infty}^s|D(r)|^2\dd r\ge0 .
+\]
+设 $\lambda_i$ 为 $D$ 的特征值，迹的非负性给出
+$\sum_{\lambda_i<0}|\lambda_i|\le\sum_{\lambda_i>0}\lambda_i$，故
+\[
+ |D|\le\sum_i|\lambda_i|\le2\sum_{\lambda_i>0}\lambda_i\le2n\,\lambda_{\max} ,
+\]
+而 $|D|>0$ 表明最大特征值严格为正。
+取相应的单位特征向量作为平移方向 $\alpha$。由于
+$\int H_D(y'+\alpha)\dd\gamma=\alpha^{\mathsf T}D\alpha$，得
+\begin{equation}\label{eq:quadratic-contradiction}
+ L_\alpha(v)=S\lambda_{\max}+o(|D|)>0 ,
+\end{equation}
+这与第 \ref{step:degree1} 节的平移平均判据 \eqref{eq:all-translate-sign} 矛盾。
+这里只用到回到远期过去所得的符号，没有引入有限时刻爆破点的前向二阶渐近。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:main} 证明的收尾]
+由引理 \ref{lem:trichotomy}，每条非定常轨迹恰落入三个分支之一。
+引理 \ref{lem:deg1} 排除一次分支，引理 \ref{lem:deg2} 排除二次分支，
+第 \ref{step:time} 节表明时间分支迫使 $w_0(y',s)=\kappa(1+T_0e^s)^{-\beta}$，$T_0>0$。
+令 $s_0=-\log T_0$，再加上引理 \ref{lem:ends} 的两条常值轨迹，就穷尽了全部可能。
+反之，命题 \ref{prop:profiles} 中 $T_0=0$ 与 $T_0=e^{-s_0}>0$ 的幂解给出三种迹；
+由附录 \ref{app:extension} 的前向对应，它们的典范延拓满足能量表述。
+由于 $s\mapsto\kappa(1+e^{s-s_0})^{-\beta}$ 严格递减且极限为 $\kappa$ 与 $0$，
+三种情形互不相交。
+\end{proof}
+
+\section{原变量中的古解}\label{sec:ancient}
+
+\begin{proof}[定理 \ref{thm:ancient} 的证明]
+先把观测端点平移到 $0$，以便使用附录 \ref{app:extension} 的局部正则性论证。
+它给出连续代表元 $\widetilde u$，而分布方程不变。
+由连续性，几乎处处成立的 $I$ 型界对 $\widetilde u$ 处处成立：否则它会在一个正测度集上失效。
+以下仍把这个代表元记作 $u$，并沿用原来的时间记号，写 $s=-\log(T-t)$、
+$y'=x/\sqrt{T-t}$、$w_0(y',s)=(T-t)^\beta u(x,t)$。
+
+附录 \ref{app:extension} 给出典范延拓的能量弱形式，而 $I$ 型界等价于 $w_0$ 在整条相似时间轴上一致有界。
+应用定理 \ref{thm:main}：若 $w_0\equiv0$ 则 $u\equiv0$；若 $w_0\equiv\kappa$ 则 $T_*=T$；
+第三种情形由 $e^s=(T-t)^{-1}$ 给出
+\[
+ u(x,t)=(T-t)^{-\beta}\kappa(1+e^{s-s_0})^{-\beta}
+ =\kappa(T+e^{-s_0}-t)^{-\beta} ,
+\]
+故 $T_*=T+e^{-s_0}>T$。反之，这些幂解可由命题 \ref{prop:profiles} 的 Gamma 比值公式直接验证。
+\end{proof}
+
+\begin{remark}
+常值轨迹的典范延拓为 $0$ 与 $\Phi(\eta)$，而非定常连接的延拓为
+\begin{equation}\label{eq:connection-extension}
+ w(y,s)=(1+e^{s-s_0})^{-\beta}\Phi\bigl(\eta/\sqrt{1+e^{s-s_0}}\bigr) .
+\end{equation}
+因此 $\kappa$ 是一个边界值，而不是定态延拓的内部常数。
+\end{remark}
+
+\appendix
+
+\section{典范延拓、两种弱形式与竖向剖面}\label{app:extension}
+
+\subsection*{A.1. 延拓与标度}
+
+分数幂的规范化取 \cite[(1.3)]{SWWY} 的约定：
+\begin{equation}\label{eq:heat-power-app}
+ H=\partial_t-\Delta_x,\qquad
+ H^\sigma u=\frac{1}{|\Gamma(-\sigma)|}\int_0^\infty
+ \bigl[u(x,t)-e^{h\Delta}u(\cdot,t-h)(x)\bigr]\frac{\dd h}{h^{1+\sigma}} ,
+\end{equation}
+对分布解则用对偶方式定义。取 \eqref{eq:constants} 中的 $b=1-2\sigma$ 与
+$d_\sigma=2^{1-2\sigma}\Gamma(1-\sigma)/\Gamma(\sigma)$，典范延拓为
+\begin{equation}\label{eq:poisson-extension}
+ U(x,r,t)=\frac{r^{2\sigma}}{4^\sigma\Gamma(\sigma)}
+ \int_0^\infty e^{-r^2/(4h)}\bigl(e^{h\Delta}u(\cdot,t-h)\bigr)(x)\frac{\dd h}{h^{1+\sigma}} .
+\end{equation}
+它的规范化由“解下面的退化方程且通量为 $d_\sigma H^\sigma u$”这一要求唯一确定。
+
+\begin{lemma}[标度]\label{lem:scaling}
+设 $U$ 由 \eqref{eq:poisson-extension} 给出，并令 $t=-e^{-s}$、$x=e^{-s/2}y'$、
+$r=e^{-s/2}\eta$、$w=e^{-\beta s}U$、$w_0=w|_{\eta=0}$，则
+\begin{align}
+ w_s&=-\beta w-\tfrac12\bigl(y'\cdot\nabla_{y'}w+\eta w_\eta\bigr)
+ +e^{-(\beta+1)s}U_t ,\label{eq:interior-scaling-1}\\
+ e^{-(\beta+1)s}\bigl(\Delta_xU+U_{rr}+br^{-1}U_r\bigr)
+ &=\Delta_{y'}w+w_{\eta\eta}+b\eta^{-1}w_\eta .\label{eq:interior-scaling-2}
+\end{align}
+若物理边界通量为 $d_\sigma u^p$，则其标度为
+\begin{equation}\label{eq:flux-scaling}
+ -\eta^bw_\eta=e^{-[\beta+(1-b)/2]s}\,(-r^bU_r)
+ \longrightarrow d_\sigma e^{(\beta p-\beta-\sigma)s}w_0^p=d_\sigma w_0^p ,
+ \qquad r=e^{-s/2}\eta ,
+\end{equation}
+其中 $(1-b)/2=\sigma$。故边界系数与 $s$ 无关当且仅当 $\beta p=\beta+\sigma$，
+这正是 \eqref{eq:constants} 中选取 $\beta$ 所依据的恒等式。
+\end{lemma}
+
+\begin{proof}
+由 $t_s=e^{-s}$、$x_s=-x/2$、$r_s=-r/2$ 的链式法则得
+\eqref{eq:interior-scaling-1}--\eqref{eq:interior-scaling-2}。
+对通量，因子 $e^{-[\beta+(1-b)/2]s}$ 来自 $w_\eta=e^{-(\beta+1/2)s}U_r$ 与 $\eta^b=e^{bs/2}r^b$。
+当 $H^\sigma u=u^p$ 时物理通量为 $d_\sigma H^\sigma u=d_\sigma u^p$（见附录 A.2）。
+代入 $u=e^{\beta s}w_0$ 并用 $\sigma=\beta(p-1)$ 即得 \eqref{eq:flux-scaling}。
+\end{proof}
+
+$U$ 满足的退化方程为
+\begin{equation}\label{eq:extension-equation}
+ (\partial_t-\Delta_x)U=\partial_{rr}U+br^{-1}\partial_rU .
+\end{equation}
+它由两个初等恒等式得到。第一，令
+$q_r(h)=r^{2\sigma}e^{-r^2/(4h)}h^{-1-\sigma}/(4^\sigma\Gamma(\sigma))$，则
+\begin{equation}\label{eq:kernel-differential-identity}
+ \bigl(\partial_{rr}+br^{-1}\partial_r\bigr)q_r(h)
+ =q_r(h)\Bigl(-\frac{1+\sigma}{h}+\frac{r^2}{4h^2}\Bigr)=\partial_hq_r(h) ;
+\end{equation}
+事实上 $\partial_r\log q_r=2\sigma/r-r/(2h)$，而在计算
+$\partial_{rr}q_r+br^{-1}\partial_rq_r$ 时 $r^{-2}$ 的系数为
+$2\sigma(2\sigma-1+b)=0$，其余即上述恒等式。第二，对 $S_hu=e^{h\Delta}u(\cdot,t-h)$ 有
+$(\partial_t-\Delta_x)S_hu=-\partial_hS_hu$：对 $h$ 求导给出热半群一项与过去时刻负号一项。
+对分布解 $u$ 则在伴随测试函数上作同样的计算。于是
+\[
+ (\partial_t-\Delta_x)U=-\int_0^\infty q_r\partial_hS_hu\dd h
+ =\int_0^\infty(\partial_hq_r)S_hu\dd h
+ =\bigl(\partial_{rr}+br^{-1}\partial_r\bigr)U ,
+\]
+分部积分的两个边界项消失：固定 $r>0$ 时 $e^{-r^2/(4h)}$ 在 $h=0$ 处衰减，
+而 $h^{-1-\sigma}$ 与 $u$ 在更早时刻的有界性给出无穷远处的贡献。
+对 $r>0$，该积分在 $(x,r,t)$ 上局部光滑：在时间卷积中写 $h=t-\tau$，对热核与 Poisson 核求导而不对 $u$ 求导；
+在 $r>0$ 的紧子集上，所有求导后的核都有一致的可积界（零点处用 $e^{-c/h}$，无穷远处用多项式衰减）。
+
+最后，令 $z=r^2/(4h)$ 有 $q_r(h)|\dd h|=e^{-z}z^{\sigma-1}\dd z/\Gamma(\sigma)$，
+即总质量为 $1$。
+对 $u$ 的连续代表元（下文各应用中都有），作此变量代换可得 $r\downarrow0$ 时
+$U(\cdot,r,\cdot)\to u$ 局部一致。
+事实上，当 $z$ 远离零时 $h=r^2/(4z)\to0$ 一致；把空间热平均写成固定协方差的 Gaussian 之后，
+先把该 Gaussian 限制在有界集上、利用 $u$ 的局部一致连续性，
+而 Gaussian 尾部与被舍去的小 $z$ 部分因 $u$ 在每条更早的半直线上有界而一致地小。
+这里用的是核论证，不涉及 \cite{ST} 的整体 $L^2$ 算子定义域。
+
+\subsection*{A.2. 局部正则性与两种弱形式}
+
+把引理 \ref{lem:scaling} 与 \eqref{eq:extension-equation} 结合，即得系统 \eqref{eq:similarity}；
+其能量弱形式为 \eqref{eq:weak-energy}。下面验证这一形式与 \eqref{eq:intro-equation} 的分布形式相互蕴含，
+这正是引用 \cite[命题 5.3 与定理 1.2]{SWWY} 的依据。
+
+\smallskip
+\noindent\emph{分布解的局部正则性.}
+设 $u$ 是满足整体 $I$ 型界的非负分布解，$T=0$。它在每条过去的半直线 $t\le t_1<0$ 上有界，
+属于 $L^p_{\rm loc}$；对 \cite[定义 2]{SWWY} 的尾类，时间间隔 $h$ 处的空间 Gaussian 质量为 $(4\pi h)^{n/2}$。
+故在任一观测时刻 $t_1<0$，尾积分被常数乘
+$\int_0^\infty h^{n/2}(1+h^{n/2+1+\sigma})^{-1}\dd h$ 控制，而该积分有限。
+
+我们断言：存在非整数 $2\sigma<\theta<2$，使解在抛物空间 $C^{\theta,\theta/2}_{x,t,\mathrm{loc}}$ 中有代表元。
+固定一个内部点并取其周围的嵌套柱体，较大者的闭包仍落在 $t<0$ 内。
+取光滑的 $0\le\chi\le1$ 在其中有紧支集，且在最外层柱体（即使用内部估计者）的邻域上等于 $1$。
+令 $u_\chi=\chi u$，在整个时空上作零延拓。在 $\chi=1$ 且留有余量的地方，$u_\chi$ 的分布方程为
+\begin{equation}\label{eq:regularity-localization}
+ H^\sigma u_\chi=u^p+f_\chi,\qquad
+ f_\chi(x,t)=\frac1{|\Gamma(-\sigma)|}
+ \int_{-\infty}^t\!\!\int_{\R^n}
+ \frac{G_{t-\tau}(x-z)}{(t-\tau)^{1+\sigma}}
+ (1-\chi(z,\tau))u(z,\tau)\dd z\dd\tau ,
+\end{equation}
+其中 $G_h(\xi)=(4\pi h)^{-n/2}e^{-|\xi|^2/(4h)}$。
+事实上，对该柱体内的测试函数，含 $(\chi-1)u$ 的项支集远离测试点，
+对它用伴随半群公式即得所显示的加号。
+在更小的每个柱体上，积分关于 $(x,t)$ 的导数可落在核上而固定 $\tau,z$；
+当 $h=t-\tau$ 小时 $(1-\chi)u$ 的支集使 $|x-z|$ 有正下界，
+故对导数 $\partial_t^j\partial_x^\alpha$，求导后的核的空间积分被
+$C h^{-1-\sigma-j-|\alpha|/2}e^{-c/h}$ 控制。
+$h$ 大时用去掉 $e^{-c/h}$ 的同类界即可，因为 $u$ 在更早时刻有界；
+$\tau=t$ 处的核贡献由同样的小 $h$ 估计消失。
+这些界同时保证了分布计算与内部柱体上 $f_\chi\in C^\infty$。
+
+令 $u_{\chi,\eps}=\rho_\eps*u_\chi$，其中 $\rho_\eps$ 是支集在半径 $\eps$ 的抛物球内的非负光滑单位质量磨光核。
+$u_{\chi,\eps}$ 光滑且紧支，故属于 \cite{ST} 的 $D(H^\sigma)$：
+其快速衰减的 Fourier 变换乘以 $(|\xi|^2+i\tau)^\sigma$ 仍在 $L^2$ 中。
+它关于 $\eps$ 被 $\|u_\chi\|_\infty$ 一致控制。
+在留有磨光余量的更小柱体上，平移不变性给出
+\begin{equation}\label{eq:regularity-mollification}
+ H^\sigma u_{\chi,\eps}=\rho_\eps*(u^p+f_\chi).
+\end{equation}
+取嵌套柱体，使每次应用 \cite[定理 1.20]{ST} 时其外柱体落在右端已被控制的区域内，
+内柱体是固定点的邻域；这可通过平移并按抛物标度缩放该定理的柱体来实现。
+
+先说明 \eqref{eq:regularity-mollification} 的右端一致有界。
+在较大的一对柱体上应用 \cite[定理 1.20(2)]{ST}，在内层柱体上得到对任意
+$0<\alpha<\min\{1,2\sigma\}$ 的一致 $C^{\alpha,\alpha/2}_{x,t}$ 估计。
+当 $2\sigma=1$ 时该定理给出 Zygmund 界；空间二阶差分的界通过二进伸缩求和
+在更小集合上给出 $O(|h|\log(2/|h|))$ 的一阶差分界，从而得到任意指数 $\alpha<1$；
+时间指数也可降到 $\alpha/2$。
+磨光在 $L^1$ 中的局部收敛与更小柱体上的紧性，给出 $u$ 的某个代表元具同样的 H\"older 正则性。
+由于 $u\ge0$ 且在该处有界，$z\mapsto z^p$ 在 $u$ 的值域上有有界导数，
+故 $u^p$ 在该柱体上属于 $C^{\alpha,\alpha/2}_{x,t}$。
+
+再取 $0<\alpha_1<\min\{\alpha,2-2\sigma\}$ 使 $2\sigma+\alpha_1\ne1$。
+第二次应用时，取外柱体紧含于前述 H\"older 界所在区域之内，并留出磨光余量。
+\eqref{eq:regularity-mollification} 右端的 $C^{\alpha_1,\alpha_1/2}_{x,t}$ 范数在那里一致有界：
+用 $\rho_\eps$ 卷积只是在平均已经 H\"older 的 $u^p+f_\chi$ 的增量。
+于是 \cite[定理 1.20(1)(a)]{ST} 在更小的柱体上给出
+$C^{\theta,\theta/2}_{x,t}$（$\theta=2\sigma+\alpha_1$）中的一致界。
+在紧子集上由 Arzel\`a--Ascoli 定理取极限（当 $\theta>1$ 时对空间一阶导数也取）；
+由 $L^1_{\rm loc}$ 收敛，极限几乎处处等于 $u$。
+连续代表元在重叠区域一致，并保持 $I$ 型界。这就证明了所述正则性。
+
+\smallskip
+\noindent\emph{前向对应：从分布形式到能量形式.}
+对这个连续代表元令 $S_hu=e^{h\Delta}u(\cdot,t-h)$。
+对充分小的 $h>0$，在局部一致意义下 $|u-S_hu|\le Ch^{\theta/2}$：
+时间增量用时间指数 $\theta/2$，热平均用空间 $C^\theta$ 界。
+当 $\theta>1$ 时先从空间增量中减去线性 Taylor 项，其热平均由对称性消失。
+指数即上文选定的 $2\sigma<\theta<2$。
+局部球外的热核尾部由 $e^{-c/h}$ 控制，且 $u$ 在 $t\le t_1<0$ 上有界。
+因此该奇异积分局部一致收敛；截断 $h<\eps$、把 $S_h$ 转移到测试函数并令 $\eps\downarrow0$，
+即知该积分就是分布 $H^\sigma u$。
+对 Poisson 核求导并减去其常数质量项，得到被
+$C\int_0^1h^{\theta/2-1-\sigma}\dd h+C$ 控制的法向通量。
+由于 $\theta>2\sigma$，该积分等于 $(\theta/2-\sigma)^{-1}$；这一严格不等式是必要的：
+当 $\theta=2\sigma$ 时会得到不可积的核 $h^{-1}$。
+控制收敛把通量极限与 $d_\sigma u^p$ 等同起来。
+
+为得到能量形式，固定紧支光滑空间截断 $\chi$。在 $\eta>\eps$ 上用 $w\chi^2$ 测试内部方程；
+边界处外法向为 $-e_\eta$，按本文的规范化边界项为
+$\frac{1}{(4\pi)^{n/2}}\int_{\eta=\eps}(-w_\eta)w\chi^2\rho\dd y'$。
+用 $2|w\chi\nabla w\cdot\nabla\chi|\le\frac12\chi^2|\nabla w|^2+2w^2|\nabla\chi|^2$ 并对时间积分，得
+\begin{align*}
+ \tfrac12\|w\chi(s_2)\|_{2,\eta>\eps}^2
+ &+\tfrac12\int_{s_1}^{s_2}\!\!\int_{\eta>\eps}\chi^2|\nabla w|^2\dd\mu\dd s\\
+ &\le\tfrac12\|w\chi(s_1)\|_{2,\eta>\eps}^2
+ +2\int_{s_1}^{s_2}\!\!\int_{\eta>\eps}w^2|\nabla\chi|^2\dd\mu\dd s\\
+ &\quad+\int_{s_1}^{s_2}\!\!\int_{\eta=\eps}|w_\eta|\,|w|\chi^2\rho
+ \frac{\dd y'}{(4\pi)^{n/2}}\dd s .
+\end{align*}
+上面建立的局部一致加权通量界控制末项；固定 $\chi$ 令 $\eps\downarrow0$ 得局部有限的梯度能量，
+从而可在弱形式中取极限。
+再取径向截断 $\chi_R$，$0\le\chi_R\le1$、$|\nabla\chi_R|\le C/R$：先令 $\eps\downarrow0$，
+边界项由 $d_\sigma M^{p+1}\gamma(\R^n)(s_2-s_1)$ 控制，另两项分别由
+$\frac12M^2\mu(\HH)$ 与 $CM^2\mu(\HH)(s_2-s_1)/R^2$ 控制，且关于 $R$ 一致。
+由 Fatou 引理并令 $R\to\infty$，得 $w\in L^2_{\mathrm{loc}}(ds;X)$。
+核的局部一致边界极限就是能量迹：对几乎每个切向点与时刻，竖向 $H^1(\omega)$ 截面
+由 $\int_0^1\omega^{-1}<\infty$ 直到零都有连续代表元，其边界值必等于核极限。
+弱形式从紧支到边界的光滑空间测试函数延拓到整个 $X$：
+稠密性用有限 Hermite 展开，并用第 \ref{step:linear} 节的光滑竖向核心逼近其竖向系数；
+再把有限多个水平多项式在无穷远处截断，Gaussian 权使 $X$ 中的误差趋于零。
+迹不等式随后允许边界积分取极限。它给出 $w_s\in L^2_{\mathrm{loc}}(ds;X^*)$，
+从而有连续的 $H_0$ 代表元。对弱于所引正则性定理所用概念的解，我们不作任何断言。
+
+\smallskip
+\noindent\emph{反向对应：从能量形式到分布形式.}
+这里不假定 $u$ 有任何逐点分数阶导数。记 $y=(y',\eta)$、$a=\beta-(n+1+b)/2$，
+对紧支光滑物理测试函数 $\phi(x,r,t)$ 令 $\widetilde\phi(y,s)=\phi(e^{-s/2}y,-e^{-s})$。把
+\[
+ g(y,s)=(4\pi)^{n/2}e^{as}e^{|y|^2/4}\widetilde\phi(y,s)
+\]
+代入时空积分的能量形式，乘子抵消 Gaussian 因子，左端成为
+\[
+ \int e^{as}\eta^b\Bigl[-w\widetilde\phi_s+\nabla w\cdot\nabla\widetilde\phi
+ +(\beta-a)w\widetilde\phi+\tfrac12\widetilde\phi\,y\cdot\nabla w\Bigr]\dd y\dd s .
+\]
+用 $\diverg(\eta^by)=(n+1+b)\eta^b$ 分部积分，末两项合并为 $-\frac12wy\cdot\nabla\widetilde\phi$ 的加权积分；
+分部积分先在 $\eta>\eps$ 上进行再令 $\eps\downarrow0$，
+截断误差由 $w$ 的有界性与 $b>-1$ 控制。由于
+$\phi_t=e^s(\widetilde\phi_s+\frac12y\cdot\nabla\widetilde\phi)$、
+$r^b\dd x\dd r\dd t=e^{-(n+1+b)s/2-s}\eta^b\dd y\dd s$ 以及 $\beta p-n/2-1=a$，恰得物理弱形式
+\begin{equation}\label{eq:physical-weak}
+ \int_{r>0}r^b\bigl[-U\phi_t+\nabla U\cdot\nabla\phi\bigr]\dd x\dd r\dd t
+ =d_\sigma\int u(x,t)^p\phi(x,0,t)\dd x\dd t .
+\end{equation}
+设 $\zeta\in C_c^\infty(\R^n\times(-\infty,0))$，$S_h^*\zeta(x,t)=e^{h\Delta}\zeta(\cdot,t+h)(x)$，
+并以 $T_1<0$ 界定 $\zeta$ 的时间支集。
+由 $I$ 型界，$u$ 在 $t\le T_1$ 上一致有界；函数 $\zeta-S_h^*\zeta$ 的支集在 $t\le T_1$ 内，且
+\[
+ \|\zeta-S_h^*\zeta\|_1\le\min\bigl\{h\|(\partial_t+\Delta)\zeta\|_1,\,2\|\zeta\|_1\bigr\} ,
+\]
+第一项来自半群的生成元积分表示，第二项来自 $L^1$ 压缩性。
+对典范 Poisson 积分关于 $r$ 求导，利用核的总质量为 $1$ 并减去常数项，
+再把 $S_h$ 转移到测试函数，得
+\begin{equation}\label{eq:flux-pairing}
+ \langle-r^bU_r(r),\zeta\rangle
+ =\frac{1}{4^\sigma\Gamma(\sigma)}\int_0^\infty e^{-r^2/(4h)}
+ \Bigl(2\sigma-\frac{r^2}{2h}\Bigr)\langle u,\zeta-S_h^*\zeta\rangle
+ \frac{\dd h}{h^{1+\sigma}} .
+\end{equation}
+括号乘指数因子一致有界，而 $L^1$ 估计给出可积控制 $C_\zeta\min\{h,1\}h^{-1-\sigma}$。
+于是由控制收敛与 $2\sigma|\Gamma(-\sigma)|=2\Gamma(1-\sigma)$，
+\begin{equation}\label{eq:flux-limit}
+ \lim_{r\downarrow0}\langle-r^bU_r(r),\zeta\rangle
+ =d_\sigma\bigl\langle u,(-\partial_t-\Delta)^\sigma\zeta\bigr\rangle .
+\end{equation}
+为把此极限与 \eqref{eq:physical-weak} 的边界项等同，取
+$\phi=\zeta(x,t)\xi(r)$，其中 $\xi$ 紧支且在 $0$ 附近等于 $1$；
+再用 $\chi(r/\eps)\phi$ 测试内部方程，其中 $r/\eps\le1$ 时 $\chi=0$、$r/\eps\ge2$ 时 $\chi=1$。
+梯度落在 $\chi$ 上产生的额外积分为
+$\int\eps^{-1}\chi'(r/\eps)\langle r^bU_r(r),\zeta\rangle\dd r$，
+由 \eqref{eq:flux-limit} 与 $\int\chi'=1$ 它趋于
+$-d_\sigma\langle u,(-\partial_t-\Delta)^\sigma\zeta\rangle$。
+对其余各项，$\chi(r/\eps)-1$ 引起的变化支集在固定紧时空集内的 $0<r<2\eps$ 上；
+其上 $U\phi_t$ 项由有界性为 $O(\eps^{1+b})$，梯度项由 Cauchy--Schwarz 被
+\[
+ \left(\int_{0<r<2\eps}r^b|\nabla U|^2\right)^{1/2}
+ \left(\int_{0<r<2\eps}r^b|\nabla\phi|^2\right)^{1/2}=o(1)
+\]
+控制（积分限制在该紧集上），这里用了局部能量界与 $b>-1$。
+于是不落在 $\chi$ 上的项收敛到 \eqref{eq:physical-weak} 的左端。
+与 \eqref{eq:physical-weak} 比较得
+\[
+ \langle u,(-\partial_t-\Delta)^\sigma\zeta\rangle=\int u^p\zeta\dd x\dd t .
+\]
+由 \eqref{eq:trace-recovery}，重构出的 $u$ 具有整体 $I$ 型界，
+故前向对应开头验证的尾界与局部 $L^p$ 可积性在此同样适用。
+其非负性给出 $u^p=|u|^{p-1}u$，而 \eqref{eq:heat-power-app} 的规范化与 \cite[(1.3)]{SWWY} 一致。
+因此该弱解满足 \cite[命题 5.3]{SWWY} 的假设；其定理 1.2 在额外的终端非退化条件成立时也可应用。
+
+\subsection*{A.3. 竖向剖面}
+
+\begin{proposition}[剖面]\label{prop:profiles}
+对 $q>0$ 用 \eqref{eq:vertical-profile} 定义 $P_q$。则 $P_q(0)=1$、$0<P_q\le1$、$P_q\in H^1(\omega)$，
+且以 $Bf=(\omega f')'/\omega$ 记之，有 $BP_q=qP_q$。此外
+\begin{equation}\label{eq:profile-flux}
+ -\eta^{1-2\sigma}P_q'(\eta)
+ =\frac{2^{1-2\sigma}q}{\Gamma(\sigma)}\int_0^\infty
+ e^{-\eta^2/(4\tau)}\tau^{-\sigma}(1+\tau)^{-q-1}\dd\tau
+ \longrightarrow d_\sigma F(q)\quad(\eta\downarrow0),
+\end{equation}
+在原点附近 $|P_q'|\le C_q\eta^{2\sigma-1}$，且 $|P_q'|\le2qP_q/\eta$。最后，对 $T_0\ge0$，
+\begin{equation}\label{eq:gamma-power}
+ H^\sigma(T_0-t)^{-q}=F(q)(T_0-t)^{-q-\sigma},\qquad
+ F(q)=\frac{1}{|\Gamma(-\sigma)|}\int_0^\infty
+ \bigl[1-(1+\tau)^{-q}\bigr]\frac{\dd\tau}{\tau^{1+\sigma}} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+$P_q(0)=1$ 显然，$0<P_q\le1$ 由被积函数得到。由内部方程与相似变换，$BP_q=qP_q$。
+为得 \eqref{eq:profile-flux}，对 $\eta>0$ 微分 \eqref{eq:vertical-profile} 并作代换 $z=\eta^2/(4\tau)$。
+由控制收敛与 Beta 积分，当 $\eta\downarrow0$ 时右端趋于 $d_\sigma F(q)$；
+梯度界由原积分与求导后的积分得到。这就证明 $P_q\in H^1(\omega)$：
+原点附近梯度平方的加权至多 $C_q\eta^{2\sigma-1}$，无穷远处 Gaussian 权占优。
+
+对 \eqref{eq:gamma-power}，取 $h=(T_0-t)\tau$ 并对 $\tau$ 分部积分，Beta 积分变为
+\[
+ q\int_0^\infty\tau^{-\sigma}(1+\tau)^{-q-1}\dd\tau/(\sigma|\Gamma(-\sigma)|)
+ =\Gamma(q+\sigma)/\Gamma(q).
+\]
+取 $q=\beta$，由 $\beta p=\beta+\sigma$ 与 $\kappa^{p-1}=F(\beta)$ 可知
+$u(x,t)=\kappa(T_0-t)^{-\beta}$ 是非线性方程的显式解。
+\end{proof}
+
+\begin{corollary}\label{cor:F-relation}
+$F(\beta+1)=pF(\beta)$；于是线性化通量系数为 $k=d_\sigma p\kappa^{p-1}$，
+且 $\psi=P_{\beta+1}$ 满足 $-\lim_{\eta\downarrow0}\eta^b\psi'(\eta)=k$。
+\end{corollary}
+
+\begin{proof}
+由 $\beta+\sigma=\beta p$ 得
+$F(\beta+1)=\Gamma(\beta+1+\sigma)/\Gamma(\beta+1)
+=\frac{\beta+\sigma}{\beta}\frac{\Gamma(\beta+\sigma)}{\Gamma(\beta)}=pF(\beta)$。
+其余是 \eqref{eq:profile-flux} 取 $q=\beta+1$。
+\end{proof}
+
+取 $\Phi=\kappa P_\beta$、$\psi=P_{\beta+1}$ 与 \eqref{eq:v-N} 中的 $N$，
+则在允许的有界范围上 $0\le N(v_0)\le C|v_0|^2$：下界由凸性，上界由 $|v_0|<\kappa/2$ 时的
+Taylor 公式与其余处的有界性得到；不需要 $p$ 为整数。
+记 $A$ 为常 Robin 系数 $k$ 对应的算子，则扰动方程为 \eqref{eq:weak-perturbation}，
+其中 $\Tr^*$ 把边界源映入 $X^*$。
+
+\section{边界源的适度表述与迹估计}\label{app:technical}
+
+\subsection{边界源的适度表述}\label{app:mild}
+
+我们证明正文用到的迹适度公式，始终把裸 $\Tr^*:L^2(d\gamma)\to X^*$ 当作伴随算子。
+设 $I=[s_0,s_1]$、$F\in L^\infty(I;L^2(d\gamma))$，
+且 $v\in L^2(I;X)\cap C(I;H_0)$ 满足弱方程
+\[
+ \frac{\dd}{\dd s}\ip{v}{g}=\mathcal{a}(v,g)+d_\sigma\ip{F}{g_0}_{L^2(d\gamma)}
+ \qquad(g\in X).
+\]
+记 $\theta=(1-\sigma)/2$。单迹估计 \eqref{eq:short-trace} 与自伴性给出
+\[
+ \|e^{hA}\Tr^*\|_{L^2(d\gamma)\to H_0}=\|\Tr e^{hA}\|_{H_0\to L^2(d\gamma)}
+ \le Ch^{-\theta},\qquad 0<h\le1 .
+\]
+对 $h\ge1$，用 $e^{hA}=e^{(h-1)A}e^A$ 与 $\sup\operatorname{spec}A=1$ 得同一量被 $Ce^h$ 控制。
+由于 $\theta<1$，下述积分在 $H_0$ 中存在：
+\begin{equation}\label{eq:rigorous-mild}
+ v(t)=e^{(t-s_0)A}v(s_0)+d_\sigma\int_{s_0}^t e^{(t-r)A}\Tr^*F(r)\dd r,
+ \qquad s_0<t\le s_1 .
+\end{equation}
+严格地，取规范化的完备特征族 $A\varphi_j=\lambda_j\varphi_j$。
+用 $\varphi_j\in X$ 测试弱方程，得绝对连续的标量函数
+\[
+ \frac{\dd}{\dd t}\ip{v(t)}{\varphi_j}
+ =\lambda_j\ip{v(t)}{\varphi_j}+d_\sigma\ip{F(t)}{\Tr\varphi_j}_{L^2(d\gamma)} .
+\]
+逐项求解并求和到第 $N$ 阶。若 $P_N$ 为到前 $N$ 个特征函数的投影，
+所得源项被积函数为 $P_Ne^{hA}\Tr^*F(t-h)$（$h>0$）。
+由于 $P_N\to I$ 强收敛、且正 $h$ 时 $e^{hA}\Tr^*$ 把 $L^2(d\gamma)$ 映入 $H_0$，
+它对几乎每个 $h$ 在 $H_0$ 中强收敛；其范数被 $C(1+h^{-\theta})e^h\|F\|_{L^\infty L^2}$ 控制且与 $N$ 无关，
+故在有限时间区间上可用 Bochner 控制收敛。自由项由 Parseval 恒等式收敛。
+这就在不要求 $\Tr^*F\in H_0$ 的前提下证明了 \eqref{eq:rigorous-mild}。
+
+事实上 \eqref{eq:rigorous-mild} 中的源项取值于 $X$。
+对 $0<h\le1$，把半群拆成两个相等步长，并用形式定义域估计
+$\|e^{hA/2}\|_{H_0\to X}\le Ch^{-1/2}$：
+\[
+ \|e^{hA}\Tr^*\|_{L^2(d\gamma)\to X}
+ \le \|e^{hA/2}\|_{H_0\to X}\|e^{hA/2}\Tr^*\|_{L^2(d\gamma)\to H_0}
+ \le Ch^{-1/2-\theta}=Ch^{-1+\sigma/2}.
+\]
+由于 $\sigma>0$，该奇性可积。
+对每个 $0<\delta<L<\infty$，算子范数在 $[\delta,L]$ 上一致有界：
+把 $e^{hA}\Tr^*$ 分解为 $e^{(\delta/2)A}(e^{(h-\delta/2)A}\Tr^*)$，
+第一个因子把 $H_0$ 映入 $X$，第二个在 $\delta\le h\le L$ 时从 $L^2(d\gamma)$ 到 $H_0$ 一致有界。
+自由项对 $t>s_0$ 属于 $X$，故适度公式把 $v(t)$ 与 $X$ 中的元素等同。
+迹是从 $X$ 出发的有界映射，故与这一 Bochner 积分可交换；其核恰为
+$\Tr e^{hA}\Tr^*=(\Tr e^{hA/2})(\Tr e^{hA/2})^*$，
+在 $0<h\le1$ 时有更精细的界 $Ch^{\sigma-1}$。于是在 $L^2(d\gamma)$ 中
+\begin{equation}\label{eq:rigorous-trace-mild}
+ v_0(t)=\Tr e^{(t-s_0)A}v(s_0)
+ +d_\sigma\int_{s_0}^t\Tr e^{(t-r)A}\Tr^*F(r)\dd r .
+\end{equation}
+该恒等式对适度解的能量迹成立。其右端对 $t>s_0$ 连续：把积分在 $t-r<h_0$ 处拆开，
+第一部分用一致界 $C\int_0^{h_0}h^{\sigma-1}\dd h=Ch_0^\sigma$，
+第二部分用正时刻的半群强连续性。
+典范边界迹在几乎每个时刻与能量迹一致；由于它在 $L^2(d\gamma)$ 中也连续
+（由有界性与时空局部连续性），两个代表元在每个 $t>s_0$ 处相同。
+
+\subsection{正文用到的迹估计}\label{app:weak-details}
+
+为完整起见，记录上文用到的两个初等事实。
+第一，对时间支集被 $t_1$ 界定的 $\zeta\in C_c^\infty(\R^n\times(-\infty,0))$，
+\begin{equation}\label{eq:adjoint-bound-rigorous}
+ |\langle u,\zeta-S_h^*\zeta\rangle|
+ \le C_{t_1}\min\bigl\{h\|(-\partial_t-\Delta)\zeta\|_{L^1},2\|\zeta\|_{L^1}\bigr\} ,
+\end{equation}
+第一项来自半群的生成元积分与 $L^1$ 压缩性，第二项来自三角不等式。第二，
+\[
+ \sup_{z\ge0}e^{-z}|2\sigma-2z|<\infty,\qquad
+ \int_0^\infty\min(h,1)h^{-1-\sigma}\dd h<\infty ,
+\]
+正是它使 \eqref{eq:flux-pairing}--\eqref{eq:flux-limit} 中的控制收敛合法，
+并给出在 $\mathcal D'(\R^n\times(-\infty,0))$ 中 $-r^bU_r\to d_\sigma H^\sigma u$；
+算子 $H^\sigma u$ 正是只通过其在测试函数上的伴随作用来定义的。
+
+\begin{thebibliography}{99}
+
+\bibitem{MZ}
+Frank Merle and Hatem Zaag. Optimal estimates for blowup rate and behavior for nonlinear heat
+equations. \emph{Comm. Pure Appl. Math.}, 51(2):139--196, 1998.
+
+\bibitem{SWWY}
+Yannick Sire, Juncheng Wei, Ke Wu, and Zikai Ye. Giga-Kohn-type results for the fully
+fractional heat equation. Preprint, 2026, arXiv:2607.16785v1.
+
+\bibitem{ST}
+Pablo Ra\'ul Stinga and Jos\'e Luis Torrea. Regularity theory and extension problem for
+fractional nonlocal parabolic equations and the master equation. \emph{SIAM J. Math. Anal.},
+49(5):3893--3924, 2017.
+
+\bibitem{FdP}
+Ra\'ul Ferreira and Arturo de Pablo. Blow-up for a fully fractional heat equation.
+\emph{Discrete Contin. Dyn. Syst.}, 44(2):569--584, 2024.
+
+\bibitem{Har}
+Junichi Harada. Blow-up behavior of solutions to the heat equation with nonlinear boundary
+conditions. \emph{Adv. Differential Equations}, 20(1--2):23--76, 2015.
+
+\bibitem{GOX}
+Y. Guo, Y. Ouyang, and J. Xie. An optimal Liouville theorem for the fully fractional heat
+equation. Preprint arXiv:2611.26767, 2026.
+
+\bibitem{Qui}
+Pavol Quittner. An optimal Liouville theorem for the linear heat equation with a nonlinear
+boundary condition. \emph{J. Dyn. Differ. Equ.}, 36(suppl.~1):53--63, 2024.
+
+\bibitem{Bus}
+Ignacio Bustamante. A monotonicity formula for a semilinear fractional parabolic equation.
+\emph{Nonlinear Anal.}, 273:114224, 2026.
+
+\end{thebibliography}
+
+\end{document}
